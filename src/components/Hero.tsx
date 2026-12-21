@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { heroStats } from "@/content/landing";
+import { questions } from "@/lib/quiz/questions";
 import styles from "./Hero.module.css";
 
 export function Hero() {
@@ -57,21 +58,21 @@ export function Hero() {
             <p className={styles.dim}>Loading questions… done.</p>
 
             <p className={styles.question}>
-              <span className={styles.qNum}>[1/8]</span> Which subgenres get you moving?
+              <span className={styles.qNum}>[1/{questions.length}]</span> Which subgenres get you moving?
             </p>
             <p>
               <span className={styles.answer}>›</span> black, doom, thrash
             </p>
 
             <p className={styles.question}>
-              <span className={styles.qNum}>[2/8]</span> What&apos;s your total budget?
+              <span className={styles.qNum}>[2/{questions.length}]</span> What&apos;s your total budget?
             </p>
             <p>
               <span className={styles.answer}>›</span> €300–700
             </p>
 
             <p className={styles.question}>
-              <span className={styles.qNum}>[3/8]</span> Where do you want to sleep?
+              <span className={styles.qNum}>[3/{questions.length}]</span> Where do you want to sleep?
             </p>
             <p>
               <span className={styles.answer}>›</span> tent<span className={styles.cursor} aria-hidden="true" />

@@ -1,6 +1,7 @@
 // Turns quiz answers into a festival plan using plain, readable rules. No AI involved:
 // every number and tip below comes from a fixed table you can read and change.
 
+import { findCountry } from "./countries";
 import { labelFor, type Answers } from "./questions";
 
 export type BudgetStatus = "comfortable" | "tight" | "over" | "open";
@@ -11,10 +12,28 @@ export interface BudgetLine {
   note?: string;
 }
 
+export interface TravelOption {
+  mode: string;
+  label: string;
+  /** Rough cost per person, return trip. */
+  cost: number;
+  time: string;
+  /** False when the mode can't really get you there (e.g. driving from another continent). */
+  realistic: boolean;
+  /** The option used for the budget estimate. */
+  recommended: boolean;
+  /** Not picked by the user, but added because nothing they picked works. */
+  added: boolean;
+  pros: string[];
+  cons: string[];
+  tips: string[];
+}
+
 export interface Plan {
   title: string;
   blurb: string;
   facts: { label: string; value: string }[];
+  warnings: string[];
   budget: {
     lines: BudgetLine[];
     total: number;
@@ -24,12 +43,28 @@ export interface Plan {
     savings: string[];
   };
   timeline: { when: string; what: string }[];
-  travel: { mode: string; pros: string[]; cons: string[]; tips: string[] };
+  travel: TravelOption[];
   packing: { group: string; items: string[] }[];
   crewTips: string[];
 }
 
 /* ---------- Lookup tables (rough per-person estimates in euros) ---------- */
+
+type Month =
+  | "january" | "february" | "march" | "april" | "may" | "june"
+  | "july" | "august" | "september" | "october" | "november" | "december"
+  | "flexible";
+type Season = "winter" | "spring" | "summer" | "autumn" | "any";
+type Origin = "local" | "neighbour" | "continent" | "overseas";
+type TravelMode = "drive" | "train" | "fly" | "bus";
+
+const SEASON: Record<Month, Season> = {
+  december: "winter", january: "winter", february: "winter",
+  march: "spring", april: "spring", may: "spring",
+  june: "summer", july: "summer", august: "summer",
+  september: "autumn", october: "autumn", november: "autumn",
+  flexible: "any",
+};
 
 const CREW_SIZE: Record<string, number> = { solo: 1, duo: 2, small: 4, horde: 8 };
 
@@ -54,13 +89,59 @@ const STAY = {
   hotel: { label: "Hotel room", perNight: 130, sharedBy: 2, note: "split between up to 2 people" },
 } as const;
 
-/** Travel cost per person, or a total that is shared (for driving). */
-const TRAVEL = {
-  drive: { perPerson: 0, sharedTotal: 180, sharedBy: 5, label: "Fuel, tolls and parking" },
-  train: { perPerson: 140, sharedTotal: 0, sharedBy: 1, label: "Train tickets (return)" },
-  fly: { perPerson: 270, sharedTotal: 0, sharedBy: 1, label: "Flights with checked bag" },
-  bus: { perPerson: 90, sharedTotal: 0, sharedBy: 1, label: "Group bus (return)" },
-} as const;
+/**
+ * Base travel cost for a trip to a neighbouring country. Driving is a total for the car,
+ * shared by up to 5 people; the rest are per person.
+ */
+const TRAVEL_BASE: Record<TravelMode, { cost: number; sharedBy: number; label: string }> = {
+  drive: { cost: 180, sharedBy: 5, label: "Fuel, tolls and parking" },
+  train: { cost: 140, sharedBy: 1, label: "Train tickets (return)" },
+  fly: { cost: 270, sharedBy: 1, label: "Flights with checked bag (return)" },
+  bus: { cost: 90, sharedBy: 1, label: "Group bus (return)" },
+};
+
+/** How much further (and pricier) than a neighbouring-country trip. */
+const DISTANCE_FACTOR: Record<Origin, number> = {
+  local: 0.5,
+  neighbour: 1,
+  continent: 1.6,
+  overseas: 3,
+};
+
+const TRAVEL_TIME: Record<TravelMode, Record<Origin, string>> = {
+  drive: { local: "2–5 hours", neighbour: "5–9 hours", continent: "10–20 hours", overseas: "Not possible" },
+  train: { local: "2–5 hours", neighbour: "5–10 hours", continent: "10–24 hours", overseas: "Not possible" },
+  fly: {
+    local: "About 1 hour, plus airport time",
+    neighbour: "1–2 hours, plus airport time",
+    continent: "2–4 hours, plus airport time",
+    overseas: "8–14 hours, plus airport time",
+  },
+  bus: { local: "3–6 hours", neighbour: "6–11 hours", continent: "12–24 hours", overseas: "Not possible" },
+};
+
+const TRAVEL_INFO: Record<TravelMode, { pros: string[]; cons: string[]; tips: string[] }> = {
+  drive: {
+    pros: ["Bring as much gear as you like", "Cheap when the car is full", "Leave when you want"],
+    cons: ["Someone has to stay sober to drive", "Parking can be far from the campsite"],
+    tips: ["Agree on a driver for the trip home before you arrive.", "Pack the car the night before."],
+  },
+  train: {
+    pros: ["Relaxed and low-stress", "Better for the planet", "Everyone can have a drink"],
+    cons: ["Limited luggage", "Last stretch may need a shuttle bus"],
+    tips: ["Check whether the festival runs a shuttle from the station.", "Pack light: a backpack and a small trolley are easiest."],
+  },
+  fly: {
+    pros: ["Fastest for long distances", "Opens up festivals in other countries"],
+    cons: ["Camping gear adds baggage costs", "Gas canisters aren't allowed on planes"],
+    tips: ["Buy gas and bulky camping gear at your destination.", "Power banks go in hand luggage, not checked bags."],
+  },
+  bus: {
+    pros: ["The party starts on the way", "Cheap per person", "No one has to drive"],
+    cons: ["Fixed departure times", "Needs someone to organise it"],
+    tips: ["Collect money for the bus early.", "Bring snacks and a neck pillow."],
+  },
+};
 
 const FOOD_PER_DAY = 40;
 
@@ -68,46 +149,92 @@ const roundTo10 = (value: number) => Math.round(value / 10) * 10;
 
 const first = (answers: Answers, key: keyof Answers, fallback: string) => answers[key]?.[0] ?? fallback;
 
-function joinList(items: string[]): string {
+function joinList(items: string[], last = "&"): string {
   if (items.length <= 1) return items.join("");
-  return `${items.slice(0, -1).join(", ")} & ${items[items.length - 1]}`;
+  return `${items.slice(0, -1).join(", ")} ${last} ${items[items.length - 1]}`;
+}
+
+function travelOption(mode: TravelMode, origin: Origin, crewSize: number, added: boolean): TravelOption {
+  const base = TRAVEL_BASE[mode];
+  const sharing = Math.min(crewSize, base.sharedBy);
+  const realistic = origin !== "overseas" || mode === "fly";
+  const info = TRAVEL_INFO[mode];
+
+  const cons = realistic ? [...info.cons] : ["Can't get you to another continent: only useful for the last stretch after you land"];
+  if (mode === "fly" && origin === "local") cons.unshift("Over short distances, flying rarely saves time once you count the airport");
+  if ((mode === "drive" || mode === "bus") && origin === "continent") cons.unshift("A long trip: plan a stop overnight or share the driving");
+
+  return {
+    mode,
+    label: labelFor("travel", mode),
+    cost: roundTo10((base.cost * DISTANCE_FACTOR[origin]) / sharing),
+    time: TRAVEL_TIME[mode][origin],
+    realistic,
+    recommended: false,
+    added,
+    pros: realistic ? info.pros : [],
+    cons,
+    tips: realistic ? info.tips : [],
+  };
 }
 
 /* ---------- The rules ---------- */
 
 export function buildPlan(answers: Answers): Plan {
   const genres = answers.genres?.length ? answers.genres : ["black"];
-  const month = first(answers, "month", "flexible") as "june" | "july" | "august" | "flexible";
+  const month = first(answers, "month", "flexible") as Month;
+  const season = SEASON[month] ?? "any";
   const lengthKey = first(answers, "length", "weekend") as keyof typeof LENGTH;
   const budgetKey = first(answers, "budget", "300-700");
+  const home = findCountry(first(answers, "home", ""));
+  const origin = first(answers, "origin", "neighbour") as Origin;
+  const modes = (answers.travel?.length ? answers.travel : ["train"]) as TravelMode[];
   const stayKey = first(answers, "stay", "tent") as keyof typeof STAY;
-  const travelKey = first(answers, "travel", "train") as keyof typeof TRAVEL;
   const crewKey = first(answers, "crew", "duo");
   const priority = first(answers, "priority", "front");
 
   const length = LENGTH[lengthKey];
   const stay = STAY[stayKey];
-  const travel = TRAVEL[travelKey];
   const crewSize = CREW_SIZE[crewKey] ?? 1;
   const limit = BUDGET_LIMIT[budgetKey] ?? null;
+  const warnings: string[] = [];
+
+  /* Travel: compare every mode they picked and use the cheapest one that works. */
+  const travel = modes.map((mode) => travelOption(mode, origin, crewSize, false));
+  if (!travel.some((option) => option.realistic)) {
+    travel.push(travelOption("fly", origin, crewSize, true));
+    warnings.push("Going to another continent means flying. We've added flights to your plan and budget.");
+  }
+  const workable = travel.filter((option) => option.realistic);
+  const chosen = workable.reduce((cheapest, option) => (option.cost < cheapest.cost ? option : cheapest));
+  chosen.recommended = true;
+  const flying = chosen.mode === "fly";
 
   // A one-day trip by plane, or to a hotel, still needs a night somewhere.
-  const nights = length.nights === 0 && (travelKey === "fly" || stayKey === "hotel") ? 1 : length.nights;
+  const nights = length.nights === 0 && (flying || stayKey === "hotel") ? 1 : length.nights;
+
+  if (season !== "summer" && season !== "any" && (stayKey === "tent" || stayKey === "campervan")) {
+    warnings.push(
+      `Most metal festivals in ${labelFor("month", month)} are indoors and have no campsite. Check before you pack a tent, or look at a hotel nearby.`,
+    );
+  }
 
   /* Budget */
   const lines: BudgetLine[] = [];
   lines.push({ label: `Festival ticket (${length.word})`, amount: length.ticket });
 
-  if (travel.sharedTotal > 0) {
-    const sharing = Math.min(crewSize, travel.sharedBy);
-    lines.push({
-      label: travel.label,
-      amount: roundTo10(travel.sharedTotal / sharing),
-      note: sharing > 1 ? `split between ${sharing} people per car` : undefined,
-    });
-  } else {
-    lines.push({ label: travel.label, amount: travel.perPerson });
-  }
+  const sharedCar = chosen.mode === "drive" ? Math.min(crewSize, TRAVEL_BASE.drive.sharedBy) : 1;
+  lines.push({
+    label: TRAVEL_BASE[chosen.mode as TravelMode].label,
+    amount: chosen.cost,
+    note: [
+      "priced for the furthest you'd go",
+      workable.length > 1 ? "cheapest of your travel options" : "",
+      sharedCar > 1 ? `split between ${sharedCar} people per car` : "",
+    ]
+      .filter(Boolean)
+      .join(", "),
+  });
 
   if (nights > 0) {
     const sharing = Math.min(crewSize, stay.sharedBy);
@@ -146,8 +273,9 @@ export function buildPlan(answers: Answers): Plan {
 
   const savings: string[] = [];
   if (status === "tight" || status === "over") {
-    if (travelKey === "fly") savings.push("Take the train or share a car instead of flying.");
-    if (travelKey === "drive" && crewSize < 4) savings.push("Fill the car: four people make fuel and parking much cheaper each.");
+    if (flying && origin !== "overseas") savings.push("Take the train or share a car instead of flying.");
+    if (origin === "continent" || origin === "overseas") savings.push("Pick a festival closer to home: travel is a big part of your costs.");
+    if (chosen.mode === "drive" && crewSize < 4) savings.push("Fill the car: four people make fuel and parking much cheaper each.");
     if (stayKey === "hotel" || stayKey === "glamping") savings.push("Switch to a tent: camping is often included with the ticket.");
     if (stayKey === "campervan" && crewSize < 4) savings.push("Share the campervan with more people, or bring a tent instead.");
     if (lengthKey === "full") savings.push("Go for a weekend instead of the full festival.");
@@ -175,19 +303,37 @@ export function buildPlan(answers: Answers): Plan {
   if (genres.some((g) => g === "power" || g === "prog")) {
     styleTips.push("Big-stage festivals with long sets and strong production will get the most out of your bands.");
   }
+  const seasonTip: Record<Season, string> = {
+    summer: "Summer is open-air season, so you'll have the most festivals to choose from.",
+    winter: "Winter is indoor season: club and arena festivals with no mud.",
+    spring: "Spring has a good mix of indoor festivals and the first open-airs.",
+    autumn: "Autumn brings the last open-airs and lots of indoor festivals.",
+    any: "Being flexible gives you the widest choice of festivals.",
+  };
   const priorityTip: Record<string, string> = {
     front: "Check the running order early and plan when to queue for the barrier.",
     discover: "Leave gaps in your schedule for smaller stages: that's where new favourites hide.",
     party: "Pick a festival with a lively campsite and pitch near your friends.",
     comfort: "Choose a festival with good facilities and plan breaks between bands.",
   };
-  const blurb = [styleTips[0], priorityTip[priority]].filter(Boolean).join(" ");
+  const known = home && home.continent !== "Other";
+  const whereTip: Record<Origin, string> = {
+    local: known ? `Your hunting ground: festivals in ${home.label}.` : "Your hunting ground: festivals close to home.",
+    neighbour: known
+      ? `Your hunting ground: ${home.label} and the countries next to it.`
+      : "Your hunting ground: your country and the ones next to it.",
+    continent: known ? `Anywhere in ${home.continent} is on the table.` : "Anywhere on your continent is on the table.",
+    overseas: "The whole world is on the table.",
+  };
+  const blurb = [whereTip[origin], styleTips[0], seasonTip[season], priorityTip[priority]].filter(Boolean).join(" ");
 
   const facts = [
     { label: "When", value: labelFor("month", month) },
     { label: "Length", value: labelFor("length", lengthKey) },
+    { label: "From", value: home?.label ?? "Not set" },
+    { label: "Range", value: labelFor("origin", origin) },
+    { label: "Travel", value: joinList(travel.filter((t) => !t.added).map((t) => t.label), "or") },
     { label: "Sleeping", value: labelFor("stay", stayKey) },
-    { label: "Travel", value: labelFor("travel", travelKey) },
     { label: "Crew", value: labelFor("crew", crewKey) },
   ];
 
@@ -201,14 +347,17 @@ export function buildPlan(answers: Answers): Plan {
         ? "Shortlist two or three festivals that fit your genres, then pick a date."
         : `Shortlist festivals in ${monthName} and grab early-bird tickets.`,
   });
-  if (travelKey === "fly") {
-    timeline.push({ when: "As soon as dates are set", what: "Book flights: prices rise as the festival gets closer." });
+  if (travel.some((t) => t.mode === "fly" && t.realistic)) {
+    timeline.push({ when: "As soon as dates are set", what: "Compare flights: prices rise as the festival gets closer." });
   }
   if (stayKey === "hotel" || stayKey === "glamping" || stayKey === "campervan") {
     timeline.push({ when: "3 months before", what: `Book your ${labelFor("stay", stayKey).toLowerCase()}: they sell out first.` });
   }
-  if (travelKey === "train") {
-    timeline.push({ when: "8–10 weeks before", what: "Book train tickets as soon as sales open." });
+  if (travel.some((t) => t.mode === "train" && t.realistic)) {
+    timeline.push({ when: "8–10 weeks before", what: "Check train times and book as soon as sales open." });
+  }
+  if (workable.length > 1) {
+    timeline.push({ when: "6 weeks before", what: `Decide how you're travelling: ${joinList(workable.map((t) => t.label.toLowerCase()), "or")}.` });
   }
   if (crewSize > 1) {
     timeline.push({ when: "1 month before", what: "Agree on a shared budget and who pays for what." });
@@ -220,34 +369,9 @@ export function buildPlan(answers: Answers): Plan {
   }
   timeline.push({
     when: lengthKey === "day" ? "Festival day" : "Festival days",
-    what: priority === "front" ? "Queue early for your headliners and stay hydrated." : "Enjoy the bands and take breaks in the shade.",
+    what: priority === "front" ? "Queue early for your headliners and stay hydrated." : "Enjoy the bands and take breaks between sets.",
   });
   timeline.push({ when: "After", what: crewSize > 1 ? "Settle shared costs and share your photos." : "Rest your ears and start planning the next one." });
-
-  /* Travel */
-  const travelInfo: Record<string, Omit<Plan["travel"], "mode">> = {
-    drive: {
-      pros: ["Bring as much gear as you like", "Cheap when the car is full", "Leave when you want"],
-      cons: ["Someone has to stay sober to drive", "Parking can be far from the campsite"],
-      tips: ["Agree on a driver for the trip home before you arrive.", "Pack the car the night before."],
-    },
-    train: {
-      pros: ["Relaxed and low-stress", "Better for the planet", "Everyone can have a drink"],
-      cons: ["Limited luggage", "Last stretch may need a shuttle bus"],
-      tips: ["Check whether the festival runs a shuttle from the station.", "Pack light: a backpack and a small trolley are easiest."],
-    },
-    fly: {
-      pros: ["Fastest for long distances", "Opens up festivals in other countries"],
-      cons: ["Camping gear adds baggage costs", "Gas canisters aren't allowed on planes"],
-      tips: ["Buy gas and bulky camping gear at your destination.", "Check power bank rules: they go in hand luggage."],
-    },
-    bus: {
-      pros: ["The party starts on the way", "Cheap per person", "No one has to drive"],
-      cons: ["Fixed departure times", "Needs someone to organise it"],
-      tips: ["Collect money for the bus early.", "Bring snacks and a neck pillow."],
-    },
-  };
-  const travelPlan = { mode: labelFor("travel", travelKey), ...travelInfo[travelKey] };
 
   /* Packing */
   const packing: Plan["packing"] = [
@@ -256,6 +380,7 @@ export function buildPlan(answers: Answers): Plan {
       items: ["Ticket (on your phone and printed)", "ID and bank card", "Earplugs", "Power bank and cable", "Refillable water bottle"],
     },
   ];
+  if (origin !== "local") packing[0].items.push("Passport or ID card for the border", "Travel insurance details");
 
   const stayItems: Record<string, string[]> = {
     tent: ["Tent and pegs", "Sleeping bag and mat", "Head torch", "Gaffer tape", "Camping chair"],
@@ -265,11 +390,16 @@ export function buildPlan(answers: Answers): Plan {
   };
   packing.push({ group: `For your ${labelFor("stay", stayKey).toLowerCase()}`, items: stayItems[stayKey] });
 
-  const weather: string[] = [];
-  if (month === "june" || month === "flexible") weather.push("Rain poncho", "Warm hoodie for the evenings");
-  if (month === "july" || month === "august" || month === "flexible") weather.push("Sunscreen", "Cap or hat", "Electrolyte tablets");
-  if (stayKey === "tent" || stayKey === "campervan") weather.push("Wellies or waterproof boots");
-  packing.push({ group: "Weather", items: weather });
+  const weather: Record<Season, string[]> = {
+    summer: ["Sunscreen", "Cap or hat", "Electrolyte tablets", "Light rain jacket"],
+    spring: ["Rain poncho", "Warm hoodie for the evenings", "Waterproof boots"],
+    autumn: ["Rain poncho", "Warm hoodie for the evenings", "Waterproof boots"],
+    winter: ["Warm jacket for the queue outside", "Hat and gloves", "Coins or card for the cloakroom", "Layers you can take off inside"],
+    any: ["Rain poncho", "Sunscreen", "Warm hoodie for the evenings"],
+  };
+  const weatherItems = [...weather[season]];
+  if ((stayKey === "tent" || stayKey === "campervan") && season !== "winter") weatherItems.push("Wellies for a muddy campsite");
+  packing.push({ group: "Weather", items: weatherItems });
 
   const extras: Record<string, string[]> = {
     front: ["Sturdy boots", "Earplugs with filters", "A small, flat bag for the barrier"],
@@ -306,9 +436,10 @@ export function buildPlan(answers: Answers): Plan {
     title,
     blurb,
     facts,
+    warnings,
     budget: { lines, total, limit, status, message, savings },
     timeline,
-    travel: travelPlan,
+    travel,
     packing,
     crewTips: crewTipsBySize[crewKey] ?? [],
   };
@@ -320,6 +451,12 @@ export function planToText(plan: Plan): string {
   lines.push(`BLACK HOLIDAY: ${plan.title}`, "", plan.blurb, "");
   lines.push(plan.facts.map((fact) => `${fact.label}: ${fact.value}`).join(" | "), "");
 
+  if (plan.warnings.length) {
+    lines.push("HEADS-UP");
+    for (const warning of plan.warnings) lines.push(`- ${warning}`);
+    lines.push("");
+  }
+
   lines.push("BUDGET (per person, rough estimate)");
   for (const line of plan.budget.lines) lines.push(`- ${line.label}: €${line.amount}`);
   lines.push(`Total: about €${plan.budget.total}${plan.budget.limit ? ` of €${plan.budget.limit}` : ""}`);
@@ -329,8 +466,15 @@ export function planToText(plan: Plan): string {
   for (const step of plan.timeline) lines.push(`- ${step.when}: ${step.what}`);
   lines.push("");
 
-  lines.push(`TRAVEL: ${plan.travel.mode}`);
-  for (const tip of plan.travel.tips) lines.push(`- ${tip}`);
+  lines.push("TRAVEL");
+  for (const option of plan.travel) {
+    if (!option.realistic) {
+      lines.push(`- ${option.label}: not possible from another continent`);
+      continue;
+    }
+    const tag = option.added ? " (added: the only way there)" : option.recommended ? " (cheapest that works)" : "";
+    lines.push(`- ${option.label}${tag}: about €${option.cost} per person, ${option.time.toLowerCase()}`);
+  }
   lines.push("");
 
   lines.push("PACKING");

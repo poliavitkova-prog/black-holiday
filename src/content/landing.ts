@@ -1,5 +1,7 @@
 // All copy for the landing page lives here, so wording can change without touching layout code.
 
+import { questions } from "@/lib/quiz/questions";
+
 export const navLinks = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#questions", label: "Questions" },
@@ -8,7 +10,7 @@ export const navLinks = [
 ] as const;
 
 export const heroStats = [
-  { value: "8", label: "quick questions" },
+  { value: String(questions.length), label: "quick questions" },
   { value: "~3 min", label: "to finish" },
   { value: "0", label: "sign-ups needed" },
 ] as const;

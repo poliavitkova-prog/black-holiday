@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { questions } from "@/lib/quiz/questions";
 import styles from "./CallToAction.module.css";
 
 export function CallToAction() {
@@ -11,7 +12,7 @@ export function CallToAction() {
             Your next festival is closer than you think.
           </h2>
           <p className={styles.lead}>
-            Eight questions, about three minutes, one plan. Grab your crew and get started.
+            {questions.length} questions, about three minutes, one plan. Grab your crew and get started.
           </p>
           <div className={styles.actions}>
             <Link href="/plan" className="btn btn-primary">

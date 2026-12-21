@@ -50,6 +50,19 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultPr
           ))}
         </dl>
 
+        {plan.warnings.length > 0 && (
+          <aside className={styles.warnings} aria-labelledby="warnings-title">
+            <h2 id="warnings-title" className={styles.warningsTitle}>
+              Heads-up
+            </h2>
+            <ul className={styles.list}>
+              {plan.warnings.map((warning) => (
+                <li key={warning}>{warning}</li>
+              ))}
+            </ul>
+          </aside>
+        )}
+
         <div className={styles.toolbar}>
           <button type="button" className="btn btn-primary" onClick={copyPlan}>
             Copy plan for your crew
@@ -131,6 +144,71 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultPr
           <p className={styles.disclaimer}>Rough estimates. Real prices depend on the festival and when you book.</p>
         </section>
 
+        {/* Travel */}
+        <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="travel-title">
+          <h2 id="travel-title" className={styles.panelTitle}>
+            Getting there
+          </h2>
+          <p className={styles.panelLead}>
+            {plan.travel.length > 1
+              ? "Your options side by side. The budget uses the cheapest one that works."
+              : "Return trip, per person."}
+          </p>
+          <ul className={styles.travelGrid}>
+            {plan.travel.map((option) => (
+              <li
+                key={option.mode}
+                className={`${styles.travelCard} ${option.recommended ? styles.travelPick : ""} ${!option.realistic ? styles.travelOff : ""}`}
+              >
+                <div className={styles.travelHead}>
+                  <h3 className={styles.travelName}>{option.label}</h3>
+                  {option.recommended && !option.added && (
+                    <span className={`${styles.status} ${styles.comfortable}`}>Cheapest</span>
+                  )}
+                  {option.added && <span className={`${styles.status} ${styles.tight}`}>Added: only way there</span>}
+                  {!option.realistic && <span className={`${styles.status} ${styles.over}`}>Not possible</span>}
+                </div>
+                <dl className={styles.travelStats}>
+                  <div>
+                    <dt>Cost</dt>
+                    <dd>{option.realistic ? `about €${option.cost}` : "–"}</dd>
+                  </div>
+                  <div>
+                    <dt>Time</dt>
+                    <dd>{option.time}</dd>
+                  </div>
+                </dl>
+                {option.pros.length > 0 && (
+                  <>
+                    <h4 className={styles.subTitle}>Good</h4>
+                    <ul className={`${styles.list} ${styles.pros}`}>
+                      {option.pros.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <h4 className={styles.subTitle}>Watch out</h4>
+                <ul className={`${styles.list} ${styles.cons}`}>
+                  {option.cons.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                {option.tips.length > 0 && (
+                  <>
+                    <h4 className={styles.subTitle}>Tips</h4>
+                    <ul className={styles.list}>
+                      {option.tips.map((tip) => (
+                        <li key={tip}>{tip}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* Timeline */}
         <section className={styles.panel} aria-labelledby="timeline-title">
           <h2 id="timeline-title" className={styles.panelTitle}>
@@ -146,37 +224,17 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultPr
           </ol>
         </section>
 
-        {/* Travel */}
-        <section className={styles.panel} aria-labelledby="travel-title">
-          <h2 id="travel-title" className={styles.panelTitle}>
-            Getting there: {plan.travel.mode.toLowerCase()}
+        {/* Crew */}
+        <section className={styles.panel} aria-labelledby="crew-title">
+          <h2 id="crew-title" className={styles.panelTitle}>
+            Crew tips
           </h2>
-          <div className={styles.proCon}>
-            <div>
-              <h3 className={styles.subTitle}>Good</h3>
-              <ul className={`${styles.list} ${styles.pros}`}>
-                {plan.travel.pros.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className={styles.subTitle}>Watch out</h3>
-              <ul className={`${styles.list} ${styles.cons}`}>
-                {plan.travel.cons.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <h3 className={styles.subTitle}>Tips</h3>
           <ul className={styles.list}>
-            {plan.travel.tips.map((tip) => (
+            {plan.crewTips.map((tip) => (
               <li key={tip}>{tip}</li>
             ))}
           </ul>
         </section>
-
         {/* Packing */}
         <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="packing-title">
           <h2 id="packing-title" className={styles.panelTitle}>
@@ -200,18 +258,6 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultPr
               </fieldset>
             ))}
           </div>
-        </section>
-
-        {/* Crew */}
-        <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="crew-title">
-          <h2 id="crew-title" className={styles.panelTitle}>
-            Crew tips
-          </h2>
-          <ul className={styles.list}>
-            {plan.crewTips.map((tip) => (
-              <li key={tip}>{tip}</li>
-            ))}
-          </ul>
         </section>
       </div>
     </article>

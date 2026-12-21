@@ -1,27 +1,33 @@
 // The questions the planner asks. Used by both the quiz and the landing-page preview,
 // so there is a single source of truth.
 
+import { countries } from "./countries";
+
 export type QuestionId =
   | "genres"
   | "month"
   | "length"
   | "budget"
-  | "stay"
+  | "home"
+  | "origin"
   | "travel"
+  | "stay"
   | "crew"
   | "priority";
 
 export interface Option {
   value: string;
   label: string;
+  /** Groups options in a dropdown (e.g. countries by continent). */
+  group?: string;
 }
 
 export interface Question {
   id: QuestionId;
   prompt: string;
   help: string;
-  /** "multi" lets people pick more than one option. */
-  type: "single" | "multi";
+  /** "multi" lets people pick more than one option; "select" is a dropdown for long lists. */
+  type: "single" | "multi" | "select";
   options: readonly Option[];
 }
 
@@ -46,12 +52,21 @@ export const questions: readonly Question[] = [
   {
     id: "month",
     prompt: "When can you get away?",
-    help: "Most open-air festivals happen in summer.",
+    help: "Open-airs are mostly in summer. Indoor festivals run all year.",
     type: "single",
     options: [
+      { value: "january", label: "January" },
+      { value: "february", label: "February" },
+      { value: "march", label: "March" },
+      { value: "april", label: "April" },
+      { value: "may", label: "May" },
       { value: "june", label: "June" },
       { value: "july", label: "July" },
       { value: "august", label: "August" },
+      { value: "september", label: "September" },
+      { value: "october", label: "October" },
+      { value: "november", label: "November" },
+      { value: "december", label: "December" },
       { value: "flexible", label: "Flexible" },
     ],
   },
@@ -79,6 +94,37 @@ export const questions: readonly Question[] = [
     ],
   },
   {
+    id: "home",
+    prompt: "Where are you starting from?",
+    help: "The country you'll travel from.",
+    type: "select",
+    options: countries.map((country) => ({ value: country.value, label: country.label, group: country.continent })),
+  },
+  {
+    id: "origin",
+    prompt: "How far are you willing to travel?",
+    help: "We'll estimate travel for the furthest you'd go, so the budget doesn't surprise you.",
+    type: "single",
+    options: [
+      { value: "local", label: "Stay in my country" },
+      { value: "neighbour", label: "Up to a neighbouring country" },
+      { value: "continent", label: "Anywhere on my continent" },
+      { value: "overseas", label: "Even another continent" },
+    ],
+  },
+  {
+    id: "travel",
+    prompt: "How do you want to get there?",
+    help: "Pick every option you're open to. We'll compare them.",
+    type: "multi",
+    options: [
+      { value: "drive", label: "Drive" },
+      { value: "train", label: "Train" },
+      { value: "fly", label: "Fly" },
+      { value: "bus", label: "Bus with the crew" },
+    ],
+  },
+  {
     id: "stay",
     prompt: "Where do you want to sleep?",
     help: "Or not sleep. We won't judge.",
@@ -88,18 +134,6 @@ export const questions: readonly Question[] = [
       { value: "campervan", label: "Campervan" },
       { value: "glamping", label: "Glamping" },
       { value: "hotel", label: "Hotel nearby" },
-    ],
-  },
-  {
-    id: "travel",
-    prompt: "How do you want to get there?",
-    help: "Pick the one you'd prefer.",
-    type: "single",
-    options: [
-      { value: "drive", label: "Drive" },
-      { value: "train", label: "Train" },
-      { value: "fly", label: "Fly" },
-      { value: "bus", label: "Bus with the crew" },
     ],
   },
   {

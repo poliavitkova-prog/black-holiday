@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { buildPlan } from "@/lib/quiz/plan";
-import { isAnswered, questions, type Answers } from "@/lib/quiz/questions";
+import { isAnswered, questions, type Answers, type Option } from "@/lib/quiz/questions";
 import { PlanResult } from "./PlanResult";
 import styles from "./Quiz.module.css";
 
@@ -30,7 +30,7 @@ export function Quiz() {
     setShowError(false);
     setAnswers((current) => {
       const existing = current[question.id] ?? [];
-      if (question.type === "single") return { ...current, [question.id]: [value] };
+      if (question.type !== "multi") return { ...current, [question.id]: [value] };
       const next = existing.includes(value) ? existing.filter((v) => v !== value) : [...existing, value];
       return { ...current, [question.id]: next };
     });
@@ -105,7 +105,7 @@ export function Quiz() {
           aria-invalid={showError || undefined}
         >
           <legend className={styles.legend}>
-            <h1 ref={headingRef} tabIndex={-1} className={styles.prompt}>
+            <h1 id={`${question.id}-prompt`} ref={headingRef} tabIndex={-1} className={styles.prompt}>
               {question.prompt}
             </h1>
           </legend>
@@ -113,32 +113,67 @@ export function Quiz() {
             {question.help}
           </p>
 
-          <div className={styles.options} key={question.id}>
-            {question.options.map((option) => {
-              const checked = selected.includes(option.value);
-              return (
-                <label key={option.value} className={`${styles.option} ${checked ? styles.optionChecked : ""}`}>
-                  <input
-                    type={question.type === "multi" ? "checkbox" : "radio"}
-                    name={question.id}
-                    value={option.value}
-                    checked={checked}
-                    onChange={() => toggle(option.value)}
-                    className="visually-hidden"
-                  />
-                  <span
-                    className={`${styles.marker} ${question.type === "multi" ? styles.markerBox : styles.markerRound}`}
-                    aria-hidden="true"
-                  />
-                  <span className={styles.optionLabel}>{option.label}</span>
-                </label>
-              );
-            })}
-          </div>
+          {question.type === "select" ? (
+            <div className={styles.selectWrap} key={question.id}>
+              <select
+                id={`${question.id}-select`}
+                className={styles.select}
+                value={selected[0] ?? ""}
+                onChange={(event) => event.target.value && toggle(event.target.value)}
+                aria-labelledby={`${question.id}-prompt`}
+                aria-describedby={showError ? `${helpId} ${errorId}` : helpId}
+                aria-invalid={showError || undefined}
+              >
+                <option value="" disabled>
+                  Choose a country
+                </option>
+                {groupOptions(question.options).map(([group, options]) => (
+                  <optgroup key={group} label={group}>
+                    {options.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+              <span className={styles.selectArrow} aria-hidden="true" />
+            </div>
+          ) : (
+            <div
+              className={`${styles.options} ${question.options.length > 6 ? styles.optionsMany : ""}`}
+              key={question.id}
+            >
+              {question.options.map((option) => {
+                const checked = selected.includes(option.value);
+                return (
+                  <label key={option.value} className={`${styles.option} ${checked ? styles.optionChecked : ""}`}>
+                    <input
+                      type={question.type === "multi" ? "checkbox" : "radio"}
+                      name={question.id}
+                      value={option.value}
+                      checked={checked}
+                      onChange={() => toggle(option.value)}
+                      className="visually-hidden"
+                    />
+                    <span
+                      className={`${styles.marker} ${question.type === "multi" ? styles.markerBox : styles.markerRound}`}
+                      aria-hidden="true"
+                    />
+                    <span className={styles.optionLabel}>{option.label}</span>
+                  </label>
+                );
+              })}
+            </div>
+          )}
 
           {showError && (
             <p id={errorId} className={styles.error} role="alert">
-              {question.type === "multi" ? "Pick at least one option to continue." : "Pick an option to continue."}
+              {question.type === "multi"
+                ? "Pick at least one option to continue."
+                : question.type === "select"
+                  ? "Choose a country to continue."
+                  : "Pick an option to continue."}
             </p>
           )}
         </fieldset>
@@ -154,4 +189,14 @@ export function Quiz() {
       </form>
     </div>
   );
+}
+
+/** Splits options into [group, options] pairs, keeping their order. */
+function groupOptions(options: readonly Option[]): [string, Option[]][] {
+  const groups = new Map<string, Option[]>();
+  for (const option of options) {
+    const group = option.group ?? "Other";
+    groups.set(group, [...(groups.get(group) ?? []), option]);
+  }
+  return [...groups.entries()];
 }

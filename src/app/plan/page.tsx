@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Quiz } from "@/components/quiz/Quiz";
+import { questions } from "@/lib/quiz/questions";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Plan your trip — Black Holiday",
-  description: "Answer eight quick questions and get a simple plan for your metal festival holiday.",
+  description: `Answer ${questions.length} quick questions and get a simple plan for your metal festival holiday.`,
 };
 
 export default function PlanPage() {

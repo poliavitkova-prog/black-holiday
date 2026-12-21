@@ -2,6 +2,9 @@ import Link from "next/link";
 import { questions } from "@/lib/quiz/questions";
 import styles from "./QuestionPreview.module.css";
 
+/** Long dropdown lists (like countries) only show a few examples. */
+const PREVIEW_LIMIT = 4;
+
 export function QuestionPreview() {
   return (
     <section id="questions" className={`section ${styles.section}`} aria-labelledby="questions-title">
@@ -20,11 +23,16 @@ export function QuestionPreview() {
               <p className={styles.step}>Question {String(index + 1).padStart(2, "0")}</p>
               <h3 className={styles.prompt}>{question.prompt}</h3>
               <ul className={styles.options} aria-label={`Answers for: ${question.prompt}`}>
-                {question.options.map((option) => (
-                  <li key={option.value} className={styles.option}>
-                    {option.label}
-                  </li>
-                ))}
+                {(question.type === "select" ? question.options.slice(0, PREVIEW_LIMIT) : question.options).map(
+                  (option) => (
+                    <li key={option.value} className={styles.option}>
+                      {option.label}
+                    </li>
+                  ),
+                )}
+                {question.type === "select" && question.options.length > PREVIEW_LIMIT && (
+                  <li className={styles.option}>+{question.options.length - PREVIEW_LIMIT} more</li>
+                )}
               </ul>
             </li>
           ))}
