@@ -1,7 +1,37 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { heroStats } from "@/content/landing";
-import { questions } from "@/lib/quiz/questions";
+import { recommendFestivals } from "@/lib/quiz/match";
+import { questions, type Answers, type QuestionId } from "@/lib/quiz/questions";
 import styles from "./Hero.module.css";
+
+// Example answers for the terminal card. The card shows three of them; the top pick is
+// worked out from all of them with the real matching rules, so it never goes out of date.
+const exampleAnswers: Answers = {
+  genres: ["black", "doom", "thrash"],
+  month: ["august"],
+  length: ["weekend"],
+  budget: ["300-700"],
+  home: ["norway"],
+  origin: ["neighbour"],
+  travel: ["drive"],
+  stay: ["tent"],
+  crew: ["small"],
+  priority: ["discover"],
+};
+
+const shown: { id: QuestionId; answer: string }[] = [
+  { id: "genres", answer: "black, doom, thrash" },
+  { id: "budget", answer: "€300–700" },
+  { id: "stay", answer: "tent" },
+];
+
+const exampleLines = shown.map(({ id, answer }) => {
+  const index = questions.findIndex((question) => question.id === id);
+  return { id, answer, number: index + 1, prompt: questions[index].prompt };
+});
+
+const topPick = recommendFestivals(exampleAnswers).picks[0];
 
 export function Hero() {
   return (
@@ -57,26 +87,29 @@ export function Hero() {
             </p>
             <p className={styles.dim}>Loading questions… done.</p>
 
-            <p className={styles.question}>
-              <span className={styles.qNum}>[1/{questions.length}]</span> Which subgenres get you moving?
-            </p>
-            <p>
-              <span className={styles.answer}>›</span> black, doom, thrash
-            </p>
+            {exampleLines.map((line) => (
+              <Fragment key={line.id}>
+                <p className={styles.question}>
+                  <span className={styles.qNum}>
+                    [{line.number}/{questions.length}]
+                  </span>{" "}
+                  {line.prompt}
+                </p>
+                <p>
+                  <span className={styles.answer}>›</span> {line.answer}
+                </p>
+              </Fragment>
+            ))}
 
-            <p className={styles.question}>
-              <span className={styles.qNum}>[2/{questions.length}]</span> What&apos;s your total budget?
-            </p>
-            <p>
-              <span className={styles.answer}>›</span> €300–700
-            </p>
-
-            <p className={styles.question}>
-              <span className={styles.qNum}>[3/{questions.length}]</span> Where do you want to sleep?
-            </p>
-            <p>
-              <span className={styles.answer}>›</span> tent<span className={styles.cursor} aria-hidden="true" />
-            </p>
+            <p className={`${styles.dim} ${styles.gap}`}>Matching festivals… done.</p>
+            {topPick && (
+              <p>
+                <span className={styles.prompt}>→</span> Top pick:{" "}
+                <span className={styles.pick}>{topPick.festival.name}</span>, {topPick.festival.city},{" "}
+                {topPick.countryLabel}
+                <span className={styles.cursor} aria-hidden="true" />
+              </p>
+            )}
           </div>
 
           <figcaption className={styles.caption}>

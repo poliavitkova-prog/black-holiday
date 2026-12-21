@@ -247,3 +247,12 @@
     justify-self: end;
   }
 }
+
+.gap {
+  margin-top: 0.65rem;
+}
+
+.pick {
+  color: var(--color-secondary);
+  font-weight: 700;
+}
