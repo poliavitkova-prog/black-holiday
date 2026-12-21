@@ -1,0 +1,27 @@
+import styles from "./CallToAction.module.css";
+
+export function CallToAction() {
+  return (
+    <section className={styles.section} aria-labelledby="cta-title">
+      <div className="container">
+        <div className={styles.panel}>
+          <p className="eyebrow">{"// ready?"}</p>
+          <h2 id="cta-title" className={styles.title}>
+            Your next festival is closer than you think.
+          </h2>
+          <p className={styles.lead}>
+            Eight questions, about three minutes, one plan. Grab your crew and get started.
+          </p>
+          <div className={styles.actions}>
+            <a href="#questions" className="btn btn-primary">
+              Start planning <span className="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#faq" className="btn btn-ghost">
+              Read the FAQ
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
