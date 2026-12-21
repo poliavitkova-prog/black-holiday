@@ -516,3 +516,31 @@
   font-size: 0.78rem;
   background: rgba(148, 163, 184, 0.06);
 }
+
+.festivalLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  background-image: linear-gradient(var(--color-primary), var(--color-primary));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    color var(--transition),
+    background-size var(--transition);
+}
+
+.festivalLink:hover {
+  color: var(--color-primary);
+  background-size: 100% 2px;
+}
+
+.externalIcon {
+  font-size: 0.85em;
+  color: var(--color-primary);
+  transition: transform var(--transition);
+}
+
+.festivalLink:hover .externalIcon {
+  transform: translate(2px, -2px);
+}

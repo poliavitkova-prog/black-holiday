@@ -12,6 +12,8 @@ export type Vibe = "front" | "discover" | "party" | "comfort";
 export interface Festival {
   id: string;
   name: string;
+  /** Official website, checked by hand. */
+  url: string;
   city: string;
   /** Country value from countries.ts. */
   country: string;
@@ -29,6 +31,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "wacken",
     name: "Wacken Open Air",
+    url: "https://www.wacken.com",
     city: "Wacken",
     country: "germany",
     months: ["july", "august"],
@@ -42,6 +45,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "hellfest",
     name: "Hellfest",
+    url: "https://hellfest.fr",
     city: "Clisson",
     country: "france",
     months: ["june"],
@@ -55,6 +59,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "graspop",
     name: "Graspop Metal Meeting",
+    url: "https://www.graspop.be",
     city: "Dessel",
     country: "belgium",
     months: ["june"],
@@ -68,6 +73,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "brutal-assault",
     name: "Brutal Assault",
+    url: "https://brutalassault.cz",
     city: "Jaroměř",
     country: "czechia",
     months: ["august"],
@@ -81,6 +87,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "summer-breeze",
     name: "Summer Breeze Open Air",
+    url: "https://www.summer-breeze.de",
     city: "Dinkelsbühl",
     country: "germany",
     months: ["august"],
@@ -94,6 +101,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "party-san",
     name: "Party.San Open Air",
+    url: "https://www.party-san.de",
     city: "Schlotheim",
     country: "germany",
     months: ["august"],
@@ -107,6 +115,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "tuska",
     name: "Tuska",
+    url: "https://tuska.fi",
     city: "Helsinki",
     country: "finland",
     months: ["june", "july"],
@@ -120,6 +129,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "copenhell",
     name: "Copenhell",
+    url: "https://copenhell.dk",
     city: "Copenhagen",
     country: "denmark",
     months: ["june"],
@@ -133,6 +143,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "inferno",
     name: "Inferno Metal Festival",
+    url: "https://infernofestival.no",
     city: "Oslo",
     country: "norway",
     months: ["march", "april"],
@@ -146,6 +157,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "roadburn",
     name: "Roadburn",
+    url: "https://roadburn.com",
     city: "Tilburg",
     country: "netherlands",
     months: ["april"],
@@ -159,6 +171,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "bloodstock",
     name: "Bloodstock Open Air",
+    url: "https://bloodstock.uk.com",
     city: "Catton Park, Derbyshire",
     country: "united-kingdom",
     months: ["august"],
@@ -172,6 +185,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "download",
     name: "Download Festival",
+    url: "https://downloadfestival.co.uk",
     city: "Donington Park",
     country: "united-kingdom",
     months: ["june"],
@@ -185,6 +199,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "resurrection",
     name: "Resurrection Fest",
+    url: "https://www.resurrectionfest.es",
     city: "Viveiro",
     country: "spain",
     months: ["june", "july"],
@@ -198,6 +213,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "alcatraz",
     name: "Alcatraz Metal Festival",
+    url: "https://www.alcatraz.be",
     city: "Kortrijk",
     country: "belgium",
     months: ["august"],
@@ -211,6 +227,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "midgardsblot",
     name: "Midgardsblot",
+    url: "https://midgardsblot.no",
     city: "Borre",
     country: "norway",
     months: ["august"],
@@ -224,6 +241,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "tons-of-rock",
     name: "Tons of Rock",
+    url: "https://www.tonsofrock.no",
     city: "Oslo",
     country: "norway",
     months: ["june"],
@@ -237,6 +255,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "sweden-rock",
     name: "Sweden Rock Festival",
+    url: "https://swedenrock.com",
     city: "Sölvesborg",
     country: "sweden",
     months: ["june"],
@@ -248,21 +267,9 @@ export const festivals: readonly Festival[] = [
     days: 4,
   },
   {
-    id: "metaldays",
-    name: "Metaldays",
-    city: "Velenje",
-    country: "slovenia",
-    months: ["july"],
-    genres: ["death", "black", "thrash", "doom", "power"],
-    setting: "open-air",
-    camping: true,
-    size: "medium",
-    vibes: ["party", "discover"],
-    days: 5,
-  },
-  {
     id: "masters-of-rock",
     name: "Masters of Rock",
+    url: "https://www.mastersofrock.cz",
     city: "Vizovice",
     country: "czechia",
     months: ["july"],
@@ -276,6 +283,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "keep-it-true",
     name: "Keep It True",
+    url: "https://keep-it-true.de",
     city: "Lauda-Königshofen",
     country: "germany",
     months: ["april"],
@@ -289,6 +297,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "eindhoven-metal-meeting",
     name: "Eindhoven Metal Meeting",
+    url: "https://eindhovenmetalmeeting.com",
     city: "Eindhoven",
     country: "netherlands",
     months: ["december"],
@@ -302,6 +311,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "dark-easter",
     name: "Dark Easter Metal Meeting",
+    url: "https://mrw-concerts.de/darkeastermetalmeeting/",
     city: "Munich",
     country: "germany",
     months: ["march", "april"],
@@ -315,6 +325,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "ragnarok",
     name: "Ragnarök Festival",
+    url: "https://ragnaroek-festival.com",
     city: "Lichtenfels",
     country: "germany",
     months: ["march", "april"],
@@ -328,6 +339,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "rockstadt",
     name: "Rockstadt Extreme Fest",
+    url: "https://rockstadtextremefest.ro",
     city: "Râșnov",
     country: "romania",
     months: ["august"],
@@ -341,6 +353,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "kilkim-zaibu",
     name: "Kilkim Žaibu",
+    url: "https://kilkimzaibu.com/en",
     city: "Varniai",
     country: "lithuania",
     months: ["june"],
@@ -354,6 +367,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "leyendas",
     name: "Leyendas del Rock",
+    url: "https://www.leyendasdelrockfestival.com",
     city: "Villena",
     country: "spain",
     months: ["august"],
@@ -367,6 +381,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "maryland-deathfest",
     name: "Maryland Deathfest",
+    url: "https://deathfests.com",
     city: "Baltimore",
     country: "united-states",
     months: ["may"],
@@ -380,6 +395,7 @@ export const festivals: readonly Festival[] = [
   {
     id: "progpower-usa",
     name: "ProgPower USA",
+    url: "https://progpowerusa.com",
     city: "Atlanta",
     country: "united-states",
     months: ["september"],

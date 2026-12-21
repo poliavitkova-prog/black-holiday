@@ -488,7 +488,7 @@ export function planToText(plan: Plan): string {
   if (plan.festivals.picks.length) {
     lines.push("FESTIVAL PICKS (check official sites for this year's dates)");
     for (const pick of plan.festivals.picks) {
-      lines.push(`- ${pick.festival.name}, ${pick.festival.city}, ${pick.countryLabel}: usually ${pick.monthsLabel}`);
+      lines.push(`- ${pick.festival.name}, ${pick.festival.city}, ${pick.countryLabel}: usually ${pick.monthsLabel} (${pick.festival.url})`);
     }
     lines.push("");
   }

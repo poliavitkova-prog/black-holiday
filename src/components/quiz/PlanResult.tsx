@@ -99,7 +99,15 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultPr
             {plan.festivals.picks.map((pick, index) => (
               <li key={pick.festival.id} className={`${styles.festivalCard} ${index === 0 ? styles.festivalTop : ""}`}>
                 <p className={styles.festivalRank}>{index === 0 ? "Top pick" : pick.exact ? `Option ${index + 1}` : "Close match"}</p>
-                <h3 className={styles.festivalName}>{pick.festival.name}</h3>
+                <h3 className={styles.festivalName}>
+                  <a href={pick.festival.url} target="_blank" rel="noopener noreferrer" className={styles.festivalLink}>
+                    {pick.festival.name}
+                    <span className={styles.externalIcon} aria-hidden="true">
+                      ↗
+                    </span>
+                    <span className="visually-hidden"> (official website, opens in a new tab)</span>
+                  </a>
+                </h3>
                 <p className={styles.festivalWhere}>
                   {pick.festival.city}, {pick.countryLabel}
                 </p>
@@ -134,7 +142,7 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultPr
           </ol>
           <p className={styles.disclaimer}>
             Months are when each festival usually happens. Dates, line-ups and prices change every year, so check the
-            official website before you book.
+            festival&apos;s official website (click its name) before you book.
           </p>
         </section>
 
