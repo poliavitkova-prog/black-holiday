@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { heroStats } from "@/content/landing";
 import styles from "./Hero.module.css";
 
@@ -23,9 +24,9 @@ export function Hero() {
           </p>
 
           <div className={styles.actions}>
-            <a href="#questions" className="btn btn-primary">
+            <Link href="/plan" className="btn btn-primary">
               Start planning <span className="btn-arrow" aria-hidden="true">→</span>
-            </a>
+            </Link>
             <a href="#how-it-works" className="btn btn-ghost">
               See how it works
             </a>

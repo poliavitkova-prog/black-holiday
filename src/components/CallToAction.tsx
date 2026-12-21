@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./CallToAction.module.css";
 
 export function CallToAction() {
@@ -13,9 +14,9 @@ export function CallToAction() {
             Eight questions, about three minutes, one plan. Grab your crew and get started.
           </p>
           <div className={styles.actions}>
-            <a href="#questions" className="btn btn-primary">
+            <Link href="/plan" className="btn btn-primary">
               Start planning <span className="btn-arrow" aria-hidden="true">→</span>
-            </a>
+            </Link>
             <a href="#faq" className="btn btn-ghost">
               Read the FAQ
             </a>

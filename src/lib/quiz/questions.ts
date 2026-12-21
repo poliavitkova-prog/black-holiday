@@ -1,0 +1,142 @@
+// The questions the planner asks. Used by both the quiz and the landing-page preview,
+// so there is a single source of truth.
+
+export type QuestionId =
+  | "genres"
+  | "month"
+  | "length"
+  | "budget"
+  | "stay"
+  | "travel"
+  | "crew"
+  | "priority";
+
+export interface Option {
+  value: string;
+  label: string;
+}
+
+export interface Question {
+  id: QuestionId;
+  prompt: string;
+  help: string;
+  /** "multi" lets people pick more than one option. */
+  type: "single" | "multi";
+  options: readonly Option[];
+}
+
+/** Every answer is stored as a list of option values, even for single-choice questions. */
+export type Answers = Partial<Record<QuestionId, string[]>>;
+
+export const questions: readonly Question[] = [
+  {
+    id: "genres",
+    prompt: "Which subgenres get you moving?",
+    help: "Pick as many as you like.",
+    type: "multi",
+    options: [
+      { value: "black", label: "Black" },
+      { value: "death", label: "Death" },
+      { value: "doom", label: "Doom" },
+      { value: "thrash", label: "Thrash" },
+      { value: "power", label: "Power" },
+      { value: "prog", label: "Prog" },
+    ],
+  },
+  {
+    id: "month",
+    prompt: "When can you get away?",
+    help: "Most open-air festivals happen in summer.",
+    type: "single",
+    options: [
+      { value: "june", label: "June" },
+      { value: "july", label: "July" },
+      { value: "august", label: "August" },
+      { value: "flexible", label: "Flexible" },
+    ],
+  },
+  {
+    id: "length",
+    prompt: "How long do you want to stay?",
+    help: "Counting festival days, not travel days.",
+    type: "single",
+    options: [
+      { value: "day", label: "One day" },
+      { value: "weekend", label: "A weekend (2–3 days)" },
+      { value: "full", label: "The full fest (4+ days)" },
+    ],
+  },
+  {
+    id: "budget",
+    prompt: "What's your total budget?",
+    help: "Per person, for everything: ticket, travel, stay, food and merch.",
+    type: "single",
+    options: [
+      { value: "under-300", label: "Under €300" },
+      { value: "300-700", label: "€300–700" },
+      { value: "700-1200", label: "€700–1,200" },
+      { value: "unlimited", label: "Sky's the limit" },
+    ],
+  },
+  {
+    id: "stay",
+    prompt: "Where do you want to sleep?",
+    help: "Or not sleep. We won't judge.",
+    type: "single",
+    options: [
+      { value: "tent", label: "Tent" },
+      { value: "campervan", label: "Campervan" },
+      { value: "glamping", label: "Glamping" },
+      { value: "hotel", label: "Hotel nearby" },
+    ],
+  },
+  {
+    id: "travel",
+    prompt: "How do you want to get there?",
+    help: "Pick the one you'd prefer.",
+    type: "single",
+    options: [
+      { value: "drive", label: "Drive" },
+      { value: "train", label: "Train" },
+      { value: "fly", label: "Fly" },
+      { value: "bus", label: "Bus with the crew" },
+    ],
+  },
+  {
+    id: "crew",
+    prompt: "Who's coming along?",
+    help: "This changes how costs can be split.",
+    type: "single",
+    options: [
+      { value: "solo", label: "Solo" },
+      { value: "duo", label: "Duo" },
+      { value: "small", label: "Small crew (3–5)" },
+      { value: "horde", label: "Whole horde (6+)" },
+    ],
+  },
+  {
+    id: "priority",
+    prompt: "What matters most to you?",
+    help: "The plan leans towards this.",
+    type: "single",
+    options: [
+      { value: "front", label: "Front row for the headliners" },
+      { value: "discover", label: "Discovering new bands" },
+      { value: "party", label: "Campsite party" },
+      { value: "comfort", label: "Comfort and rest" },
+    ],
+  },
+];
+
+export function isAnswered(question: Question, answers: Answers): boolean {
+  return (answers[question.id]?.length ?? 0) > 0;
+}
+
+export function isComplete(answers: Answers): boolean {
+  return questions.every((question) => isAnswered(question, answers));
+}
+
+export function labelFor(questionId: QuestionId, value: string): string {
+  const question = questions.find((q) => q.id === questionId);
+  return question?.options.find((option) => option.value === value)?.label ?? value;
+}

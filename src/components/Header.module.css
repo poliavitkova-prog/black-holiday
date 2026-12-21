@@ -44,6 +44,7 @@
 }
 
 .cta {
+  white-space: nowrap;
   min-height: 40px;
   padding: 0.5rem 1rem;
   font-size: 0.875rem;

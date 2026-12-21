@@ -1,0 +1,217 @@
+.quiz {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+/* ---------- Progress ---------- */
+.progressWrap {
+  margin-bottom: 1.5rem;
+}
+
+.progressText {
+  font-family: var(--font-code);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+}
+
+.progressLabel {
+  color: var(--color-muted);
+}
+
+.progressTotal {
+  color: var(--color-muted);
+}
+
+.progressTrack {
+  height: 6px;
+  margin-top: 0.6rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transition: width 400ms var(--ease);
+}
+
+/* ---------- Question card ---------- */
+.card {
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.7), rgba(19, 28, 51, 0.9));
+  box-shadow: 0 30px 80px -40px rgba(129, 140, 248, 0.5);
+}
+
+.fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+}
+
+.prompt {
+  font-size: clamp(1.6rem, 4.5vw, 2.25rem);
+  font-weight: 700;
+}
+
+.prompt:focus {
+  outline: none;
+}
+
+.prompt:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 6px;
+}
+
+.help {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+}
+
+.options {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  animation: fadeIn 300ms var(--ease);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 56px;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.55);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.option:hover {
+  border-color: rgba(129, 140, 248, 0.5);
+  background: rgba(129, 140, 248, 0.08);
+}
+
+.option:active {
+  transform: scale(0.99);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.optionChecked {
+  border-color: var(--color-primary);
+  background: rgba(129, 140, 248, 0.14);
+}
+
+.optionChecked:hover {
+  border-color: var(--color-primary);
+}
+
+.optionLabel {
+  font-weight: 500;
+}
+
+/* Custom radio / checkbox marker */
+.marker {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-muted);
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.markerRound {
+  border-radius: 50%;
+}
+
+.markerBox {
+  border-radius: 5px;
+}
+
+.optionChecked .marker {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.optionChecked .markerRound::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.optionChecked .markerBox::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--color-bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.error {
+  margin-top: 1rem;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+/* ---------- Navigation ---------- */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.actions :global(.btn):disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.actions :global(.btn-ghost):disabled:hover {
+  border-color: var(--color-border);
+  color: var(--color-text);
+  background: transparent;
+}
+
+@media (min-width: 640px) {
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

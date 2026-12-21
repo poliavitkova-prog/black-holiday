@@ -77,20 +77,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
+  gap: 1rem 1.25rem;
+  margin-top: 2.25rem;
   font-size: 0.95rem;
   color: var(--color-muted);
 }
 
-.noteTag {
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  font-family: var(--font-code);
-  font-size: 0.75rem;
-  color: var(--color-bg);
-  background: var(--color-secondary);
-}
 
 @media (min-width: 640px) {
   .grid {
@@ -98,8 +90,8 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1100px) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

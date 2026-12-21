@@ -1,8 +1,9 @@
+import Link from "next/link";
 import styles from "./Logo.module.css";
 
 export function Logo() {
   return (
-    <a href="#top" className={styles.logo} aria-label="Black Holiday, back to top">
+    <Link href="/" className={styles.logo} aria-label="Black Holiday home">
       <svg
         className={styles.mark}
         viewBox="0 0 32 32"
@@ -24,6 +25,6 @@ export function Logo() {
       <span className={styles.text}>
         black<span className={styles.dot}>_</span>holiday
       </span>
-    </a>
+    </Link>
   );
 }

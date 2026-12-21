@@ -15,7 +15,6 @@ export default function Home() {
       </a>
       <Header />
       <main id="main" tabIndex={-1}>
-        <span id="top" aria-hidden="true" />
         <Hero />
         <HowItWorks />
         <QuestionPreview />

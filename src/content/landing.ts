@@ -1,10 +1,10 @@
 // All copy for the landing page lives here, so wording can change without touching layout code.
 
 export const navLinks = [
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#questions", label: "Questions" },
-  { href: "#features", label: "What you get" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#questions", label: "Questions" },
+  { href: "/#features", label: "What you get" },
+  { href: "/#faq", label: "FAQ" },
 ] as const;
 
 export const heroStats = [
@@ -28,39 +28,6 @@ export const steps = [
     number: "03",
     title: "Go to the show",
     body: "Share the plan with your crew, book what you need and spend your energy in the pit, not in spreadsheets.",
-  },
-] as const;
-
-export const questions = [
-  {
-    id: "genre",
-    prompt: "Which subgenres get you moving?",
-    options: ["Black", "Death", "Doom", "Thrash", "Power", "Prog"],
-  },
-  {
-    id: "dates",
-    prompt: "When can you get away?",
-    options: ["June", "July", "August", "Flexible"],
-  },
-  {
-    id: "budget",
-    prompt: "What's your total budget?",
-    options: ["Under €300", "€300–700", "€700–1,200", "Sky's the limit"],
-  },
-  {
-    id: "stay",
-    prompt: "Where do you want to sleep?",
-    options: ["Tent", "Campervan", "Glamping", "Hotel nearby"],
-  },
-  {
-    id: "travel",
-    prompt: "How do you want to get there?",
-    options: ["Drive", "Train", "Fly", "Bus with the crew"],
-  },
-  {
-    id: "crew",
-    prompt: "Who's coming along?",
-    options: ["Solo", "Duo", "Small crew", "Whole horde"],
   },
 ] as const;
 
