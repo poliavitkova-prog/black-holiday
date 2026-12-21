@@ -444,3 +444,75 @@
   text-align: right;
   font-family: var(--font-code);
 }
+
+/* ---------- Festival picks ---------- */
+.festivalGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.festivalCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.55);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.festivalCard:hover {
+  border-color: rgba(244, 114, 182, 0.5);
+  box-shadow: 0 18px 50px -26px rgba(244, 114, 182, 0.5);
+  transform: translateY(-3px);
+}
+
+.festivalTop {
+  border-color: rgba(129, 140, 248, 0.6);
+  background:
+    radial-gradient(320px circle at 0% 0%, rgba(129, 140, 248, 0.18), transparent 70%),
+    rgba(15, 23, 42, 0.55);
+}
+
+.festivalRank {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.festivalTop .festivalRank {
+  color: var(--color-secondary);
+}
+
+.festivalName {
+  margin-top: 0.35rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.festivalWhere {
+  margin-top: 0.15rem;
+  color: var(--color-muted);
+}
+
+.festivalTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.festivalTags li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: rgba(148, 163, 184, 0.06);
+}

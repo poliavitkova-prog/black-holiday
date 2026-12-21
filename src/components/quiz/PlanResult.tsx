@@ -18,6 +18,12 @@ const STATUS_LABEL: Record<Plan["budget"]["status"], string> = {
   open: "No limit",
 };
 
+const SETTING_LABEL: Record<Plan["festivals"]["picks"][number]["festival"]["setting"], string> = {
+  "open-air": "Open-air",
+  city: "Open-air in a city",
+  indoor: "Indoor",
+};
+
 export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const { budget } = plan;
@@ -81,6 +87,57 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultPr
       </header>
 
       <div className={styles.grid}>
+        {/* Festival picks */}
+        <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="festivals-title">
+          <h2 id="festivals-title" className={styles.panelTitle}>
+            Festivals for you
+          </h2>
+          <p className={styles.panelLead}>
+            {plan.festivals.note ?? "The best matches for your answers. The rest of the plan is built around the top pick."}
+          </p>
+          <ol className={styles.festivalGrid}>
+            {plan.festivals.picks.map((pick, index) => (
+              <li key={pick.festival.id} className={`${styles.festivalCard} ${index === 0 ? styles.festivalTop : ""}`}>
+                <p className={styles.festivalRank}>{index === 0 ? "Top pick" : pick.exact ? `Option ${index + 1}` : "Close match"}</p>
+                <h3 className={styles.festivalName}>{pick.festival.name}</h3>
+                <p className={styles.festivalWhere}>
+                  {pick.festival.city}, {pick.countryLabel}
+                </p>
+                <ul className={styles.festivalTags} aria-label="Festival details">
+                  <li>Usually {pick.monthsLabel}</li>
+                  <li>{SETTING_LABEL[pick.festival.setting]}</li>
+                  <li>{pick.festival.camping ? "Campsite" : "No campsite"}</li>
+                  <li>About {pick.festival.days} days</li>
+                </ul>
+                {pick.reasons.length > 0 && (
+                  <>
+                    <h4 className={styles.subTitle}>Why it fits</h4>
+                    <ul className={`${styles.list} ${styles.pros}`}>
+                      {pick.reasons.map((reason) => (
+                        <li key={reason}>{reason}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {pick.watchOuts.length > 0 && (
+                  <>
+                    <h4 className={styles.subTitle}>Watch out</h4>
+                    <ul className={`${styles.list} ${styles.cons}`}>
+                      {pick.watchOuts.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
+          <p className={styles.disclaimer}>
+            Months are when each festival usually happens. Dates, line-ups and prices change every year, so check the
+            official website before you book.
+          </p>
+        </section>
+
         {/* Budget */}
         <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="budget-title">
           <div className={styles.panelHead}>

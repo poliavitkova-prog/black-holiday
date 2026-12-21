@@ -23,8 +23,8 @@ export const steps = [
   },
   {
     number: "02",
-    title: "Get your plan",
-    body: "Black Holiday turns your answers into a clear plan: dates, budget split, travel and a packing checklist.",
+    title: "Get your festival and plan",
+    body: "Black Holiday picks the festivals that fit you best, then plans the trip: timeline, budget, travel and a packing checklist.",
   },
   {
     number: "03",
@@ -36,8 +36,8 @@ export const steps = [
 export const features = [
   {
     icon: "calendar",
-    title: "Date-ready timeline",
-    body: "A day-by-day outline from travel day to the last encore, so nothing sneaks up on you.",
+    title: "Festival picks",
+    body: "Your top three festival matches for your genres, month and travel range, with a timeline built around the best one.",
   },
   {
     icon: "wallet",
@@ -85,8 +85,13 @@ export const faqs = [
       "No. Black Holiday helps you plan and decide. You book tickets, travel and places to stay yourself, wherever you prefer.",
   },
   {
+    question: "Which festivals can it recommend?",
+    answer:
+      "A hand-picked list of well-known metal festivals, mostly in Europe, from huge open-airs to small indoor fests. Dates change every year, so always check the festival's official website before booking.",
+  },
+  {
     question: "Is it only for big festivals?",
     answer:
-      "Not at all. The questions work just as well for a small open-air weekend as for a huge multi-stage event.",
+      "Not at all. The list mixes small, specialist festivals with huge multi-stage events, and the questions help find the right size for you.",
   },
 ] as const;
