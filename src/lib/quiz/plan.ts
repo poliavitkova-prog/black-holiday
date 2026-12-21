@@ -35,6 +35,8 @@ export interface Plan {
   blurb: string;
   facts: { label: string; value: string }[];
   festivals: FestivalMatch;
+  /** The festival the rest of the plan is built around. */
+  selectedId: string | null;
   warnings: string[];
   budget: {
     lines: BudgetLine[];
@@ -194,7 +196,11 @@ function travelOption(
 
 /* ---------- The rules ---------- */
 
-export function buildPlan(answers: Answers): Plan {
+/**
+ * Builds the plan. By default it's built around the top festival pick; pass `festivalId`
+ * to build it around one of the other picks instead.
+ */
+export function buildPlan(answers: Answers, festivalId?: string | null): Plan {
   const genres = answers.genres?.length ? answers.genres : ["black"];
   const month = first(answers, "month", "flexible") as Month;
   const lengthKey = first(answers, "length", "weekend") as keyof typeof LENGTH;
@@ -214,7 +220,8 @@ export function buildPlan(answers: Answers): Plan {
 
   /* Festivals: the top pick drives distance, season and the rest of the plan. */
   const match = recommendFestivals(answers);
-  const top = match.picks[0];
+  const top = match.picks.find((pick) => pick.festival.id === festivalId) ?? match.picks[0];
+  const isTopPick = top === match.picks[0];
   const festival = top?.festival;
   // Travel is priced for the top pick when we know where you live, otherwise for the furthest you'd go.
   const origin: Origin = top?.distance ?? radius;
@@ -355,7 +362,7 @@ export function buildPlan(answers: Answers): Plan {
   };
   const festivalIntro =
     festival && top
-      ? `Our top pick: ${festival.name} in ${festival.city}, ${top.countryLabel}, usually in ${top.monthsLabel}.`
+      ? `${isTopPick ? "Our top pick" : "Your pick"}: ${festival.name} in ${festival.city}, ${top.countryLabel}, usually in ${top.monthsLabel}.`
       : whereTip[radius];
   const blurb = [festivalIntro, seasonTip[season], priorityTip[priority]].filter(Boolean).join(" ");
 
@@ -470,6 +477,7 @@ export function buildPlan(answers: Answers): Plan {
     blurb,
     facts,
     festivals: match,
+    selectedId: festival?.id ?? null,
     warnings,
     budget: { lines, total, limit, status, message, savings },
     timeline,

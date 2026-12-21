@@ -9,6 +9,7 @@ interface PlanResultProps {
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   onRestart: () => void;
   onEdit: () => void;
+  onSelectFestival: (id: string) => void;
 }
 
 const STATUS_LABEL: Record<Plan["budget"]["status"], string> = {
@@ -24,9 +25,10 @@ const SETTING_LABEL: Record<Plan["festivals"]["picks"][number]["festival"]["sett
   indoor: "Indoor",
 };
 
-export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultProps) {
+export function PlanResult({ plan, headingRef, onRestart, onEdit, onSelectFestival }: PlanResultProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const { budget } = plan;
+  const selectedFestival = plan.festivals.picks.find((pick) => pick.festival.id === plan.selectedId);
 
   async function copyPlan() {
     try {
@@ -93,11 +95,15 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultPr
             Festivals for you
           </h2>
           <p className={styles.panelLead}>
-            {plan.festivals.note ?? "The best matches for your answers. The rest of the plan is built around the top pick."}
+            {plan.festivals.note ? `${plan.festivals.note} ` : "The best matches for your answers. "}
+            Pick one and the budget, travel, timeline and packing list below update for it.
           </p>
           <ol className={styles.festivalGrid}>
             {plan.festivals.picks.map((pick, index) => (
-              <li key={pick.festival.id} className={`${styles.festivalCard} ${index === 0 ? styles.festivalTop : ""}`}>
+              <li
+                key={pick.festival.id}
+                className={`${styles.festivalCard} ${pick.festival.id === plan.selectedId ? styles.festivalSelected : ""}`}
+              >
                 <p className={styles.festivalRank}>{index === 0 ? "Top pick" : pick.exact ? `Option ${index + 1}` : "Close match"}</p>
                 <h3 className={styles.festivalName}>
                   <a href={pick.festival.url} target="_blank" rel="noopener noreferrer" className={styles.festivalLink}>
@@ -137,9 +143,31 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit }: PlanResultPr
                     </ul>
                   </>
                 )}
+                <div className={styles.festivalAction}>
+                  <button
+                    type="button"
+                    className={`btn ${pick.festival.id === plan.selectedId ? "btn-primary" : "btn-ghost"} ${styles.festivalChoose}`}
+                    aria-pressed={pick.festival.id === plan.selectedId}
+                    onClick={() => onSelectFestival(pick.festival.id)}
+                  >
+                    {pick.festival.id === plan.selectedId ? (
+                      <>
+                        <span aria-hidden="true">✓</span> Planning this one
+                      </>
+                    ) : (
+                      <>
+                        Plan this festival
+                        <span className="visually-hidden">: {pick.festival.name}</span>
+                      </>
+                    )}
+                  </button>
+                  </div>
               </li>
             ))}
           </ol>
+          <p className="visually-hidden" role="status">
+            {selectedFestival ? `The plan below is for ${selectedFestival.festival.name}.` : ""}
+          </p>
           <p className={styles.disclaimer}>
             Months are when each festival usually happens. Dates, line-ups and prices change every year, so check the
             festival&apos;s official website (click its name) before you book.
