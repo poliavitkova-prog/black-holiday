@@ -21,8 +21,10 @@ export interface TravelOption {
   time: string;
   /** False when the mode can't really get you there (e.g. driving from another continent). */
   realistic: boolean;
-  /** The option used for the budget estimate. */
+  /** The option used for the budget estimate: your choice, or the cheapest if you haven't chosen. */
   recommended: boolean;
+  /** The cheapest option that works. */
+  cheapest: boolean;
   /** Not picked by the user, but added because nothing they picked works. */
   added: boolean;
   pros: string[];
@@ -37,6 +39,8 @@ export interface Plan {
   festivals: FestivalMatch;
   /** The festival the rest of the plan is built around. */
   selectedId: string | null;
+  /** True when the person picked a travel option themselves. */
+  travelChosen: boolean;
   warnings: string[];
   budget: {
     lines: BudgetLine[];
@@ -187,6 +191,7 @@ function travelOption(
     time: TRAVEL_TIME[mode][origin],
     realistic,
     recommended: false,
+    cheapest: false,
     added,
     pros: realistic ? info.pros : [],
     cons,
@@ -198,9 +203,10 @@ function travelOption(
 
 /**
  * Builds the plan. By default it's built around the top festival pick; pass `festivalId`
- * to build it around one of the other picks instead.
+ * to build it around one of the other picks instead, and `travelMode` to budget with a
+ * travel option of your choice instead of the cheapest one.
  */
-export function buildPlan(answers: Answers, festivalId?: string | null): Plan {
+export function buildPlan(answers: Answers, festivalId?: string | null, travelMode?: string | null): Plan {
   const genres = answers.genres?.length ? answers.genres : ["black"];
   const month = first(answers, "month", "flexible") as Month;
   const lengthKey = first(answers, "length", "weekend") as keyof typeof LENGTH;
@@ -240,7 +246,12 @@ export function buildPlan(answers: Answers, festivalId?: string | null): Plan {
     );
   }
   const workable = travel.filter((option) => option.realistic);
-  const chosen = workable.reduce((cheapest, option) => (option.cost < cheapest.cost ? option : cheapest));
+  const cheapest = workable.reduce((best, option) => (option.cost < best.cost ? option : best));
+  cheapest.cheapest = true;
+  // Use the option you picked, if it can get you there; otherwise the cheapest one.
+  const picked = workable.find((option) => option.mode === travelMode);
+  const travelChosen = Boolean(picked);
+  const chosen = picked ?? cheapest;
   chosen.recommended = true;
   const flying = chosen.mode === "fly";
 
@@ -261,7 +272,7 @@ export function buildPlan(answers: Answers, festivalId?: string | null): Plan {
     amount: chosen.cost,
     note: [
       top?.distance && festival ? `priced for travel to ${festival.name}` : "priced for the furthest you'd go",
-      workable.length > 1 ? "cheapest of your travel options" : "",
+      travelChosen ? "the way you chose to travel" : workable.length > 1 ? "cheapest of your travel options" : "",
       sharedCar > 1 ? `split between ${sharedCar} people per car` : "",
     ]
       .filter(Boolean)
@@ -387,20 +398,28 @@ export function buildPlan(answers: Answers, festivalId?: string | null): Plan {
         ? "Shortlist two or three festivals that fit your genres, then pick a date."
         : `Shortlist festivals in ${monthName} and grab early-bird tickets.`,
   });
-  if (travel.some((t) => t.mode === "fly" && t.realistic)) {
+  // Once you've chosen how to travel, the timeline only covers that option.
+  const plannedModes = travelChosen ? [chosen] : workable;
+  if (plannedModes.some((t) => t.mode === "fly")) {
     timeline.push({ when: "As soon as dates are set", what: "Compare flights: prices rise as the festival gets closer." });
   }
   if (stayKey === "hotel" || stayKey === "glamping" || stayKey === "campervan") {
     timeline.push({ when: "3 months before", what: `Book your ${labelFor("stay", stayKey).toLowerCase()}: they sell out first.` });
   }
-  if (travel.some((t) => t.mode === "train" && t.realistic)) {
+  if (plannedModes.some((t) => t.mode === "train")) {
     timeline.push({ when: "8–10 weeks before", what: "Check train times and book as soon as sales open." });
   }
-  if (workable.length > 1) {
+  if (!travelChosen && workable.length > 1) {
     timeline.push({ when: "6 weeks before", what: `Decide how you're travelling: ${joinList(workable.map((t) => t.label.toLowerCase()), "or")}.` });
+  }
+  if (travelChosen && chosen.mode === "bus") {
+    timeline.push({ when: "5 weeks before", what: "Book the bus and collect everyone's share of the cost." });
   }
   if (crewSize > 1) {
     timeline.push({ when: "1 month before", what: "Agree on a shared budget and who pays for what." });
+  }
+  if (travelChosen && chosen.mode === "drive") {
+    timeline.push({ when: "2 weeks before", what: "Check the car, plan the route and agree who drives when." });
   }
   timeline.push({ when: "1 week before", what: "Check the running order and mark your must-see bands." });
   timeline.push({ when: "2 days before", what: "Pack, charge everything and download your tickets." });
@@ -429,6 +448,15 @@ export function buildPlan(answers: Answers, festivalId?: string | null): Plan {
     hotel: ["Hotel booking confirmation", "Comfy shoes for the walk back", "A small day bag"],
   };
   packing.push({ group: `For your ${labelFor("stay", stayKey).toLowerCase()}`, items: stayItems[stayKey] });
+
+  // Follows the travel option in the budget: your choice, or the cheapest one.
+  const journeyItems: Record<TravelMode, string[]> = {
+    drive: ["Driving licence and car papers", "Phone mount and charger for the car", "Snacks and water for the road"],
+    train: ["Train tickets (on your phone and printed)", "Snacks for the journey", "A bag you can lift onto the luggage rack"],
+    bus: ["Bus tickets and pickup time", "Neck pillow", "Snacks and water for the ride"],
+    fly: ["Boarding passes", "Check the airline's bag size and liquid rules", "Tent pegs, tools and knives go in checked luggage"],
+  };
+  packing.push({ group: `For the journey (${chosen.label.toLowerCase()})`, items: journeyItems[chosen.mode as TravelMode] });
 
   const weather: Record<Season, string[]> = {
     summer: ["Sunscreen", "Cap or hat", "Electrolyte tablets", "Light rain jacket"],
@@ -478,6 +506,7 @@ export function buildPlan(answers: Answers, festivalId?: string | null): Plan {
     facts,
     festivals: match,
     selectedId: festival?.id ?? null,
+    travelChosen,
     warnings,
     budget: { lines, total, limit, status, message, savings },
     timeline,
@@ -522,7 +551,13 @@ export function planToText(plan: Plan): string {
       lines.push(`- ${option.label}: not possible for this trip`);
       continue;
     }
-    const tag = option.added ? " (added: the only way there)" : option.recommended ? " (cheapest that works)" : "";
+    const tag = option.added
+      ? " (added: the only way there)"
+      : option.recommended
+        ? plan.travelChosen
+          ? " (your choice)"
+          : " (cheapest that works)"
+        : "";
     lines.push(`- ${option.label}${tag}: about €${option.cost} per person, ${option.time.toLowerCase()}`);
   }
   lines.push("");

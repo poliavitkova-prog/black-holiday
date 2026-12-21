@@ -10,6 +10,7 @@ interface PlanResultProps {
   onRestart: () => void;
   onEdit: () => void;
   onSelectFestival: (id: string) => void;
+  onSelectTravel: (mode: string) => void;
 }
 
 const STATUS_LABEL: Record<Plan["budget"]["status"], string> = {
@@ -25,10 +26,18 @@ const SETTING_LABEL: Record<Plan["festivals"]["picks"][number]["festival"]["sett
   indoor: "Indoor",
 };
 
-export function PlanResult({ plan, headingRef, onRestart, onEdit, onSelectFestival }: PlanResultProps) {
+export function PlanResult({
+  plan,
+  headingRef,
+  onRestart,
+  onEdit,
+  onSelectFestival,
+  onSelectTravel,
+}: PlanResultProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const { budget } = plan;
   const selectedFestival = plan.festivals.picks.find((pick) => pick.festival.id === plan.selectedId);
+  const chosenTravel = plan.travel.find((option) => option.recommended);
 
   async function copyPlan() {
     try {
@@ -174,6 +183,95 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit, onSelectFestiv
           </p>
         </section>
 
+        {/* Travel */}
+        <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="travel-title">
+          <h2 id="travel-title" className={styles.panelTitle}>
+            Getting there
+          </h2>
+          <p className={styles.panelLead}>
+            {plan.travel.filter((option) => option.realistic).length > 1
+              ? "Your options side by side, per person for a return trip. Pick how you'll travel and the budget, timeline and packing list follow."
+              : "Return trip, per person."}
+          </p>
+          <ul className={styles.travelGrid}>
+            {plan.travel.map((option) => (
+              <li
+                key={option.mode}
+                className={`${styles.travelCard} ${option.recommended ? styles.travelPick : ""} ${!option.realistic ? styles.travelOff : ""}`}
+              >
+                <div className={styles.travelHead}>
+                  <h3 className={styles.travelName}>{option.label}</h3>
+                  {option.cheapest && !option.added && (
+                    <span className={`${styles.status} ${styles.comfortable}`}>Cheapest</span>
+                  )}
+                  {option.added && <span className={`${styles.status} ${styles.tight}`}>Added: only way there</span>}
+                  {!option.realistic && <span className={`${styles.status} ${styles.over}`}>Not possible</span>}
+                </div>
+                <dl className={styles.travelStats}>
+                  <div>
+                    <dt>Cost</dt>
+                    <dd>{option.realistic ? `about €${option.cost}` : "–"}</dd>
+                  </div>
+                  <div>
+                    <dt>Time</dt>
+                    <dd>{option.time}</dd>
+                  </div>
+                </dl>
+                {option.pros.length > 0 && (
+                  <>
+                    <h4 className={styles.subTitle}>Good</h4>
+                    <ul className={`${styles.list} ${styles.pros}`}>
+                      {option.pros.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <h4 className={styles.subTitle}>Watch out</h4>
+                <ul className={`${styles.list} ${styles.cons}`}>
+                  {option.cons.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                {option.tips.length > 0 && (
+                  <>
+                    <h4 className={styles.subTitle}>Tips</h4>
+                    <ul className={styles.list}>
+                      {option.tips.map((tip) => (
+                        <li key={tip}>{tip}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {option.realistic && plan.travel.filter((t) => t.realistic).length > 1 && (
+                  <div className={styles.festivalAction}>
+                    <button
+                      type="button"
+                      className={`btn ${option.recommended ? "btn-primary" : "btn-ghost"} ${styles.festivalChoose}`}
+                      aria-pressed={option.recommended}
+                      onClick={() => onSelectTravel(option.mode)}
+                    >
+                      {option.recommended ? (
+                        <>
+                          <span aria-hidden="true">✓</span> {plan.travelChosen ? "Travelling this way" : "In the budget"}
+                        </>
+                      ) : (
+                        <>
+                          Travel this way
+                          <span className="visually-hidden">: {option.label}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="visually-hidden" role="status">
+            {plan.travelChosen ? `The budget now uses ${chosenTravel?.label.toLowerCase()}.` : ""}
+          </p>
+        </section>
+
         {/* Budget */}
         <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="budget-title">
           <div className={styles.panelHead}>
@@ -235,71 +333,6 @@ export function PlanResult({ plan, headingRef, onRestart, onEdit, onSelectFestiv
             </>
           )}
           <p className={styles.disclaimer}>Rough estimates. Real prices depend on the festival and when you book.</p>
-        </section>
-
-        {/* Travel */}
-        <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="travel-title">
-          <h2 id="travel-title" className={styles.panelTitle}>
-            Getting there
-          </h2>
-          <p className={styles.panelLead}>
-            {plan.travel.length > 1
-              ? "Your options side by side. The budget uses the cheapest one that works."
-              : "Return trip, per person."}
-          </p>
-          <ul className={styles.travelGrid}>
-            {plan.travel.map((option) => (
-              <li
-                key={option.mode}
-                className={`${styles.travelCard} ${option.recommended ? styles.travelPick : ""} ${!option.realistic ? styles.travelOff : ""}`}
-              >
-                <div className={styles.travelHead}>
-                  <h3 className={styles.travelName}>{option.label}</h3>
-                  {option.recommended && !option.added && (
-                    <span className={`${styles.status} ${styles.comfortable}`}>Cheapest</span>
-                  )}
-                  {option.added && <span className={`${styles.status} ${styles.tight}`}>Added: only way there</span>}
-                  {!option.realistic && <span className={`${styles.status} ${styles.over}`}>Not possible</span>}
-                </div>
-                <dl className={styles.travelStats}>
-                  <div>
-                    <dt>Cost</dt>
-                    <dd>{option.realistic ? `about €${option.cost}` : "–"}</dd>
-                  </div>
-                  <div>
-                    <dt>Time</dt>
-                    <dd>{option.time}</dd>
-                  </div>
-                </dl>
-                {option.pros.length > 0 && (
-                  <>
-                    <h4 className={styles.subTitle}>Good</h4>
-                    <ul className={`${styles.list} ${styles.pros}`}>
-                      {option.pros.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                <h4 className={styles.subTitle}>Watch out</h4>
-                <ul className={`${styles.list} ${styles.cons}`}>
-                  {option.cons.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                {option.tips.length > 0 && (
-                  <>
-                    <h4 className={styles.subTitle}>Tips</h4>
-                    <ul className={styles.list}>
-                      {option.tips.map((tip) => (
-                        <li key={tip}>{tip}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* Timeline */}

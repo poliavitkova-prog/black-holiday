@@ -12,6 +12,7 @@ export function Quiz() {
   const [finished, setFinished] = useState(false);
   const [showError, setShowError] = useState(false);
   const [festivalId, setFestivalId] = useState<string | null>(null);
+  const [travelMode, setTravelMode] = useState<string | null>(null);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const hasInteracted = useRef(false);
@@ -62,6 +63,7 @@ export function Quiz() {
     hasInteracted.current = true;
     setAnswers({});
     setFestivalId(null);
+    setTravelMode(null);
     setStep(0);
     setFinished(false);
     window.scrollTo({ top: 0 });
@@ -70,6 +72,7 @@ export function Quiz() {
   function editAnswers() {
     hasInteracted.current = true;
     setFestivalId(null);
+    setTravelMode(null);
     setFinished(false);
     setStep(0);
     window.scrollTo({ top: 0 });
@@ -78,8 +81,9 @@ export function Quiz() {
   if (finished) {
     return (
       <PlanResult
-        plan={buildPlan(answers, festivalId)}
+        plan={buildPlan(answers, festivalId, travelMode)}
         onSelectFestival={setFestivalId}
+        onSelectTravel={setTravelMode}
         headingRef={headingRef}
         onRestart={restart}
         onEdit={editAnswers}
