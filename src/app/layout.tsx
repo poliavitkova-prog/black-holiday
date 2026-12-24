@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { BackToTop } from "@/components/BackToTop";
 import "./globals.css";
 
 const sans = Space_Grotesk({
@@ -28,7 +29,14 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {/* Focus target for the back-to-top button. */}
+        <div id="top" tabIndex={-1} className="visually-hidden">
+          Top of page
+        </div>
+        {children}
+        <BackToTop />
+      </body>
     </html>
   );
 }
