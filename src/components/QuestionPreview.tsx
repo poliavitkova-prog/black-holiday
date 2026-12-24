@@ -42,7 +42,7 @@ export function QuestionPreview() {
           <Link href="/plan" className="btn btn-primary">
             Answer the questions <span className="btn-arrow" aria-hidden="true">→</span>
           </Link>
-          <p>Takes about three minutes. No sign-up.</p>
+          <p>Takes about three minutes. No sign-up: download your plan as a PDF.</p>
         </div>
       </div>
     </section>

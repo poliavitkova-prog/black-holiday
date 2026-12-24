@@ -29,7 +29,7 @@ export const steps = [
   {
     number: "03",
     title: "Go to the show",
-    body: "Share the plan with your crew, book what you need and spend your energy in the pit, not in spreadsheets.",
+    body: "Download your plan as a PDF or share it with your crew, book what you need and spend your energy in the pit, not in spreadsheets.",
   },
 ] as const;
 
@@ -52,7 +52,7 @@ export const features = [
   {
     icon: "checklist",
     title: "Packing checklist",
-    body: "Earplugs, rain poncho, power bank: a list tuned to where you sleep and how long you stay.",
+    body: "Earplugs, rain poncho, power bank: a list tuned to where you sleep, how long you stay and how you travel. Tick it off in the PDF.",
   },
   {
     icon: "users",
@@ -62,7 +62,7 @@ export const features = [
   {
     icon: "shield",
     title: "Simple and private",
-    body: "No account, no tracking, no AI. Just straightforward rules and your own answers.",
+    body: "No account, no tracking, no AI. Your plan stays in your browser, and you can download it as a PDF to keep.",
   },
 ] as const;
 
@@ -77,7 +77,12 @@ export const faqs = [
   {
     question: "Do I need an account?",
     answer:
-      "No. You can answer the questions and see your plan without signing up or sharing an email address. Your last plan is remembered in your browser, and you can download it as a PDF with clickable links and a tickable packing list.",
+      "No. You can answer the questions and see your plan without signing up or sharing an email address.",
+  },
+  {
+    question: "How do I keep my plan without an account?",
+    answer:
+      "Download it as a PDF: festival names link to their official websites, and you can tick off the packing list right in the file. Your last plan is also remembered in this browser, so it's still there when you come back, unless you clear your browser data or press Start over.",
   },
   {
     question: "Does it book tickets or travel for me?",

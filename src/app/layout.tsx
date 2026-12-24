@@ -18,7 +18,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Black Holiday — Plan your metal festival trip",
   description:
-    "Answer a few quick questions and Black Holiday helps you plan your metal festival holiday: dates, budget, travel, camping and your crew.",
+    "Answer a few quick questions and Black Holiday helps you plan your metal festival holiday: dates, budget, travel, camping and your crew. No account: download your plan as a PDF.",
 };
 
 export const viewport: Viewport = {

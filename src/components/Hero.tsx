@@ -51,7 +51,7 @@ export function Hero() {
 
           <p className={styles.lead}>
             Black Holiday asks you a handful of simple questions about your music, dates, budget and crew,
-            then turns your answers into a plan you can actually use.
+            then turns your answers into a plan you can actually use and download as a PDF.
           </p>
 
           <div className={styles.actions}>

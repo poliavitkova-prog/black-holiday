@@ -12,7 +12,8 @@ export function CallToAction() {
             Your next festival is closer than you think.
           </h2>
           <p className={styles.lead}>
-            {questions.length} questions, about three minutes, one plan. Grab your crew and get started.
+            {questions.length} questions, about three minutes, one plan to download as a PDF. Grab your crew and get
+            started.
           </p>
           <div className={styles.actions}>
             <Link href="/plan" className="btn btn-primary">

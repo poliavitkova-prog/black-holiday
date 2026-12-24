@@ -410,7 +410,10 @@ export function PlanResult({
           <h2 id="packing-title" className={styles.panelTitle}>
             Packing checklist
           </h2>
-          <p className={styles.panelLead}>Tick things off as you pack. Ticks aren&apos;t saved.</p>
+          <p className={styles.panelLead}>
+            Tick things off as you pack. Ticks on this page aren&apos;t saved: download the PDF to tick them off there
+            and keep them.
+          </p>
           <div className={styles.packingGrid}>
             {plan.packing.map((group) => (
               <fieldset key={group.group} className={styles.packGroup}>

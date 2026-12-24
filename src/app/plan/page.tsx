@@ -7,7 +7,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Plan your trip — Black Holiday",
-  description: `Answer ${questions.length} quick questions and get a simple plan for your metal festival holiday.`,
+  description: `Answer ${questions.length} quick questions and get a simple plan for your metal festival holiday, ready to download as a PDF.`,
 };
 
 export default function PlanPage() {
