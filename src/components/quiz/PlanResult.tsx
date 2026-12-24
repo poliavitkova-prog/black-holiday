@@ -11,6 +11,8 @@ interface PlanResultProps {
   onEdit: () => void;
   onSelectFestival: (id: string) => void;
   onSelectTravel: (mode: string) => void;
+  /** When the plan was restored from this browser (ISO date), to say so. */
+  restoredAt: string | null;
 }
 
 const STATUS_LABEL: Record<Plan["budget"]["status"], string> = {
@@ -33,8 +35,10 @@ export function PlanResult({
   onEdit,
   onSelectFestival,
   onSelectTravel,
+  restoredAt,
 }: PlanResultProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const [pdfState, setPdfState] = useState<"idle" | "working" | "done" | "failed">("idle");
   const { budget } = plan;
   const selectedFestival = plan.festivals.picks.find((pick) => pick.festival.id === plan.selectedId);
   const chosenTravel = plan.travel.find((option) => option.recommended);
@@ -47,6 +51,19 @@ export function PlanResult({
       setCopyState("failed");
     }
     window.setTimeout(() => setCopyState("idle"), 2500);
+  }
+
+  async function downloadPdf() {
+    setPdfState("working");
+    try {
+      // Loaded on demand, so the PDF library isn't part of the page until it's needed.
+      const { downloadPlanPdf } = await import("@/lib/quiz/pdf");
+      await downloadPlanPdf(plan, { siteUrl: `${window.location.origin}/plan` });
+      setPdfState("done");
+    } catch {
+      setPdfState("failed");
+    }
+    window.setTimeout(() => setPdfState("idle"), 3500);
   }
 
   return (
@@ -81,7 +98,26 @@ export function PlanResult({
         )}
 
         <div className={styles.toolbar}>
-          <button type="button" className="btn btn-primary" onClick={copyPlan}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={downloadPdf}
+            disabled={pdfState === "working"}
+            aria-describedby="pdf-help"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path
+                d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {pdfState === "working" ? "Making your PDF…" : "Download PDF"}
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={copyPlan}>
             Copy plan for your crew
           </button>
           <button type="button" className="btn btn-ghost" onClick={onEdit}>
@@ -93,6 +129,14 @@ export function PlanResult({
           <p className={styles.copyStatus} role="status">
             {copyState === "copied" && "Plan copied. Paste it in your group chat."}
             {copyState === "failed" && "Couldn't copy. Your browser blocked the clipboard."}
+            {pdfState === "done" && "PDF downloaded. Festival names link to their websites, and you can tick the packing list."}
+            {pdfState === "failed" && "Couldn't make the PDF. Try again, or copy the plan instead."}
+          </p>
+          <p id="pdf-help" className={styles.saveNote}>
+            {restoredAt
+              ? `Welcome back: this is the plan you made on ${formatDate(restoredAt)}. `
+              : ""}
+            Your plan is saved in this browser only, with no account. Download the PDF to keep it anywhere.
           </p>
         </div>
       </header>
@@ -388,4 +432,10 @@ export function PlanResult({
       </div>
     </article>
   );
+}
+
+function formatDate(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "an earlier visit";
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 }

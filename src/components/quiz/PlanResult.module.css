@@ -556,3 +556,13 @@
 .festivalChoose {
   width: 100%;
 }
+
+.saveNote {
+  flex-basis: 100%;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.toolbar :global(.btn) svg {
+  flex-shrink: 0;
+}

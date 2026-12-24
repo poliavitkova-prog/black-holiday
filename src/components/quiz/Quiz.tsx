@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { buildPlan } from "@/lib/quiz/plan";
 import { isAnswered, questions, type Answers, type Option } from "@/lib/quiz/questions";
+import { clearPlan, loadPlan, savePlan } from "@/lib/quiz/storage";
 import { PlanResult } from "./PlanResult";
 import styles from "./Quiz.module.css";
 
@@ -13,6 +14,8 @@ export function Quiz() {
   const [showError, setShowError] = useState(false);
   const [festivalId, setFestivalId] = useState<string | null>(null);
   const [travelMode, setTravelMode] = useState<string | null>(null);
+  /** Set when the plan on screen was restored from this browser, to say so. */
+  const [restoredAt, setRestoredAt] = useState<string | null>(null);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const hasInteracted = useRef(false);
@@ -21,6 +24,24 @@ export function Quiz() {
   const selected = answers[question.id] ?? [];
   const isLast = step === questions.length - 1;
   const progress = ((step + (finished ? 1 : 0)) / questions.length) * 100;
+
+  // Bring back the last finished plan saved in this browser, if there is one.
+  useEffect(() => {
+    const saved = loadPlan();
+    if (!saved) return;
+    // Reading localStorage can only happen after the first render in the browser.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setAnswers(saved.answers);
+    setFestivalId(saved.festivalId);
+    setTravelMode(saved.travelMode);
+    setRestoredAt(saved.savedAt);
+    setFinished(true);
+  }, []);
+
+  // Keep the saved plan up to date with the festival and travel choices.
+  useEffect(() => {
+    if (finished) savePlan({ answers, festivalId, travelMode });
+  }, [finished, answers, festivalId, travelMode]);
 
   // Move focus to the new question so keyboard and screen-reader users know where they are.
   useEffect(() => {
@@ -46,6 +67,7 @@ export function Quiz() {
       return;
     }
     if (isLast) {
+      setRestoredAt(null);
       setFinished(true);
       window.scrollTo({ top: 0 });
     } else {
@@ -61,6 +83,8 @@ export function Quiz() {
 
   function restart() {
     hasInteracted.current = true;
+    clearPlan();
+    setRestoredAt(null);
     setAnswers({});
     setFestivalId(null);
     setTravelMode(null);
@@ -71,6 +95,7 @@ export function Quiz() {
 
   function editAnswers() {
     hasInteracted.current = true;
+    setRestoredAt(null);
     setFestivalId(null);
     setTravelMode(null);
     setFinished(false);
@@ -87,6 +112,7 @@ export function Quiz() {
         headingRef={headingRef}
         onRestart={restart}
         onEdit={editAnswers}
+        restoredAt={restoredAt}
       />
     );
   }

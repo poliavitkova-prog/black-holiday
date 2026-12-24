@@ -77,7 +77,7 @@ export const faqs = [
   {
     question: "Do I need an account?",
     answer:
-      "No. You can answer the questions and see your plan without signing up or sharing an email address.",
+      "No. You can answer the questions and see your plan without signing up or sharing an email address. Your last plan is remembered in your browser, and you can download it as a PDF with clickable links and a tickable packing list.",
   },
   {
     question: "Does it book tickets or travel for me?",
