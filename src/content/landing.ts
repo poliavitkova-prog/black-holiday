@@ -82,7 +82,7 @@ export const faqs = [
   {
     question: "How do I keep my plan without an account?",
     answer:
-      "Download it as a PDF: festival names link to their official websites, and you can tick off the packing list right in the file. Your last plan is also remembered in this browser, so it's still there when you come back, unless you clear your browser data or press Start over.",
+      "Download it as a PDF: festival names link to their official websites, and you can tick off the packing list right in the file. Your last plan is also remembered in this browser: each visit starts a fresh plan, and you can open the last one again unless you clear your browser data or press Start over.",
   },
   {
     question: "Does it book tickets or travel for me?",

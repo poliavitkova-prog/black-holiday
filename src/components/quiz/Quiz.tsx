@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { buildPlan } from "@/lib/quiz/plan";
 import { isAnswered, questions, type Answers, type Option } from "@/lib/quiz/questions";
-import { clearPlan, loadPlan, savePlan } from "@/lib/quiz/storage";
+import { clearPlan, loadPlan, savePlan, type SavedPlan } from "@/lib/quiz/storage";
 import { PlanResult } from "./PlanResult";
 import styles from "./Quiz.module.css";
 
@@ -16,6 +16,8 @@ export function Quiz() {
   const [travelMode, setTravelMode] = useState<string | null>(null);
   /** Set when the plan on screen was restored from this browser, to say so. */
   const [restoredAt, setRestoredAt] = useState<string | null>(null);
+  /** The last plan saved in this browser, offered on the first question instead of opening by itself. */
+  const [savedPlan, setSavedPlan] = useState<SavedPlan | null>(null);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const hasInteracted = useRef(false);
@@ -25,17 +27,11 @@ export function Quiz() {
   const isLast = step === questions.length - 1;
   const progress = ((step + (finished ? 1 : 0)) / questions.length) * 100;
 
-  // Bring back the last finished plan saved in this browser, if there is one.
+  // Every visit starts at question 1. If a plan is saved in this browser, offer to open it.
   useEffect(() => {
-    const saved = loadPlan();
-    if (!saved) return;
     // Reading localStorage can only happen after the first render in the browser.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setAnswers(saved.answers);
-    setFestivalId(saved.festivalId);
-    setTravelMode(saved.travelMode);
-    setRestoredAt(saved.savedAt);
-    setFinished(true);
+    setSavedPlan(loadPlan());
   }, []);
 
   // Keep the saved plan up to date with the festival and travel choices.
@@ -67,6 +63,7 @@ export function Quiz() {
       return;
     }
     if (isLast) {
+      setSavedPlan(null);
       setRestoredAt(null);
       setFinished(true);
       window.scrollTo({ top: 0 });
@@ -81,9 +78,23 @@ export function Quiz() {
     setStep(Math.max(0, step - 1));
   }
 
+  function openSavedPlan() {
+    if (!savedPlan) return;
+    hasInteracted.current = true;
+    setAnswers(savedPlan.answers);
+    setFestivalId(savedPlan.festivalId);
+    setTravelMode(savedPlan.travelMode);
+    setRestoredAt(savedPlan.savedAt);
+    setSavedPlan(null);
+    setShowError(false);
+    setFinished(true);
+    window.scrollTo({ top: 0 });
+  }
+
   function restart() {
     hasInteracted.current = true;
     clearPlan();
+    setSavedPlan(null);
     setRestoredAt(null);
     setAnswers({});
     setFestivalId(null);
@@ -131,6 +142,18 @@ export function Quiz() {
           <div className={styles.progressBar} style={{ width: `${Math.max(progress, 4)}%` }} />
         </div>
       </div>
+
+      {savedPlan && step === 0 && (
+        <aside className={styles.savedNote} aria-label="Your last plan">
+          <p>
+            You have a plan saved in this browser from {formatDate(savedPlan.savedAt)}. Answer the questions for a new
+            one, or open the last one.
+          </p>
+          <button type="button" className="btn btn-ghost" onClick={openSavedPlan}>
+            Open my last plan
+          </button>
+        </aside>
+      )}
 
       <form className={styles.card} onSubmit={goNext} noValidate>
         <fieldset
@@ -223,6 +246,13 @@ export function Quiz() {
       </form>
     </div>
   );
+}
+
+/** A short, readable date like "25 December", the same as on the plan. */
+function formatDate(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "an earlier visit";
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 }
 
 /** Splits options into [group, options] pairs, keeping their order. */
