@@ -92,7 +92,7 @@ export const faqs = [
   {
     question: "Which festivals can it recommend?",
     answer:
-      "A hand-picked list of well-known metal festivals, mostly in Europe, from huge open-airs to small indoor fests. Dates change every year, so always check the festival's official website before booking.",
+      "A hand-picked list of well-known metal festivals, mostly in Europe but also in the Americas and Asia, from huge open-airs to small indoor fests. Dates change every year, so always check the festival's official website before booking.",
   },
   {
     question: "Is it only for big festivals?",

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none" font-family="ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" letter-spacing="2">
+  <!-- A made-up festival site map, drawn in faint lines for the page background.
+       The page sets the overall strength with opacity, so keep the colours here simple. -->
+  <defs>
+    <pattern id="tents" width="34" height="30" patternUnits="userSpaceOnUse">
+      <path d="M5 22 L13 10 L21 22 Z" stroke="#34D399" stroke-opacity=".55" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="vans" width="40" height="26" patternUnits="userSpaceOnUse">
+      <rect x="6" y="8" width="22" height="11" rx="3" stroke="#34D399" stroke-opacity=".5" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="crowd" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.2" fill="#818CF8" fill-opacity=".45"/>
+    </pattern>
+  </defs>
+
+  <g stroke="#94A3B8" stroke-opacity=".6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Site fence -->
+    <path d="M110 120 Q150 70 260 72 L660 60 Q720 40 800 52 L1240 64 Q1440 70 1490 150 L1520 470 Q1530 560 1500 640 L1470 880 Q1450 940 1340 942 L300 948 Q150 950 120 860 L92 560 Q84 440 100 300 Z" stroke-dasharray="10 8"/>
+
+    <!-- Paths -->
+    <g stroke-dasharray="2 9" stroke-width="2.2" stroke-opacity=".7">
+      <path d="M800 948 L800 760 Q800 600 800 420"/>
+      <path d="M800 640 Q620 600 470 520 Q380 470 330 420"/>
+      <path d="M800 640 Q980 610 1110 520 Q1200 460 1260 410"/>
+      <path d="M800 760 Q600 760 460 690"/>
+      <path d="M800 760 Q1000 770 1140 700"/>
+      <path d="M330 420 Q260 300 300 190"/>
+    </g>
+
+    <!-- Main stage -->
+    <g stroke="#818CF8">
+      <rect x="690" y="110" width="220" height="62" rx="4"/>
+      <path d="M660 120 L690 128 M660 162 L690 154 M940 120 L910 128 M940 162 L910 154"/>
+      <path d="M700 186 Q800 210 900 186"/>
+      <path d="M650 230 Q800 280 950 230" stroke-opacity=".7"/>
+      <path d="M610 290 Q800 360 990 290" stroke-opacity=".5"/>
+      <rect x="786" y="330" width="28" height="18" rx="2"/>
+    </g>
+    <path d="M660 200 Q800 250 940 200 L990 290 Q800 360 610 290 Z" fill="url(#crowd)" stroke="none"/>
+
+    <!-- Second stage -->
+    <g stroke="#818CF8" transform="rotate(-18 300 260)">
+      <rect x="230" y="200" width="140" height="44" rx="4"/>
+      <path d="M240 266 Q300 290 360 266"/>
+      <path d="M220 310 Q300 345 380 310" stroke-opacity=".6"/>
+    </g>
+
+    <!-- Tent stage -->
+    <g stroke="#F472B6">
+      <circle cx="1300" cy="320" r="78"/>
+      <circle cx="1300" cy="320" r="62" stroke-dasharray="4 6" stroke-opacity=".7"/>
+      <rect x="1270" y="262" width="60" height="22" rx="2"/>
+      <path d="M1222 320 L1205 320 M1378 320 L1395 320 M1300 398 L1300 412"/>
+    </g>
+
+    <!-- Food court -->
+    <g stroke="#94A3B8">
+      <rect x="948" y="575" width="30" height="22" rx="2"/>
+      <rect x="990" y="568" width="30" height="22" rx="2"/>
+      <rect x="1032" y="561" width="30" height="22" rx="2"/>
+      <rect x="1074" y="554" width="30" height="22" rx="2"/>
+      <circle cx="990" cy="625" r="9"/><circle cx="1030" cy="618" r="9"/><circle cx="1070" cy="611" r="9"/>
+    </g>
+
+    <!-- Merch, bar, info, first aid, toilets -->
+    <rect x="560" y="575" width="70" height="32" rx="3"/>
+    <rect x="456" y="430" width="54" height="26" rx="3"/>
+    <circle cx="862" cy="700" r="12"/>
+    <path d="M692 690 h18 M701 681 v18" stroke="#F472B6"/>
+    <rect x="684" y="674" width="34" height="34" rx="4"/>
+    <rect x="1170" y="430" width="38" height="24" rx="3"/>
+    <rect x="380" y="560" width="38" height="24" rx="3"/>
+
+    <!-- Camping areas -->
+    <path d="M140 660 Q300 620 470 700 L520 900 L170 905 Q140 880 135 820 Z" stroke="#34D399" stroke-opacity=".7"/>
+    <path d="M150 670 Q300 632 462 708 L510 895 L176 897 Q148 874 145 820 Z" fill="url(#tents)" stroke="none"/>
+    <path d="M1150 700 Q1300 650 1460 690 L1440 890 L1110 900 Z" stroke="#34D399" stroke-opacity=".7"/>
+    <path d="M1160 708 Q1300 662 1450 700 L1432 882 L1122 892 Z" fill="url(#vans)" stroke="none"/>
+
+    <!-- Main gate -->
+    <path d="M760 948 L760 918 L840 918 L840 948"/>
+    <path d="M780 918 L780 900 M820 918 L820 900"/>
+
+    <!-- Parking outside the fence -->
+    <rect x="1490" y="890" width="90" height="80" rx="6" stroke-dasharray="6 6" stroke-opacity=".5"/>
+
+    <!-- Trees -->
+    <g stroke="#34D399" stroke-opacity=".45">
+      <circle cx="150" cy="200" r="14"/><circle cx="176" cy="226" r="10"/><circle cx="140" cy="240" r="9"/>
+      <circle cx="1440" cy="190" r="13"/><circle cx="1466" cy="222" r="10"/>
+      <circle cx="1200" cy="140" r="11"/><circle cx="560" cy="110" r="10"/><circle cx="586" cy="130" r="8"/>
+      <circle cx="1470" cy="560" r="12"/><circle cx="120" cy="470" r="11"/>
+    </g>
+
+    <!-- A pond with contour lines -->
+    <g stroke-opacity=".45">
+      <path d="M560 800 Q600 770 660 790 Q700 810 670 850 Q620 880 575 850 Q540 825 560 800 Z"/>
+      <path d="M540 790 Q600 745 680 775 Q730 805 690 865 Q620 905 560 868 Q515 835 540 790 Z" stroke-dasharray="3 7"/>
+    </g>
+  </g>
+
+  <!-- Labels -->
+  <g fill="#94A3B8" fill-opacity=".75">
+    <text x="800" y="96" text-anchor="middle" fill="#818CF8">MAIN STAGE</text>
+    <text x="250" y="170" transform="rotate(-18 300 260)" fill="#818CF8">STAGE 2</text>
+    <text x="1300" y="226" text-anchor="middle" fill="#F472B6">THE PIT · TENT</text>
+    <text x="800" y="372" text-anchor="middle" font-size="10">FOH</text>
+    <text x="1026" y="660" text-anchor="middle">FOOD &amp; BAR</text>
+    <text x="595" y="630" text-anchor="middle">MERCH</text>
+    <text x="483" y="476" text-anchor="middle" font-size="11">BAR</text>
+    <text x="862" y="704" text-anchor="middle" font-size="12">i</text>
+    <text x="1189" y="474" text-anchor="middle" font-size="11">WC</text>
+    <text x="399" y="604" text-anchor="middle" font-size="11">WC</text>
+    <text x="320" y="652" text-anchor="middle" fill="#34D399">CAMPING A</text>
+    <text x="1300" y="676" text-anchor="middle" fill="#34D399">CAMPERVANS</text>
+    <text x="800" y="975" text-anchor="middle">MAIN GATE</text>
+    <text x="1535" y="936" text-anchor="middle" font-size="22" letter-spacing="0">P</text>
+  </g>
+
+  <!-- Compass and scale -->
+  <g stroke="#94A3B8" stroke-opacity=".6" stroke-width="1.4">
+    <circle cx="1530" cy="80" r="26"/>
+    <path d="M1530 50 L1538 80 L1530 110 L1522 80 Z"/>
+    <path d="M60 970 L220 970 M60 962 L60 978 M140 966 L140 974 M220 962 L220 978"/>
+  </g>
+  <g fill="#94A3B8" fill-opacity=".75" font-size="11">
+    <text x="1530" y="40" text-anchor="middle">N</text>
+    <text x="60" y="952">0</text>
+    <text x="220" y="952" text-anchor="end">100 M</text>
+  </g>
+</svg>

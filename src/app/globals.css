@@ -60,6 +60,17 @@ body {
   overflow-x: hidden;
 }
 
+/* A faint festival site map behind every page. It stays put while the page scrolls. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("/festival-map.svg") center / cover no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
 img,
 svg {
   display: block;

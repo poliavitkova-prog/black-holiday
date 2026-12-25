@@ -7,7 +7,7 @@ Plan your metal festival trip in a couple of minutes. Answer 10 quick questions 
 ## Features
 
 - **10-question quiz:** subgenres, time of year, trip length, budget, starting point, travel radius, travel modes, where to sleep, who's coming and what matters most.
-- **Festival recommendations:** real European festivals matched to your answers. Each name links to the festival's official website.
+- **Festival recommendations:** real festivals in Europe, the Americas and Asia, matched to your answers. Each name links to the festival's official website.
 - **Trip plan for the festival you choose:**
   - **Getting there:** travel options from your starting point. You pick one, and the rest of the plan follows that choice.
   - **Budget per person:** includes the travel option you picked.
