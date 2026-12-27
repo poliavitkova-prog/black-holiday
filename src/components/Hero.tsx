@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { Fragment } from "react";
 import { heroStats } from "@/content/landing";
 import { recommendFestivals } from "@/lib/quiz/match";
 import { questions, type Answers, type QuestionId } from "@/lib/quiz/questions";
+import { Eyebrow } from "./Eyebrow";
+import { CardGlow } from "./CardGlow";
+import { LogoMark } from "./Logo";
 import styles from "./Hero.module.css";
 
-// Example answers for the terminal card. The card shows three of them; the top pick is
+// Example answers for the example card. The card shows three of them; the top pick is
 // worked out from all of them with the real matching rules, so it never goes out of date.
 const exampleAnswers: Answers = {
   genres: ["black", "doom", "thrash"],
@@ -21,15 +23,16 @@ const exampleAnswers: Answers = {
 };
 
 const shown: { id: QuestionId; answer: string }[] = [
-  { id: "genres", answer: "black, doom, thrash" },
+  { id: "genres", answer: "Black, doom and thrash" },
   { id: "budget", answer: "€300–700" },
-  { id: "stay", answer: "tent" },
+  { id: "stay", answer: "In a tent" },
 ];
 
-const exampleLines = shown.map(({ id, answer }) => {
-  const index = questions.findIndex((question) => question.id === id);
-  return { id, answer, number: index + 1, prompt: questions[index].prompt };
-});
+const exampleLines = shown.map(({ id, answer }) => ({
+  id,
+  answer,
+  prompt: questions.find((question) => question.id === id)?.prompt,
+}));
 
 const topPick = recommendFestivals(exampleAnswers).picks[0];
 
@@ -40,10 +43,7 @@ export function Hero() {
 
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy}>
-          <p className="eyebrow">
-            <span className={styles.pulse} aria-hidden="true" />
-            {"// metal festival planner"}
-          </p>
+          <Eyebrow>Metal festival planner</Eyebrow>
 
           <h1 id="hero-title" className={styles.title}>
             Plan your metal festival holiday <span className="gradient-text">without the chaos.</span>
@@ -73,48 +73,33 @@ export function Hero() {
           </dl>
         </div>
 
-        <figure className={styles.terminal} aria-label="Example of the Black Holiday questions">
-          <div className={styles.terminalBar} aria-hidden="true">
-            <span className={styles.dotRed} />
-            <span className={styles.dotYellow} />
-            <span className={styles.dotGreen} />
-            <span className={styles.terminalTitle}>plan.sh</span>
-          </div>
-
-          <div className={styles.terminalBody}>
-            <p>
-              <span className={styles.prompt}>$</span> black-holiday --start
-            </p>
-            <p className={styles.dim}>Loading questions… done.</p>
-
-            {exampleLines.map((line) => (
-              <Fragment key={line.id}>
-                <p className={styles.question}>
-                  <span className={styles.qNum}>
-                    [{line.number}/{questions.length}]
-                  </span>{" "}
-                  {line.prompt}
-                </p>
-                <p>
-                  <span className={styles.answer}>›</span> {line.answer}
-                </p>
-              </Fragment>
-            ))}
-
-            <p className={`${styles.dim} ${styles.gap}`}>Matching festivals… done.</p>
-            {topPick && (
-              <p>
-                <span className={styles.prompt}>→</span> Top pick:{" "}
-                <span className={styles.pick}>{topPick.festival.name}</span>, {topPick.festival.city},{" "}
-                {topPick.countryLabel}
-                <span className={styles.cursor} aria-hidden="true" />
-              </p>
-            )}
-          </div>
-
-          <figcaption className={styles.caption}>
-            <span className={styles.badge}>no AI</span> Simple rules, honest results.
+        <figure className={styles.example} aria-labelledby="example-title">
+          <CardGlow />
+          <figcaption id="example-title" className={styles.exampleTitle}>
+            You answer, we find the festival
           </figcaption>
+
+          <dl className={styles.answers}>
+            {exampleLines.map((line) => (
+              <div key={line.id}>
+                <dt className={styles.question}>{line.prompt}</dt>
+                <dd className={styles.answer}>{line.answer}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {topPick && (
+            <div className={styles.pick}>
+              <LogoMark height={64} />
+              <div>
+                <p className={styles.pickLabel}>Your top pick</p>
+                <p className={styles.pickName}>{topPick.festival.name}</p>
+                <p className={styles.pickWhere}>
+                  {topPick.festival.city}, {topPick.countryLabel}
+                </p>
+              </div>
+            </div>
+          )}
         </figure>
       </div>
     </section>

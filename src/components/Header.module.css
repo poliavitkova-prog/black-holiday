@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 0.75rem;
   height: 100%;
 }
 
@@ -29,6 +29,7 @@
 .link {
   position: relative;
   display: inline-block;
+  white-space: nowrap;
   padding: 0.5rem 0.85rem;
   border-radius: var(--radius-sm);
   font-size: 0.925rem;
@@ -43,6 +44,12 @@
   background: rgba(129, 140, 248, 0.1);
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .cta {
   white-space: nowrap;
   min-height: 40px;
@@ -50,7 +57,14 @@
   font-size: 0.875rem;
 }
 
-@media (min-width: 860px) {
+/* On phones this button lives inside the menu instead. */
+@media (max-width: 519px) {
+  .actions .cta {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
   .nav {
     display: block;
   }

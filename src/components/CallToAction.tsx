@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { questions } from "@/lib/quiz/questions";
+import { Eyebrow } from "./Eyebrow";
+import { CardGlow } from "./CardGlow";
 import styles from "./CallToAction.module.css";
 
 export function CallToAction() {
@@ -7,7 +9,8 @@ export function CallToAction() {
     <section className={styles.section} aria-labelledby="cta-title">
       <div className="container">
         <div className={styles.panel}>
-          <p className="eyebrow">{"// ready?"}</p>
+          <CardGlow />
+          <Eyebrow>Ready?</Eyebrow>
           <h2 id="cta-title" className={styles.title}>
             Your next festival is closer than you think.
           </h2>

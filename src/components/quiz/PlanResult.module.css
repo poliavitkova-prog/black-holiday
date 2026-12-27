@@ -10,8 +10,6 @@
 .title {
   margin-top: 0.75rem;
   font-size: clamp(1.9rem, 5vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
 }
 
 .title:focus {
@@ -81,6 +79,7 @@
 }
 
 .panel {
+  position: relative;
   padding: clamp(1.35rem, 4vw, 2rem);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -102,7 +101,6 @@
 
 .panelTitle {
   font-size: 1.3rem;
-  font-weight: 700;
 }
 
 .panelLead {
@@ -115,12 +113,10 @@
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
   padding: 0;
-  font-family: var(--font-code);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
   color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: 400;
 }
 
 .list {
@@ -134,7 +130,7 @@
 }
 
 .list li::before {
-  content: "›";
+  content: "•";
   position: absolute;
   left: 0;
   color: var(--color-accent);
@@ -142,12 +138,12 @@
 }
 
 .pros li::before {
-  content: "+";
+  content: "✓";
   color: var(--color-secondary);
 }
 
 .cons li::before {
-  content: "!";
+  content: "–";
   color: var(--color-accent);
 }
 
@@ -155,7 +151,6 @@
 .status {
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
-  font-family: var(--font-code);
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -191,12 +186,12 @@
 }
 
 .table th {
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .table td {
   text-align: right;
-  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   padding-left: 1rem;
 }
@@ -248,7 +243,7 @@
 
 .message {
   margin-top: 1rem;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .disclaimer {
@@ -285,8 +280,8 @@
 }
 
 .when {
-  font-family: var(--font-code);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--color-secondary);
 }
 
@@ -368,11 +363,7 @@
 
 .warningsTitle {
   margin-bottom: 0.5rem;
-  font-family: var(--font-code);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 1rem;
   color: var(--color-accent);
 }
 
@@ -385,6 +376,7 @@
 }
 
 .travelCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
@@ -420,7 +412,6 @@
 
 .travelName {
   font-size: 1.1rem;
-  font-weight: 700;
 }
 
 .travelStats {
@@ -444,7 +435,6 @@
 
 .travelStats dd {
   text-align: right;
-  font-family: var(--font-code);
 }
 
 /* ---------- Festival picks ---------- */
@@ -456,6 +446,7 @@
 }
 
 .festivalCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 1.35rem;
@@ -482,10 +473,8 @@
 }
 
 .festivalRank {
-  font-family: var(--font-code);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--color-accent);
 }
 
@@ -496,7 +485,6 @@
 .festivalName {
   margin-top: 0.35rem;
   font-size: 1.3rem;
-  font-weight: 700;
 }
 
 .festivalWhere {

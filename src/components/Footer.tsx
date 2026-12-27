@@ -26,7 +26,6 @@ export function Footer() {
 
       <div className={`container ${styles.bottom}`}>
         <p>© Black Holiday</p>
-        <p className={styles.mono}>built with Next.js · no AI inside</p>
       </div>
     </footer>
   );

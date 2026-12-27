@@ -3,6 +3,8 @@
 import { questions } from "@/lib/quiz/questions";
 
 export const navLinks = [
+  // "top" is the marker at the start of every page, in app/layout.tsx.
+  { href: "/#top", label: "Home" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#questions", label: "Questions" },
   { href: "/#features", label: "What you get" },
@@ -17,17 +19,17 @@ export const heroStats = [
 
 export const steps = [
   {
-    number: "01",
+    number: "1",
     title: "Answer a few questions",
     body: "Tell us what you listen to, when you're free, what you can spend and how you like to sleep at a festival.",
   },
   {
-    number: "02",
+    number: "2",
     title: "Get your festival and plan",
     body: "Black Holiday picks the festivals that fit you best, then plans the trip: timeline, budget, travel and a packing checklist.",
   },
   {
-    number: "03",
+    number: "3",
     title: "Go to the show",
     body: "Download your plan as a PDF or share it with your crew, book what you need and spend your energy in the pit, not in spreadsheets.",
   },

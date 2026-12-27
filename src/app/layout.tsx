@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { BackToTop } from "@/components/BackToTop";
+import { Archivo_Black, DM_Sans } from "next/font/google";
+import { FloatingButtons } from "@/components/FloatingButtons";
 import "./globals.css";
 
-const sans = Space_Grotesk({
-  variable: "--font-sans",
+// Google Fonts, downloaded when the site is built and served from the site itself.
+const heading = Archivo_Black({
+  variable: "--font-archivo-black",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
+const body = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -28,14 +30,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${heading.variable} ${body.variable}`}>
       <body>
         {/* Focus target for the back-to-top button. */}
         <div id="top" tabIndex={-1} className="visually-hidden">
           Top of page
         </div>
         {children}
-        <BackToTop />
+        <FloatingButtons />
       </body>
     </html>
   );

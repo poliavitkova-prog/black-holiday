@@ -52,10 +52,6 @@
   color: var(--color-muted);
 }
 
-.mono {
-  font-family: var(--font-code);
-}
-
 @media (min-width: 768px) {
   .inner {
     flex-direction: row;
