@@ -30,7 +30,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable}`}>
+    // The data attribute makes Next.js jump straight to the top on a new page. Without it, the
+    // smooth scrolling set in globals.css can stop halfway down.
+    <html lang="en" data-scroll-behavior="smooth" className={`${heading.variable} ${body.variable}`}>
       <body>
         {/* Focus target for the back-to-top button. */}
         <div id="top" tabIndex={-1} className="visually-hidden">
