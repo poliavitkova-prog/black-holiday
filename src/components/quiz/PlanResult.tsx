@@ -29,6 +29,7 @@ const SETTING_LABEL: Record<Plan["festivals"]["picks"][number]["festival"]["sett
   "open-air": "Open-air",
   city: "Open-air in a city",
   indoor: "Indoor",
+  cruise: "Cruise ship",
 };
 
 export function PlanResult({
@@ -156,7 +157,8 @@ export function PlanResult({
           </h2>
           <p className={styles.panelLead}>
             {plan.festivals.note ? `${plan.festivals.note} ` : "The best matches for your answers. "}
-            Pick one and the budget, travel, timeline and packing list below update for it.
+            {plan.festivals.picks.length > 1 &&
+              "Pick one and the budget, travel, timeline and packing list below update for it."}
           </p>
           <ol className={styles.festivalGrid}>
             {plan.festivals.picks.map((pick, index) => (
