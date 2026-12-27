@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { questions } from "@/lib/quiz/questions";
+import { Eyebrow } from "./Eyebrow";
+import { CardGlow } from "./CardGlow";
 import styles from "./QuestionPreview.module.css";
 
 /** Long dropdown lists (like countries) only show a few examples. */
@@ -9,7 +11,7 @@ export function QuestionPreview() {
   return (
     <section id="questions" className={`section ${styles.section}`} aria-labelledby="questions-title">
       <div className="container">
-        <p className="eyebrow">{"// the questions"}</p>
+        <Eyebrow>The questions</Eyebrow>
         <h2 id="questions-title" className="section-title">
           The {questions.length} questions we&apos;ll ask.
         </h2>
@@ -20,7 +22,8 @@ export function QuestionPreview() {
         <ul className={styles.grid}>
           {questions.map((question, index) => (
             <li key={question.id} className={styles.card}>
-              <p className={styles.step}>Question {String(index + 1).padStart(2, "0")}</p>
+              <CardGlow />
+              <p className={styles.step}>Question {index + 1}</p>
               <h3 className={styles.prompt}>{question.prompt}</h3>
               <ul className={styles.options} aria-label={`Answers for: ${question.prompt}`}>
                 {(question.type === "select" ? question.options.slice(0, PREVIEW_LIMIT) : question.options).map(

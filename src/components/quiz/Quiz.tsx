@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { buildPlan } from "@/lib/quiz/plan";
 import { isAnswered, questions, type Answers, type Option } from "@/lib/quiz/questions";
 import { clearPlan, loadPlan, savePlan, type SavedPlan } from "@/lib/quiz/storage";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PlanResult } from "./PlanResult";
+import { CardGlow } from "@/components/CardGlow";
 import styles from "./Quiz.module.css";
 
 export function Quiz() {
@@ -133,6 +135,7 @@ export function Quiz() {
 
   return (
     <div className={styles.quiz}>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Questions" }]} />
       <div className={styles.progressWrap}>
         <p className={styles.progressText} aria-live="polite">
           <span className={styles.progressLabel}>Question</span> {step + 1}
@@ -156,6 +159,7 @@ export function Quiz() {
       )}
 
       <form className={styles.card} onSubmit={goNext} noValidate>
+        <CardGlow />
         <fieldset
           className={styles.fieldset}
           aria-describedby={showError ? `${helpId} ${errorId}` : helpId}

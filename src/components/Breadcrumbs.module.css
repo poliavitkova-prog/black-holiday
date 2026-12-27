@@ -1,0 +1,46 @@
+.breadcrumbs {
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+/* A small chevron between the steps, drawn so screen readers skip it */
+.item:not(:last-child)::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-inline: 0.7rem 0.85rem;
+  border: solid var(--color-muted);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.link {
+  padding-block: 0.35rem;
+  border: 0;
+  background: none;
+  font-weight: 400;
+  color: var(--color-muted);
+  text-decoration: underline transparent;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    text-decoration-color var(--transition);
+}
+
+.link:hover {
+  color: var(--color-text);
+  text-decoration-color: var(--color-secondary);
+}

@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { planToText, type Plan } from "@/lib/quiz/plan";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Eyebrow } from "@/components/Eyebrow";
+import { CardGlow } from "@/components/CardGlow";
 import styles from "./PlanResult.module.css";
 
 interface PlanResultProps {
@@ -68,8 +71,11 @@ export function PlanResult({
 
   return (
     <article className={styles.result} aria-labelledby="plan-title">
+      <Breadcrumbs
+        items={[{ label: "Home", href: "/" }, { label: "Questions", onClick: onEdit }, { label: "Your plan" }]}
+      />
       <header className={styles.header}>
-        <p className="eyebrow">{"// your plan is ready"}</p>
+        <Eyebrow>Your plan is ready</Eyebrow>
         <h1 id="plan-title" ref={headingRef} tabIndex={-1} className={styles.title}>
           {plan.title}
         </h1>
@@ -144,6 +150,7 @@ export function PlanResult({
       <div className={styles.grid}>
         {/* Festival picks */}
         <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="festivals-title">
+          <CardGlow />
           <h2 id="festivals-title" className={styles.panelTitle}>
             Festivals for you
           </h2>
@@ -157,6 +164,7 @@ export function PlanResult({
                 key={pick.festival.id}
                 className={`${styles.festivalCard} ${pick.festival.id === plan.selectedId ? styles.festivalSelected : ""}`}
               >
+                <CardGlow />
                 <p className={styles.festivalRank}>{index === 0 ? "Top pick" : pick.exact ? `Option ${index + 1}` : "Close match"}</p>
                 <h3 className={styles.festivalName}>
                   <a href={pick.festival.url} target="_blank" rel="noopener noreferrer" className={styles.festivalLink}>
@@ -229,6 +237,7 @@ export function PlanResult({
 
         {/* Travel */}
         <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="travel-title">
+          <CardGlow />
           <h2 id="travel-title" className={styles.panelTitle}>
             Getting there
           </h2>
@@ -243,6 +252,7 @@ export function PlanResult({
                 key={option.mode}
                 className={`${styles.travelCard} ${option.recommended ? styles.travelPick : ""} ${!option.realistic ? styles.travelOff : ""}`}
               >
+                <CardGlow />
                 <div className={styles.travelHead}>
                   <h3 className={styles.travelName}>{option.label}</h3>
                   {option.cheapest && !option.added && (
@@ -318,6 +328,7 @@ export function PlanResult({
 
         {/* Budget */}
         <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="budget-title">
+          <CardGlow />
           <div className={styles.panelHead}>
             <h2 id="budget-title" className={styles.panelTitle}>
               Budget per person
@@ -381,6 +392,7 @@ export function PlanResult({
 
         {/* Timeline */}
         <section className={styles.panel} aria-labelledby="timeline-title">
+          <CardGlow />
           <h2 id="timeline-title" className={styles.panelTitle}>
             Timeline
           </h2>
@@ -396,6 +408,7 @@ export function PlanResult({
 
         {/* Crew */}
         <section className={styles.panel} aria-labelledby="crew-title">
+          <CardGlow />
           <h2 id="crew-title" className={styles.panelTitle}>
             Crew tips
           </h2>
@@ -407,6 +420,7 @@ export function PlanResult({
         </section>
         {/* Packing */}
         <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="packing-title">
+          <CardGlow />
           <h2 id="packing-title" className={styles.panelTitle}>
             Packing checklist
           </h2>

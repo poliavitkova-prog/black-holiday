@@ -15,6 +15,8 @@ const COLOR = {
   green: [5, 150, 105] as Rgb,
   pink: [219, 39, 119] as Rgb,
   bandText: [226, 232, 240] as Rgb, // #E2E8F0
+  needleNorth: [244, 114, 182] as Rgb, // #F472B6, the logo's compass needle
+  needleSouth: [52, 211, 153] as Rgb, // #34D399
 };
 
 const PAGE = { width: 210, height: 297, margin: 18, footer: 16 };
@@ -103,13 +105,13 @@ export async function createPlanPdf(plan: Plan, { siteUrl }: PdfOptions) {
 
   function smallLabel(text: string, color: Rgb) {
     ensureSpace(8);
-    setFont(7.5, "bold", color);
-    doc.text(clean(text).toUpperCase(), PAGE.margin + 4, y + 2.8, { charSpace: 0.3 });
+    setFont(9, "bold", color);
+    doc.text(clean(text), PAGE.margin + 4, y + 2.8);
     y += 4.8;
   }
 
   /** A bullet list; `marker` is drawn in `color` in front of each item. */
-  function list(items: string[], { marker = "-", color = COLOR.muted, indent = 4 } = {}) {
+  function list(items: string[], { marker = "•", color = COLOR.muted, indent = 4 } = {}) {
     for (const item of items) {
       const size = 9.5;
       setFont(size, "normal");
@@ -139,16 +141,68 @@ export async function createPlanPdf(plan: Plan, { siteUrl }: PdfOptions) {
     return width;
   }
 
+  /**
+   * The logo mark from components/Logo.tsx, for the dark header band: the gaps between
+   * the parts are drawn in the band's colour. `left`, `top` and `height` are in mm.
+   */
+  function drawLogo(left: number, top: number, height: number) {
+    const scale = height / 154;
+    const x = (value: number) => left + (value - 12) * scale;
+    const at = (value: number) => top + (value - 2) * scale;
+    const scaled = (points: number[][]) => points.map((point) => point.map((value) => value * scale));
+
+    const finger = (fx: number, from: number, to: number, width: number) => {
+      doc.setLineWidth(width * scale);
+      doc.line(x(fx), at(from), x(fx), at(to));
+    };
+    const thumb = (width: number, color: Rgb) => {
+      doc.setDrawColor(...color);
+      doc.setLineWidth(width * scale);
+      doc.lines(scaled([[0, -15, 6, -21, 17, -21], [25, 0]]), x(37), at(98), [1, 1], "S");
+    };
+    const disc = (radius: number, color: Rgb) => {
+      doc.setFillColor(...color);
+      doc.circle(x(60), at(128), radius * scale, "F");
+    };
+    const needle = (points: number[][], color: Rgb) => {
+      const angle = (35 * Math.PI) / 180;
+      const [a, b, c] = points.map(([dx, dy]) => [
+        x(60 + dx * Math.cos(angle) - dy * Math.sin(angle)),
+        at(128 + dx * Math.sin(angle) + dy * Math.cos(angle)),
+      ]);
+      doc.setFillColor(...color);
+      doc.triangle(a[0], a[1], b[0], b[1], c[0], c[1], "F");
+    };
+
+    // Hand
+    doc.setLineCap("round");
+    doc.setDrawColor(...COLOR.bandText);
+    doc.setFillColor(...COLOR.bandText);
+    finger(23.5, 13, 90, 19);
+    finger(96.5, 13, 90, 19);
+    const palm = [[92, 0], [0, 22], [0, 20, -10, 36, -24, 48], [-44, 0], [-14, -12, -24, -28, -24, -48]];
+    doc.lines(scaled(palm), x(14), at(76), [1, 1], "F", true);
+    finger(50, 45, 72, 15);
+    finger(70, 45, 72, 15);
+    thumb(26, COLOR.ink);
+    thumb(16, COLOR.bandText);
+    doc.setLineCap("butt");
+
+    // Compass
+    disc(32, COLOR.ink);
+    disc(27, COLOR.primary);
+    disc(22, COLOR.ink);
+    needle([[0, -19], [7, 0], [-7, 0]], COLOR.needleNorth);
+    needle([[0, 19], [-7, 0], [7, 0]], COLOR.needleSouth);
+  }
+
   /* ---------- Header band ---------- */
 
   doc.setFillColor(...COLOR.ink);
   doc.rect(0, 0, PAGE.width, 26, "F");
-  doc.setFillColor(...COLOR.primary);
-  doc.roundedRect(PAGE.margin, 8.5, 9, 9, 2, 2, "F");
-  setFont(11, "bold", COLOR.ink);
-  doc.text("BH", PAGE.margin + 4.5, 14.4, { align: "center" });
+  drawLogo(PAGE.margin, 4.5, 17);
   setFont(13, "bold", COLOR.bandText);
-  doc.text("black_holiday", PAGE.margin + 12, 14.6);
+  doc.text("Black Holiday", PAGE.margin + 13.5, 14.6);
   setFont(8.5, "normal", COLOR.bandText);
   const made = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   doc.text(`Your festival plan, made ${made}`, PAGE.width - PAGE.margin, 14.4, { align: "right" });
@@ -186,7 +240,7 @@ export async function createPlanPdf(plan: Plan, { siteUrl }: PdfOptions) {
 
   if (plan.warnings.length > 0) {
     sectionTitle("Heads-up");
-    list(plan.warnings, { marker: "!", color: COLOR.pink });
+    list(plan.warnings, { marker: "•", color: COLOR.pink });
   }
 
   /* ---------- Festivals ---------- */
@@ -217,7 +271,7 @@ export async function createPlanPdf(plan: Plan, { siteUrl }: PdfOptions) {
     ];
     paragraph(facts.join("  |  "), { size: 9, color: COLOR.muted, indent: 4, after: 1.5 });
     if (pick.reasons.length > 0) list(pick.reasons, { marker: "+", color: COLOR.green });
-    if (pick.watchOuts.length > 0) list(pick.watchOuts, { marker: "!", color: COLOR.pink });
+    if (pick.watchOuts.length > 0) list(pick.watchOuts, { marker: "–", color: COLOR.pink });
     y += 3;
   });
   paragraph(
@@ -243,10 +297,9 @@ export async function createPlanPdf(plan: Plan, { siteUrl }: PdfOptions) {
     if (option.added) tags.push(["Added: only way there", COLOR.pink]);
     if (!option.realistic) tags.push(["Not possible", COLOR.pink]);
     for (const [tag, color] of tags) {
-      setFont(7.5, "bold", color);
-      const label = tag.toUpperCase();
-      doc.text(label, x, baseline - 0.3, { charSpace: 0.2 });
-      x += doc.getTextWidth(label) + label.length * 0.2 + 4;
+      setFont(9, "bold", color);
+      doc.text(tag, x, baseline);
+      x += doc.getTextWidth(tag) + 4;
     }
 
     setFont(9.5, "normal", COLOR.ink);
@@ -257,8 +310,8 @@ export async function createPlanPdf(plan: Plan, { siteUrl }: PdfOptions) {
     // Full details for the option in the budget; one line for the others.
     if (option.recommended || !option.realistic) {
       if (option.pros.length > 0) list(option.pros, { marker: "+", color: COLOR.green });
-      if (option.cons.length > 0) list(option.cons, { marker: "!", color: COLOR.pink });
-      if (option.tips.length > 0) list(option.tips, { marker: ">", color: COLOR.link });
+      if (option.cons.length > 0) list(option.cons, { marker: "–", color: COLOR.pink });
+      if (option.tips.length > 0) list(option.tips, { marker: "•", color: COLOR.link });
     } else if (option.pros[0]) {
       paragraph(option.pros.slice(0, 2).join(". ") + ".", { size: 9, color: COLOR.muted, indent: 4, after: 1 });
     }
@@ -376,7 +429,7 @@ export async function createPlanPdf(plan: Plan, { siteUrl }: PdfOptions) {
     doc.setLineWidth(0.2);
     doc.line(PAGE.margin, footerY - 5, PAGE.width - PAGE.margin, footerY - 5);
     setFont(8, "normal", COLOR.muted);
-    doc.text("Made with Black Holiday. Simple rules, no AI.", PAGE.margin, footerY);
+    doc.text("Made with Black Holiday. See you in the pit.", PAGE.margin, footerY);
     const planLabel = "Make a new plan";
     const labelWidth = doc.getTextWidth(planLabel);
     const pageLabel = `Page ${page} of ${pages}`;

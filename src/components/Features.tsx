@@ -1,4 +1,6 @@
 import { features, type FeatureIcon } from "@/content/landing";
+import { Eyebrow } from "./Eyebrow";
+import { CardGlow } from "./CardGlow";
 import styles from "./Features.module.css";
 
 // Simple stroke icons, drawn on a 24×24 grid.
@@ -46,7 +48,7 @@ export function Features() {
   return (
     <section id="features" className="section" aria-labelledby="features-title">
       <div className="container">
-        <p className="eyebrow">{"// what you get"}</p>
+        <Eyebrow>What you get</Eyebrow>
         <h2 id="features-title" className="section-title">
           Everything you need. <span className="gradient-text">Nothing you don&apos;t.</span>
         </h2>
@@ -57,6 +59,7 @@ export function Features() {
         <ul className={styles.grid}>
           {features.map((feature) => (
             <li key={feature.title} className={styles.card}>
+              <CardGlow />
               <span className={styles.icon} aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
