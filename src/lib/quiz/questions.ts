@@ -52,7 +52,7 @@ export const questions: readonly Question[] = [
   {
     id: "month",
     prompt: "When can you get away?",
-    help: "Open-airs are mostly in summer. Indoor festivals run all year.",
+    help: "We'll also look one month before and after. Open-airs are mostly in summer.",
     type: "single",
     options: [
       { value: "january", label: "January" },

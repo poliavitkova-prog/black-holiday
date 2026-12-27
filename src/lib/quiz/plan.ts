@@ -2,7 +2,7 @@
 // every number and tip below comes from a fixed table you can read and change.
 
 import { findCountry, needsFlight } from "./countries";
-import { recommendFestivals, type FestivalMatch } from "./match";
+import { closestMonth, recommendFestivals, type FestivalMatch } from "./match";
 import { labelFor, type Answers } from "./questions";
 
 export type BudgetStatus = "comfortable" | "tight" | "over" | "open";
@@ -231,7 +231,8 @@ export function buildPlan(answers: Answers, festivalId?: string | null, travelMo
   const festival = top?.festival;
   // Travel is priced for the top pick when we know where you live, otherwise for the furthest you'd go.
   const origin: Origin = top?.distance ?? radius;
-  const tripMonth = (month === "flexible" && festival ? festival.months[0] : month) as Month;
+  // The festival can be a month before or after the one you picked, so plan for its own month.
+  const tripMonth = (festival ? closestMonth(festival, month) : month) as Month;
   const season = SEASON[tripMonth] ?? "any";
 
   /* Travel: compare every mode they picked and use the cheapest one that works. */
@@ -258,7 +259,11 @@ export function buildPlan(answers: Answers, festivalId?: string | null, travelMo
   // A one-day trip by plane, or to a hotel, still needs a night somewhere.
   const nights = length.nights === 0 && (flying || stayKey === "hotel") ? 1 : length.nights;
 
-  if (festival && !festival.camping && (stayKey === "tent" || stayKey === "campervan")) {
+  if (festival?.setting === "cruise") {
+    warnings.push(
+      `${festival.name} is a cruise from ${festival.city}. The budget below uses normal festival prices, so expect to pay a lot more. Check cabin prices on the official website.`,
+    );
+  } else if (festival && !festival.camping && (stayKey === "tent" || stayKey === "campervan")) {
     warnings.push(`${festival.name} has no campsite. Book a hotel nearby, or look at the other picks.`);
   }
 

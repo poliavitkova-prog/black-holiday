@@ -41,10 +41,29 @@ const VIBE_REASON: Record<string, string> = {
 };
 
 const MAX_PICKS = 3;
-/** Points taken off a close match that happens in a different month. */
+/** Festivals further than this many months from the one you picked are never shown. */
+const MONTH_WINDOW = 1;
+/** Points taken off a close match that happens in the month before or after yours. */
 const MONTH_PENALTY = 3;
 /** Points taken off a close match that is further than you wanted to travel. */
 const RANGE_PENALTY = 4;
+
+const MONTHS = [
+  "january", "february", "march", "april", "may", "june",
+  "july", "august", "september", "october", "november", "december",
+];
+
+/** Months between two months, the short way round: December and January are 1 apart. */
+function monthsApart(a: string, b: string): number {
+  const gap = Math.abs(MONTHS.indexOf(a) - MONTHS.indexOf(b));
+  return Math.min(gap, 12 - gap);
+}
+
+/** The month to plan a festival for: the one it happens in that's closest to the month you picked. */
+export function closestMonth(festival: Festival, month: string): string {
+  if (month === "flexible") return festival.months[0];
+  return festival.months.reduce((best, m) => (monthsApart(m, month) < monthsApart(best, month) ? m : best));
+}
 
 function joinAnd(items: string[]): string {
   if (items.length <= 1) return items.join("");
@@ -63,7 +82,12 @@ export function recommendFestivals(answers: Answers): FestivalMatch {
   const priority = (answers.priority?.[0] ?? "front") as Vibe;
   const camping = stay === "tent" || stay === "campervan";
 
-  const scored = festivals.map((festival) => {
+  // Only your month and the ones right before and after it.
+  const inSeason = festivals.filter(
+    (festival) => month === "flexible" || monthsApart(closestMonth(festival, month), month) <= MONTH_WINDOW,
+  );
+
+  const scored = inSeason.map((festival) => {
     const distance = knownHome ? distanceBetween(knownHome, festival.country) : null;
     const reasons: string[] = [];
     const watchOuts: string[] = [];
@@ -82,14 +106,17 @@ export function recommendFestivals(answers: Answers): FestivalMatch {
     // What matters most.
     if (festival.vibes.includes(priority)) {
       score += festival.vibes[0] === priority ? 4 : 3;
-      reasons.push(VIBE_REASON[priority]);
+      reasons.push(priority === "party" && !festival.camping ? "Known for its party atmosphere" : VIBE_REASON[priority]);
     }
     if (priority === "front" && (festival.size === "huge" || festival.size === "big")) score += 1;
     if (priority === "discover" && (festival.size === "small" || festival.size === "medium")) score += 1;
     if (priority === "comfort" && festival.setting !== "open-air") score += 1;
 
-    // Where you sleep.
-    if (camping) {
+    // Where you sleep. On a cruise the cabin comes with the ticket.
+    if (festival.setting === "cruise") {
+      if (camping) score -= 4;
+      watchOuts.push("A cruise: you sleep in a cabin, and it costs far more than a normal festival");
+    } else if (camping) {
       if (festival.camping) {
         score += 2;
         reasons.push("Campsite on site");
@@ -135,23 +162,17 @@ export function recommendFestivals(answers: Answers): FestivalMatch {
     return { pick, inRange, inMonth };
   });
 
-  const byScore = (list: typeof scored) =>
-    list.map((entry) => entry.pick).sort((a, b) => b.score - a.score || a.festival.name.localeCompare(b.festival.name));
-
-  // Best first: exact matches, then other months in your range, then your month a bit further away, then anything.
-  const tiers = [
-    scored.filter((entry) => entry.inRange && entry.inMonth),
-    scored.filter((entry) => entry.inRange && !entry.inMonth),
-    scored.filter((entry) => !entry.inRange && entry.inMonth),
-    scored.filter((entry) => !entry.inRange && !entry.inMonth),
-  ];
   // Exact matches come first. Close matches fill the rest, ranked by score minus a small
   // penalty for each rule they miss; poor matches (score of zero or less) are left out.
-  const picks: FestivalPick[] = byScore(tiers[0]).slice(0, MAX_PICKS);
+  const exact = scored
+    .map((entry) => entry.pick)
+    .filter((pick) => pick.exact)
+    .sort((a, b) => b.score - a.score || a.festival.name.localeCompare(b.festival.name));
+  const picks: FestivalPick[] = exact.slice(0, MAX_PICKS);
   const closeness = (entry: (typeof scored)[number]) =>
     entry.pick.score - (entry.inMonth ? 0 : MONTH_PENALTY) - (entry.inRange ? 0 : RANGE_PENALTY);
   const close = scored
-    .filter((entry) => !(entry.inRange && entry.inMonth))
+    .filter((entry) => !entry.pick.exact)
     .sort((a, b) => closeness(b) - closeness(a) || a.pick.festival.name.localeCompare(b.pick.festival.name));
   for (const entry of close) {
     if (picks.length >= MAX_PICKS) break;
@@ -159,19 +180,25 @@ export function recommendFestivals(answers: Answers): FestivalMatch {
     if (entry.pick.score > 0 || picks.length === 0) picks.push(entry.pick);
   }
 
-  const monthName = labelFor("month", month);
-  const exactCount = tiers[0].length;
-  let note: string | null = null;
-  if (exactCount === 0) {
-    note =
-      tiers[1].length > 0
-        ? `None of our festivals in your range usually happen in ${monthName}, so these are the best matches in other months.`
-        : tiers[2].length > 0
-          ? `None of our ${monthName} festivals are within your range, so these are good matches a bit further away.`
-          : "Nothing matched your month and range, so these are the best matches overall.";
-  } else if (exactCount < MAX_PICKS) {
-    note = `${exactCount === 1 ? "One festival matches" : `${exactCount} festivals match`} your month and range exactly. We've added close matches too.`;
-  }
+  const shownInRange = scored.some((entry) => entry.inRange && picks.includes(entry.pick));
+  return { picks, note: matchNote(month, exact.length, picks.length, shownInRange) };
+}
 
-  return { picks, note };
+/** Says so when fewer than three festivals fit exactly, and what was shown instead. */
+function matchNote(month: string, exactCount: number, shown: number, shownInRange: boolean): string | null {
+  if (exactCount >= MAX_PICKS) return null;
+  const flexible = month === "flexible";
+  const monthName = labelFor("month", month);
+  const few = shown < MAX_PICKS && !flexible ? ` We don't know many festivals around ${monthName}.` : "";
+
+  if (exactCount > 0) {
+    const count = exactCount === 1 ? "One festival matches" : `${exactCount} festivals match`;
+    const rules = flexible ? "your range" : "your month and range";
+    return `${count} ${rules} exactly.${shown > exactCount ? " We've added close matches too." : ""}${few}`;
+  }
+  if (flexible) return "None of our festivals are within your range, so we've looked further away.";
+  if (shownInRange) {
+    return `None of our festivals in your range usually happen in ${monthName}, so we've looked at the month before and after.${few}`;
+  }
+  return `We found no good match in your range around ${monthName}, so we've looked further away.${few}`;
 }
