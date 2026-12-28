@@ -21,6 +21,10 @@ export const privacy = [
 
 export const disclaimer = [
   {
+    title: "No live search",
+    body: "Black Holiday doesn't search the web or check live dates, line-ups, prices or ticket availability. Its suggestions come from a hand-picked list of festivals and the months they usually happen, so a festival may have moved, sold out or been cancelled, and others may be missing.",
+  },
+  {
     title: "Estimates, not promises",
     body: "Festival dates, prices and travel costs are estimates, and they can change. Always check the festival's official website before you book.",
   },
