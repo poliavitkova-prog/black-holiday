@@ -3,6 +3,7 @@
 
 import type { IconName } from "@/components/Icon";
 import { questions } from "@/lib/quiz/questions";
+import { firstFestival, pitAndSafety } from "./guides";
 
 interface RouteStop {
   /** Also the link to the stop, as in /how-it-works#budget. */
@@ -76,6 +77,7 @@ export const routeStops: readonly RouteStop[] = [
       "It depends on where you sleep, how you travel, the season and what matters most to you.",
       "Download the plan as a PDF and tick things off as you pack.",
     ],
+    link: { href: firstFestival.href, label: "First time? See what to expect" },
   },
   {
     id: "show",
@@ -87,5 +89,6 @@ export const routeStops: readonly RouteStop[] = [
       "Share the plan with your crew and book what you need.",
       "Then spend your energy in the pit, not in spreadsheets.",
     ],
+    link: { href: pitAndSafety.href, label: "Read up on the pit" },
   },
 ];

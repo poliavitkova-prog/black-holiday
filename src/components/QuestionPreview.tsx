@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { subgenres } from "@/content/guides";
 import { questions } from "@/lib/quiz/questions";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { CardGlow } from "./CardGlow";
+import { GuideLink } from "./GuideLink";
 import styles from "./QuestionPreview.module.css";
 
 /** Long dropdown lists (like countries) only show a few examples. */
@@ -37,6 +39,7 @@ export function QuestionPreview() {
                   <li className={styles.option}>+{question.options.length - PREVIEW_LIMIT} more</li>
                 )}
               </ul>
+              {question.id === "genres" && <GuideLink guide={subgenres}>Compare the subgenres</GuideLink>}
             </li>
           ))}
         </ul>
