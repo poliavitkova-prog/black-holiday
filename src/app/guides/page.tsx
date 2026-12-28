@@ -6,6 +6,7 @@ import { CardGlow } from "@/components/CardGlow";
 import { Icon } from "@/components/Icon";
 // The same cards as on the home page, so they stay in step.
 import cards from "@/components/Features.module.css";
+import { guidesCta } from "@/content/cta";
 import { guides } from "@/content/guides";
 
 export const metadata: Metadata = {
@@ -47,7 +48,7 @@ export default function GuidesPage() {
           </ul>
         </div>
       </section>
-      <CallToAction />
+      <CallToAction cta={guidesCta} />
     </>
   );
 }

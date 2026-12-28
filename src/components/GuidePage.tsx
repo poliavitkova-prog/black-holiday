@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { guideCta } from "@/content/cta";
 import { guides, guidesHref, type Guide } from "@/content/guides";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { CallToAction } from "./CallToAction";
@@ -46,7 +47,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           )}
         </div>
       </section>
-      <CallToAction />
+      <CallToAction cta={guideCta} />
     </>
   );
 }
