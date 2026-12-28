@@ -13,7 +13,7 @@ export function TextPage({ title, lead, sections }: TextPageProps) {
     <section className="section" aria-labelledby="text-page-title">
       <div className="container">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: title }]} />
-        <h1 id="text-page-title" className="section-title">
+        <h1 id="text-page-title" className="page-title">
           {title}
         </h1>
         <p className="section-lead">{lead}</p>

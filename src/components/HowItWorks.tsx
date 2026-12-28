@@ -8,7 +8,7 @@ export function HowItWorks() {
     <section className="section" aria-labelledby="how-title">
       <div className="container">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "How it works" }]} />
-        <h1 id="how-title" className="section-title">
+        <h1 id="how-title" className="page-title">
           Three steps from &ldquo;we should go&rdquo; to &ldquo;we&apos;re going&rdquo;.
         </h1>
 

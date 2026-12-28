@@ -21,12 +21,8 @@ export const background = [
   },
 ];
 
+/** Other projects. Black Holiday isn't listed, because visitors are already on it. */
 export const projects = [
-  {
-    title: "Black Holiday",
-    body: "A metal festival trip planner. Answer a few questions, get festivals that fit, and download the whole plan as a PDF.",
-    link: { href: "/plan", label: "Try the planner" },
-  },
   {
     title: "Oslo Metal",
     body: "A guide to Oslo for metalheads: venues, metal pubs, what to see by day and when to visit.",

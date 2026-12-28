@@ -21,6 +21,13 @@
   margin-top: 1.25rem;
 }
 
+/* Two projects, so two columns instead of the features' three */
+@media (min-width: 1024px) {
+  ul.projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 960px) {
   .mark {
     display: block;

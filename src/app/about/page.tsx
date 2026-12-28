@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CardGlow } from "@/components/CardGlow";
 import { Eyebrow } from "@/components/Eyebrow";
@@ -72,27 +71,21 @@ export default function AboutPage() {
           <h2 id="projects-title" className="section-title">
             Things I&apos;ve made.
           </h2>
-          <ul className={cards.grid}>
+          <ul className={`${cards.grid} ${styles.projects}`}>
             {projects.map((project) => (
               <li key={project.title} className={cards.card}>
                 <CardGlow />
                 <h3 className={styles.cardTitle}>{project.title}</h3>
                 <p className={cards.body}>{project.body}</p>
-                {project.link.href.startsWith("/") ? (
-                  <Link href={project.link.href} className={`btn btn-ghost ${styles.projectLink}`}>
-                    {project.link.label}
-                  </Link>
-                ) : (
-                  <a
-                    href={project.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`btn btn-ghost ${styles.projectLink}`}
-                  >
-                    {project.link.label}
-                    <span className="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                )}
+                <a
+                  href={project.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`btn btn-ghost ${styles.projectLink}`}
+                >
+                  {project.link.label}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
               </li>
             ))}
           </ul>

@@ -1,11 +1,9 @@
-.layout {
-  display: grid;
-  gap: 2.5rem;
-}
-
 .list {
   display: grid;
   gap: 1rem;
+  /* Opening one answer shouldn't stretch the card next to it. */
+  align-items: start;
+  margin-top: 3rem;
 }
 
 .card {
@@ -88,9 +86,8 @@
 }
 
 @media (min-width: 960px) {
-  .layout {
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 4rem;
-    align-items: start;
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 }

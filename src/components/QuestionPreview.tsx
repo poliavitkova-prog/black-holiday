@@ -12,7 +12,7 @@ export function QuestionPreview() {
     <section className={`section ${styles.section}`} aria-labelledby="questions-title">
       <div className="container">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "The questions" }]} />
-        <h1 id="questions-title" className="section-title">
+        <h1 id="questions-title" className="page-title">
           The {questions.length} questions we&apos;ll ask.
         </h1>
         <p className="section-lead">
