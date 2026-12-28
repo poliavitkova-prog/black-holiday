@@ -1,7 +1,5 @@
-import { steps } from "@/content/landing";
 import { Breadcrumbs } from "./Breadcrumbs";
-import { CardGlow } from "./CardGlow";
-import styles from "./HowItWorks.module.css";
+import { Route } from "./Route";
 
 export function HowItWorks() {
   return (
@@ -9,21 +7,12 @@ export function HowItWorks() {
       <div className="container">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "How it works" }]} />
         <h1 id="how-title" className="page-title">
-          Three steps from &ldquo;we should go&rdquo; to &ldquo;we&apos;re going&rdquo;.
+          The route from &ldquo;we should go&rdquo; to &ldquo;we&apos;re going&rdquo;.
         </h1>
-
-        <ol className={styles.steps}>
-          {steps.map((step) => (
-            <li key={step.number} className={styles.step}>
-              <CardGlow />
-              <span className={styles.number} aria-hidden="true">
-                {step.number}
-              </span>
-              <h2 className={styles.title}>{step.title}</h2>
-              <p className={styles.body}>{step.body}</p>
-            </li>
-          ))}
-        </ol>
+        <p className="section-lead">
+          Every plan makes the same five stops on the way to the show. Pick one to see what happens there.
+        </p>
+        <Route />
       </div>
     </section>
   );

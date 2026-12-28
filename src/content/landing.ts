@@ -1,4 +1,4 @@
-// The menu and the copy for the home, how it works and FAQ pages live here, so wording can change without touching layout code.
+// The menu and the copy for the home and FAQ pages live here, so wording can change without touching layout code.
 
 import { questions } from "@/lib/quiz/questions";
 
@@ -16,58 +16,44 @@ export const heroStats = [
   { value: "0", label: "sign-ups needed" },
 ] as const;
 
-export const steps = [
-  {
-    number: "1",
-    title: "Answer a few questions",
-    body: "Tell us what you listen to, when you're free, what you can spend and how you like to sleep at a festival.",
-  },
-  {
-    number: "2",
-    title: "Get your festival and plan",
-    body: "Black Holiday picks the festivals that fit you best, then plans the trip: timeline, budget, travel and a packing checklist.",
-  },
-  {
-    number: "3",
-    title: "Go to the show",
-    body: "Download your plan as a PDF or share it with your crew, book what you need and spend your energy in the pit, not in spreadsheets.",
-  },
-] as const;
-
 export const features = [
   {
     icon: "calendar",
     title: "Festival picks",
     body: "Your top three festival matches for your genres, month and travel range, with a timeline built around the best one.",
+    link: { href: "/how-it-works#festivals", label: "See how it works" },
   },
   {
     icon: "wallet",
     title: "Budget breakdown",
     body: "Your budget split into tickets, travel, food and merch, with a buffer for that extra shirt.",
+    link: { href: "/how-it-works#budget", label: "See how it works" },
   },
   {
     icon: "route",
     title: "Travel options",
     body: "Pros and cons for driving, trains, flights or a crew bus, matched to how you answered.",
+    link: { href: "/how-it-works#travel", label: "See how it works" },
   },
   {
     icon: "checklist",
     title: "Packing checklist",
-    body: "Earplugs, rain poncho, power bank: a list tuned to where you sleep, how long you stay and how you travel. Tick it off in the PDF.",
+    body: "Earplugs, rain poncho, power bank: a list tuned to where you sleep, how you travel and the season. Tick it off in the PDF.",
+    link: { href: "/how-it-works#packing", label: "See how it works" },
   },
   {
     icon: "users",
     title: "Crew-friendly",
     body: "Plans that work for a solo trip or a whole horde, with costs you can split fairly.",
+    link: { href: "/how-it-works#budget", label: "See how it works" },
   },
   {
     icon: "shield",
     title: "Simple and private",
     body: "No account, no tracking, no AI. Your plan stays in your browser, and you can download it as a PDF to keep.",
+    link: { href: "/privacy", label: "Read about privacy" },
   },
 ] as const;
-
-export type FeatureIcon = (typeof features)[number]["icon"];
 
 export const faqs = [
   {
