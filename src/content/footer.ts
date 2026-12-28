@@ -1,5 +1,7 @@
 // The footer's tagline and links live here, so they can change without touching layout code.
 
+import { guides, guidesHref } from "./guides";
+
 export const tagline = "Plan the trip. Live the riff.";
 
 export const footerColumns = [
@@ -11,6 +13,13 @@ export const footerColumns = [
       { href: "/how-it-works", label: "How it works" },
       { href: "/questions", label: "The questions" },
       { href: "/faq", label: "FAQ" },
+    ],
+  },
+  {
+    title: "Guides",
+    links: [
+      { href: guidesHref, label: "All guides" },
+      ...guides.map(({ href, label }) => ({ href, label })),
     ],
   },
   {
@@ -28,7 +37,7 @@ export const footerColumns = [
       { href: "/disclaimer", label: "Disclaimer" },
     ],
   },
-] as const;
+];
 
 export type SocialIcon = "github";
 

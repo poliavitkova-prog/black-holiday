@@ -50,10 +50,10 @@ npm run lint    # ESLint
 
 ```
 src/
-  app/              pages: home, how it works, questions, FAQ, about, privacy, disclaimer and quiz (/plan), plus the shared layout and global styles
+  app/              pages: home, how it works, questions, guides, FAQ, about, privacy, disclaimer and quiz (/plan), plus the shared layout and global styles
   components/       header, footer, page sections, breadcrumbs, floating buttons
   components/quiz/  quiz flow and plan result
-  content/          menu and footer links, page copy
+  content/          menu and footer links, page copy, guides
   lib/quiz/         questions, festival data, plan rules, PDF export, saved plan
 ```
 
