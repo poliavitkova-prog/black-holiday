@@ -43,7 +43,7 @@ export function Hero() {
 
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy}>
-          <Eyebrow>Metal festival planner</Eyebrow>
+          <Eyebrow pointing>Metal festival planner</Eyebrow>
 
           <h1 id="hero-title" className={styles.title}>
             Plan your metal festival holiday <span className="gradient-text">without the chaos.</span>

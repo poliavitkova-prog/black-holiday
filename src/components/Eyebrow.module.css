@@ -1,0 +1,8 @@
+/* As wide as the mark is tall, so the turned mark doesn't touch the label. */
+.pointing {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  transform: rotate(90deg);
+}
