@@ -7,6 +7,8 @@ import { clearPlan, loadPlan, savePlan, type SavedPlan } from "@/lib/quiz/storag
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PlanResult } from "./PlanResult";
 import { CardGlow } from "@/components/CardGlow";
+import { GuideLink } from "@/components/GuideLink";
+import { subgenres } from "@/content/guides";
 import styles from "./Quiz.module.css";
 
 export function Quiz() {
@@ -173,6 +175,11 @@ export function Quiz() {
           <p id={helpId} className={styles.help}>
             {question.help}
           </p>
+          {question.id === "genres" && (
+            <GuideLink guide={subgenres} newTab>
+              Not sure? Compare the subgenres
+            </GuideLink>
+          )}
 
           {question.type === "select" ? (
             <div className={styles.selectWrap} key={question.id}>

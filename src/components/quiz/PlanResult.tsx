@@ -4,6 +4,8 @@ import { useState } from "react";
 import { planToText, type Plan } from "@/lib/quiz/plan";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Eyebrow } from "@/components/Eyebrow";
+import { GuideLink } from "@/components/GuideLink";
+import { firstFestival, pitAndSafety } from "@/content/guides";
 import { CardGlow } from "@/components/CardGlow";
 import styles from "./PlanResult.module.css";
 
@@ -419,6 +421,9 @@ export function PlanResult({
               <li key={tip}>{tip}</li>
             ))}
           </ul>
+          <GuideLink guide={pitAndSafety} newTab>
+            How to look after each other in the pit
+          </GuideLink>
         </section>
         {/* Packing */}
         <section className={`${styles.panel} ${styles.wide}`} aria-labelledby="packing-title">
@@ -447,6 +452,9 @@ export function PlanResult({
               </fieldset>
             ))}
           </div>
+          <GuideLink guide={firstFestival} newTab>
+            First time? See what to expect
+          </GuideLink>
         </section>
       </div>
     </article>
