@@ -19,7 +19,7 @@
   width: 100%;
   max-width: 460px;
   padding: 0.9rem 0.75rem 0.9rem 1.1rem;
-  border: 1px solid #ef4444;
+  border: 1px solid var(--color-secondary);
   border-left-width: 5px;
   border-radius: var(--radius-md);
   background: var(--color-bg-raised);
@@ -38,6 +38,7 @@
 
 .error {
   --toast-color: var(--color-accent);
+  border-color: #ef4444;
 }
 
 .title {
