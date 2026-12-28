@@ -142,8 +142,8 @@ export async function createPlanPdf(plan: Plan, { siteUrl }: PdfOptions) {
   }
 
   /**
-   * The logo mark from components/Logo.tsx, for the dark header band: the gaps between
-   * the parts are drawn in the band's colour. `left`, `top` and `height` are in mm.
+   * The logo mark from components/Logo.tsx, for the dark header band: the gap around
+   * the compass is drawn in the band's colour. `left`, `top` and `height` are in mm.
    */
   function drawLogo(left: number, top: number, height: number) {
     const scale = height / 154;
@@ -155,20 +155,15 @@ export async function createPlanPdf(plan: Plan, { siteUrl }: PdfOptions) {
       doc.setLineWidth(width * scale);
       doc.line(x(fx), at(from), x(fx), at(to));
     };
-    const thumb = (width: number, color: Rgb) => {
-      doc.setDrawColor(...color);
-      doc.setLineWidth(width * scale);
-      doc.lines(scaled([[0, -15, 6, -21, 17, -21], [25, 0]]), x(37), at(98), [1, 1], "S");
-    };
     const disc = (radius: number, color: Rgb) => {
       doc.setFillColor(...color);
-      doc.circle(x(60), at(128), radius * scale, "F");
+      doc.circle(x(60), at(111), radius * scale, "F");
     };
     const needle = (points: number[][], color: Rgb) => {
       const angle = (35 * Math.PI) / 180;
       const [a, b, c] = points.map(([dx, dy]) => [
         x(60 + dx * Math.cos(angle) - dy * Math.sin(angle)),
-        at(128 + dx * Math.sin(angle) + dy * Math.cos(angle)),
+        at(111 + dx * Math.sin(angle) + dy * Math.cos(angle)),
       ]);
       doc.setFillColor(...color);
       doc.triangle(a[0], a[1], b[0], b[1], c[0], c[1], "F");
@@ -182,18 +177,16 @@ export async function createPlanPdf(plan: Plan, { siteUrl }: PdfOptions) {
     finger(96.5, 13, 90, 19);
     const palm = [[92, 0], [0, 22], [0, 20, -10, 36, -24, 48], [-44, 0], [-14, -12, -24, -28, -24, -48]];
     doc.lines(scaled(palm), x(14), at(76), [1, 1], "F", true);
-    finger(50, 45, 72, 15);
-    finger(70, 45, 72, 15);
-    thumb(26, COLOR.ink);
-    thumb(16, COLOR.bandText);
+    finger(47.5, 53, 84, 21);
+    finger(72.5, 53, 84, 21);
     doc.setLineCap("butt");
 
     // Compass
-    disc(32, COLOR.ink);
-    disc(27, COLOR.primary);
-    disc(22, COLOR.ink);
-    needle([[0, -19], [7, 0], [-7, 0]], COLOR.needleNorth);
-    needle([[0, 19], [-7, 0], [7, 0]], COLOR.needleSouth);
+    disc(28, COLOR.ink);
+    disc(24.5, COLOR.primary);
+    disc(19.5, COLOR.ink);
+    needle([[0, -17], [6.5, 0], [-6.5, 0]], COLOR.needleNorth);
+    needle([[0, 17], [-6.5, 0], [6.5, 0]], COLOR.needleSouth);
   }
 
   /* ---------- Header band ---------- */
