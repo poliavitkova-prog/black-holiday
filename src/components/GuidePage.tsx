@@ -34,6 +34,12 @@ export function GuidePage({ guide }: { guide: Guide }) {
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+                {section.wikipedia && (
+                  <a href={section.wikipedia} target="_blank" rel="noopener noreferrer" className={styles.source}>
+                    Read more on Wikipedia&nbsp;<span aria-hidden="true">↗</span>
+                    <span className="visually-hidden"> about {section.title} (opens in a new tab)</span>
+                  </a>
+                )}
               </article>
             ))}
           </div>

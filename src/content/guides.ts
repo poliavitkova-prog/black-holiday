@@ -7,6 +7,8 @@ export interface GuideSection {
   title: string;
   body: string;
   points: string[];
+  /** The Wikipedia page to read more on, if there is one. */
+  wikipedia?: string;
 }
 
 export interface Guide {
@@ -39,6 +41,7 @@ export const subgenres: Guide = {
         "At the show: corpse paint, candles and fog. More staring into the dark than jumping around.",
         "Start with: Mayhem, Emperor, Immortal.",
       ],
+      wikipedia: "https://en.wikipedia.org/wiki/Black_metal",
     },
     {
       title: "Death metal",
@@ -47,6 +50,7 @@ export const subgenres: Guide = {
         "At the show: headbanging in unison and busy pits, usually with a very friendly crowd.",
         "Start with: Death, Morbid Angel, Cannibal Corpse.",
       ],
+      wikipedia: "https://en.wikipedia.org/wiki/Death_metal",
     },
     {
       title: "Doom metal",
@@ -55,6 +59,7 @@ export const subgenres: Guide = {
         "At the show: slow nodding, closed eyes and very little pushing. Easy on the knees.",
         "Start with: Candlemass, My Dying Bride, Electric Wizard.",
       ],
+      wikipedia: "https://en.wikipedia.org/wiki/Doom_metal",
     },
     {
       title: "Thrash metal",
@@ -63,6 +68,7 @@ export const subgenres: Guide = {
         "At the show: circle pits, from the first song to the last. Tie your shoelaces.",
         "Start with: Slayer, Kreator, Testament.",
       ],
+      wikipedia: "https://en.wikipedia.org/wiki/Thrash_metal",
     },
     {
       title: "Power metal",
@@ -71,6 +77,7 @@ export const subgenres: Guide = {
         "At the show: singing along with your fist in the air, whether you know the words or not.",
         "Start with: Helloween, Blind Guardian, HammerFall.",
       ],
+      wikipedia: "https://en.wikipedia.org/wiki/Power_metal",
     },
     {
       title: "Prog metal",
@@ -79,6 +86,7 @@ export const subgenres: Guide = {
         "At the show: people watching the musicians' hands and trying to nod in time. It's harder than it looks.",
         "Start with: Opeth, Dream Theater, Meshuggah.",
       ],
+      wikipedia: "https://en.wikipedia.org/wiki/Progressive_metal",
     },
   ],
 };
