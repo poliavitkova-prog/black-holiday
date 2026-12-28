@@ -7,7 +7,8 @@ import styles from "./GuidePage.module.css";
 
 /** One guide: a title, a card for each section, a link to the next guide and the way to the quiz. */
 export function GuidePage({ guide }: { guide: Guide }) {
-  const next = guides[(guides.indexOf(guide) + 1) % guides.length];
+  // The last guide has no next one.
+  const next = guides[guides.indexOf(guide) + 1] as Guide | undefined;
 
   return (
     <>
@@ -36,11 +37,13 @@ export function GuidePage({ guide }: { guide: Guide }) {
             ))}
           </div>
 
-          <nav aria-label="More guides" className={styles.more}>
-            <Link href={next.href} className="btn btn-ghost">
-              Next guide: {next.label} <span className="btn-arrow" aria-hidden="true">→</span>
-            </Link>
-          </nav>
+          {next && (
+            <nav aria-label="More guides" className={styles.more}>
+              <Link href={next.href} className="btn btn-ghost">
+                Next guide: {next.label} <span className="btn-arrow" aria-hidden="true">→</span>
+              </Link>
+            </nav>
+          )}
         </div>
       </section>
       <CallToAction />
