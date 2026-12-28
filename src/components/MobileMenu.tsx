@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { navLinks } from "@/content/landing";
+import { NavLink } from "./NavLink";
 import styles from "./MobileMenu.module.css";
 
 /** The menu button for screens too narrow for the row of links in the header. */
-export function MobileMenu({ showPlanLink }: { showPlanLink: boolean }) {
+export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -60,17 +61,15 @@ export function MobileMenu({ showPlanLink }: { showPlanLink: boolean }) {
         <ul>
           {navLinks.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className={styles.link} onClick={close}>
+              <NavLink href={link.href} className={styles.link} onClick={close}>
                 {link.label}
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>
-        {showPlanLink && (
-          <Link href="/plan" className={`btn btn-primary ${styles.plan}`} onClick={close}>
-            Start planning
-          </Link>
-        )}
+        <Link href="/plan" className={`btn btn-primary ${styles.plan}`} onClick={close}>
+          Start planning
+        </Link>
       </nav>
     </div>
   );

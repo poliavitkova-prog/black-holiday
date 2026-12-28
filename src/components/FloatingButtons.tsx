@@ -21,7 +21,7 @@ function smoothUnlessReduced(): ScrollBehavior {
 
 /**
  * The round buttons in the bottom corner: "back to top", which appears once you've scrolled
- * down, and "back to home" with the logo. On the landing page itself, the home button appears
+ * down, and "back to home" with the logo. On the home page itself, the home button appears
  * together with "back to top"; on other pages it's always there.
  */
 export function FloatingButtons() {

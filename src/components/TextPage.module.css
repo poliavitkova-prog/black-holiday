@@ -1,0 +1,15 @@
+.sections {
+  display: grid;
+  gap: 2rem;
+  max-width: 65ch;
+  margin-top: 3rem;
+}
+
+.title {
+  font-size: 1.25rem;
+}
+
+.body {
+  margin-top: 0.6rem;
+  color: var(--color-muted);
+}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { questions } from "@/lib/quiz/questions";
-import { Eyebrow } from "./Eyebrow";
+import { Breadcrumbs } from "./Breadcrumbs";
 import { CardGlow } from "./CardGlow";
 import styles from "./QuestionPreview.module.css";
 
@@ -9,12 +9,12 @@ const PREVIEW_LIMIT = 4;
 
 export function QuestionPreview() {
   return (
-    <section id="questions" className={`section ${styles.section}`} aria-labelledby="questions-title">
+    <section className={`section ${styles.section}`} aria-labelledby="questions-title">
       <div className="container">
-        <Eyebrow>The questions</Eyebrow>
-        <h2 id="questions-title" className="section-title">
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "The questions" }]} />
+        <h1 id="questions-title" className="section-title">
           The {questions.length} questions we&apos;ll ask.
-        </h2>
+        </h1>
         <p className="section-lead">
           No essays, no forms that go on forever. Pick the answers that fit and the planner does the rest.
         </p>
@@ -24,7 +24,7 @@ export function QuestionPreview() {
             <li key={question.id} className={styles.card}>
               <CardGlow />
               <p className={styles.step}>Question {index + 1}</p>
-              <h3 className={styles.prompt}>{question.prompt}</h3>
+              <h2 className={styles.prompt}>{question.prompt}</h2>
               <ul className={styles.options} aria-label={`Answers for: ${question.prompt}`}>
                 {(question.type === "select" ? question.options.slice(0, PREVIEW_LIMIT) : question.options).map(
                   (option) => (

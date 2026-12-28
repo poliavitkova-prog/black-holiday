@@ -1,14 +1,12 @@
-// All copy for the landing page lives here, so wording can change without touching layout code.
+// The menu and the copy for the home, how it works and FAQ pages live here, so wording can change without touching layout code.
 
 import { questions } from "@/lib/quiz/questions";
 
 export const navLinks = [
-  // "top" is the marker at the start of every page, in app/layout.tsx.
-  { href: "/#top", label: "Home" },
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/#questions", label: "Questions" },
-  { href: "/#features", label: "What you get" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/", label: "Home" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/questions", label: "The questions" },
+  { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
 ] as const;
 

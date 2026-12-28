@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo_Black, DM_Sans } from "next/font/google";
 import { FloatingButtons } from "@/components/FloatingButtons";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import "./globals.css";
 
 // Google Fonts, downloaded when the site is built and served from the site itself.
@@ -38,7 +40,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div id="top" tabIndex={-1} className="visually-hidden">
           Top of page
         </div>
-        {children}
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <Header />
+        {/* Here rather than in each page: Next.js keeps recent pages in the document, hidden, and
+            the skip link needs exactly one #main to go to. */}
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
         <FloatingButtons />
       </body>
     </html>

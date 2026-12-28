@@ -22,9 +22,9 @@ export function CallToAction() {
             <Link href="/plan" className="btn btn-primary">
               Start planning <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
-            <a href="#faq" className="btn btn-ghost">
+            <Link href="/faq" className="btn btn-ghost">
               Read the FAQ
-            </a>
+            </Link>
           </div>
         </div>
       </div>

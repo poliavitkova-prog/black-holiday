@@ -46,7 +46,8 @@
   transition: color var(--transition);
 }
 
-.link:hover {
+.link:hover,
+.link[aria-current="page"] {
   color: var(--color-primary);
 }
 

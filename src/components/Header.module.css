@@ -6,7 +6,6 @@
   border-bottom: 1px solid var(--color-border);
   background: rgba(15, 23, 42, 0.78);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .inner {
@@ -42,6 +41,11 @@
 .link:hover {
   color: var(--color-text);
   background: rgba(129, 140, 248, 0.1);
+}
+
+.link[aria-current="page"] {
+  color: var(--color-text);
+  background: rgba(129, 140, 248, 0.16);
 }
 
 .actions {

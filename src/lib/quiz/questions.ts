@@ -1,4 +1,4 @@
-// The questions the planner asks. Used by both the quiz and the landing-page preview,
+// The questions the planner asks. Used by both the quiz and the preview on /questions,
 // so there is a single source of truth.
 
 import { countries } from "./countries";

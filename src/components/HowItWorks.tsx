@@ -1,16 +1,16 @@
 import { steps } from "@/content/landing";
-import { Eyebrow } from "./Eyebrow";
+import { Breadcrumbs } from "./Breadcrumbs";
 import { CardGlow } from "./CardGlow";
 import styles from "./HowItWorks.module.css";
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="section" aria-labelledby="how-title">
+    <section className="section" aria-labelledby="how-title">
       <div className="container">
-        <Eyebrow>How it works</Eyebrow>
-        <h2 id="how-title" className="section-title">
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "How it works" }]} />
+        <h1 id="how-title" className="section-title">
           Three steps from &ldquo;we should go&rdquo; to &ldquo;we&apos;re going&rdquo;.
-        </h2>
+        </h1>
 
         <ol className={styles.steps}>
           {steps.map((step) => (
@@ -19,7 +19,7 @@ export function HowItWorks() {
               <span className={styles.number} aria-hidden="true">
                 {step.number}
               </span>
-              <h3 className={styles.title}>{step.title}</h3>
+              <h2 className={styles.title}>{step.title}</h2>
               <p className={styles.body}>{step.body}</p>
             </li>
           ))}

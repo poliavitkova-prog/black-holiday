@@ -58,9 +58,9 @@ export function Hero() {
             <Link href="/plan" className="btn btn-primary">
               Start planning <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
-            <a href="#how-it-works" className="btn btn-ghost">
+            <Link href="/how-it-works" className="btn btn-ghost">
               See how it works
-            </a>
+            </Link>
           </div>
 
           <dl className={styles.stats}>
