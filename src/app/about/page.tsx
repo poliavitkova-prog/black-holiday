@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CardGlow } from "@/components/CardGlow";
-import { Eyebrow } from "@/components/Eyebrow";
 import { LogoMark } from "@/components/Logo";
 // The same styles as the sections on the other pages, so they all stay in step.
 import cards from "@/components/Features.module.css";
@@ -46,7 +45,6 @@ export default function AboutPage() {
 
       <section id="background" className="section" aria-labelledby="background-title">
         <div className="container">
-          <Eyebrow>Background</Eyebrow>
           <h2 id="background-title" className="section-title">
             How I got here.
           </h2>
@@ -67,7 +65,6 @@ export default function AboutPage() {
 
       <section id="projects" className="section" aria-labelledby="projects-title">
         <div className="container">
-          <Eyebrow>Projects</Eyebrow>
           <h2 id="projects-title" className="section-title">
             Things I&apos;ve made.
           </h2>
