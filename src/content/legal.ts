@@ -1,6 +1,6 @@
 // The text of the Privacy and Disclaimer pages. Keep it in step with what the site really does.
 
-import { formspreeEndpoint } from "./feedback";
+import { accessKey } from "./feedback";
 
 export const privacy = [
   {
@@ -13,8 +13,8 @@ export const privacy = [
   },
   {
     title: "If you leave a message",
-    body: formspreeEndpoint
-      ? "The message form is optional. It sends the type of message, your first name or alias, your message, your location if you add one, and whether a testimonial may be shown on the site. The form service Formspree receives and stores the message and emails it to me. Like any web service, it may also process technical details such as your IP address. Improvement feedback is never published. I only show a testimonial on the site if you ticked the box that allows it. To have yours removed, send another message through the form."
+    body: accessKey
+      ? "The message form is optional. It sends the type of message, your first name or alias, your message, your location if you add one, and whether a testimonial may be shown on the site. The form service Web3Forms receives the message and emails it to me. It also stores the message, together with your IP address, browser type, the time and the page you sent it from, for up to three years. Improvement feedback is never published. I only show a testimonial on the site if you ticked the box that allows it. To have yours removed, send another message through the form."
       : "The message form is a demo for now. What you type in it isn't sent or saved.",
   },
   {

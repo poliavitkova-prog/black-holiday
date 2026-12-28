@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
-import { formspreeEndpoint } from "@/content/feedback";
+import { accessKey, formEndpoint } from "@/content/feedback";
 import { CardGlow } from "./CardGlow";
 import { LocationInput } from "./LocationInput";
 import { Toast, type ToastMessage } from "./Toast";
@@ -45,9 +45,9 @@ const messages = {
 } satisfies Record<string, Omit<ToastMessage, "id">>;
 
 /**
- * Sends messages to Formspree, which emails them on. Nothing is published automatically, and
+ * Sends messages to Web3Forms, which emails them on. Nothing is published automatically, and
  * improvement feedback is never published.
- * Without a form ID it's a demo: it can be filled in, but sends nothing and says so.
+ * Without an access key it's a demo: it can be filled in, but sends nothing and says so.
  */
 export function FeedbackForm() {
   const [kind, setKind] = useState<Kind | "">("");
@@ -77,7 +77,7 @@ export function FeedbackForm() {
       show("blank");
       return;
     }
-    if (!formspreeEndpoint) {
+    if (!accessKey) {
       show("demo");
       return;
     }
@@ -87,12 +87,13 @@ export function FeedbackForm() {
     setSending(true);
     show("sending");
     try {
-      const response = await fetch(formspreeEndpoint, {
+      const response = await fetch(formEndpoint, {
         method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(data)),
       });
-      if (response.ok) {
+      const result: { success?: boolean } = await response.json();
+      if (response.ok && result.success) {
         form.reset();
         setKind("");
         show(kind === "testimonial" ? "sentTestimonial" : "sentImprovement");
@@ -112,19 +113,20 @@ export function FeedbackForm() {
       {/* autoComplete="off" asks the browser not to remember what people type here. */}
       <form
         className={styles.card}
-        action={formspreeEndpoint ?? undefined}
+        action={accessKey ? formEndpoint : undefined}
         method="post"
         autoComplete="off"
         onSubmit={send}
       >
         <CardGlow />
-        {!formspreeEndpoint && (
+        {!accessKey && (
           <p className={styles.notice}>This form is a demo for now. You can try it, but nothing is sent or saved.</p>
         )}
 
+        <input type="hidden" name="access_key" value={accessKey} />
         <input type="hidden" name="subject" value={`New Black Holiday message: ${kind ? kinds[kind].label : "feedback"}`} />
-        {/* A trap for spam bots: people never see it, and Formspree drops messages that fill it in. */}
-        <input type="text" name="_gotcha" className={styles.trap} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        {/* A trap for spam bots: people never see it, and Web3Forms drops messages that tick it. */}
+        <input type="checkbox" name="botcheck" className={styles.trap} tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
         <div>
           <label htmlFor="feedback-kind" className={styles.label}>
@@ -212,9 +214,9 @@ export function FeedbackForm() {
           </label>
         )}
 
-        {formspreeEndpoint && (
+        {accessKey && (
           <p className={styles.hint}>
-            Your message is sent through Formspree. Read more on the{" "}
+            Your message is sent through Web3Forms. Read more on the{" "}
             <Link href="/privacy" className={styles.link}>
               privacy page
             </Link>
@@ -224,7 +226,7 @@ export function FeedbackForm() {
 
         {/* aria-disabled rather than disabled, so the button keeps keyboard focus while sending. */}
         <button ref={submitRef} type="submit" className={`btn btn-primary ${styles.button}`} aria-disabled={sending}>
-          {sending ? "Sending…" : formspreeEndpoint ? "Send message" : "Try the demo"}
+          {sending ? "Sending…" : accessKey ? "Send message" : "Try the demo"}
         </button>
       </form>
       <Toast message={toast} onClose={closeToast} />

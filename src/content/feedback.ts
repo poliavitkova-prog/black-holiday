@@ -1,12 +1,12 @@
 // Everything about the feedback section that changes: where the form sends messages, and the testimonials shown.
 
 /**
- * The form's ID on Formspree: the last part of the endpoint, https://formspree.io/f/<this part>.
- * It isn't a secret. While it's empty, the form is a demo that sends nothing.
+ * The access key from Web3Forms, which emails the messages on. It stands in for the email address
+ * and is meant to be public. If it's empty, the form is a demo that sends nothing.
  */
-export const formspreeId = "";
+export const accessKey: string = "4f498340-03a9-407d-a873-42dff00a3519";
 
-export const formspreeEndpoint = formspreeId ? `https://formspree.io/f/${formspreeId}` : null;
+export const formEndpoint = "https://api.web3forms.com/submit";
 
 export interface Testimonial {
   /** First name or alias, as the visitor wrote it. */

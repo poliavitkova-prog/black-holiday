@@ -5,7 +5,7 @@ const isDev = process.env.NODE_ENV === "development";
 /**
  * Content Security Policy: the only places the site may load things from.
  * Everything is served from this site (fonts are self-hosted by next/font), so 'self' covers it.
- * The one exception is formspree.io, which the feedback form sends messages to.
+ * The one exception is api.web3forms.com, which the feedback form sends messages to.
  * - 'unsafe-inline' scripts are needed by Next.js without nonces, which would stop the pages
  *   from being static. See node_modules/next/dist/docs/app/guides/content-security-policy.md.
  * - 'unsafe-eval' and the upgrade rule differ in development, where hot reloading needs eval
@@ -18,10 +18,10 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
-  "connect-src 'self' https://formspree.io",
+  "connect-src 'self' https://api.web3forms.com",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://formspree.io",
+  "form-action 'self' https://api.web3forms.com",
   "frame-ancestors 'none'",
   ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
