@@ -20,9 +20,13 @@ const body = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  // Link previews need full addresses, also for opengraph-image.png.
+  metadataBase: new URL("https://black-holiday.vercel.app"),
   title: "Black Holiday — Plan your metal festival trip",
   description:
     "Answer a few quick questions and Black Holiday helps you plan your metal festival holiday: dates, budget, travel, camping and your crew. No account: download your plan as a PDF.",
+  // Each page's own title and description are filled in by Next.js.
+  openGraph: { siteName: "Black Holiday", type: "website", locale: "en_GB" },
 };
 
 export const viewport: Viewport = {
