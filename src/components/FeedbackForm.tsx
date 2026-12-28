@@ -208,8 +208,13 @@ export function FeedbackForm() {
               rows={6}
               maxLength={1000}
               required
+              aria-describedby="feedback-message-hint"
               className={styles.input}
             />
+            <p id="feedback-message-hint" className={`${styles.hint} ${styles.hintBelow}`}>
+              Please keep personal details out of your message, such as full names, addresses, phone numbers or health
+              information, whether they&apos;re yours or someone else&apos;s.
+            </p>
           </div>
 
           {kind === "testimonial" && (
