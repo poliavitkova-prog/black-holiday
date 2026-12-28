@@ -4,8 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentProps } from "react";
 
-/** A link to a page that marks itself as the current one, for styling and screen readers. */
+/**
+ * A link to a page that marks itself as the current one, for styling and screen readers:
+ * "page" on the page itself, and "true" on the pages below it (such as /guides on a guide).
+ */
 export function NavLink(props: ComponentProps<typeof Link> & { href: string }) {
-  const current = usePathname() === props.href;
-  return <Link {...props} aria-current={current ? "page" : undefined} />;
+  const path = usePathname();
+  const current = path === props.href ? "page" : path.startsWith(`${props.href}/`) ? "true" : undefined;
+  return <Link {...props} aria-current={current} />;
 }

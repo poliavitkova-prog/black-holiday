@@ -1,11 +1,13 @@
 // The menu and the copy for the home and FAQ pages live here, so wording can change without touching layout code.
 
 import { questions } from "@/lib/quiz/questions";
+import { guidesHref } from "./guides";
 
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/questions", label: "The questions" },
+  { href: guidesHref, label: "Guides" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
 ] as const;

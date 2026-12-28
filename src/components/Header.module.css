@@ -43,7 +43,8 @@
   background: rgba(129, 140, 248, 0.1);
 }
 
-.link[aria-current="page"] {
+/* Also set on the pages below it, so Guides stays marked on each guide */
+.link[aria-current] {
   color: var(--color-text);
   background: rgba(129, 140, 248, 0.16);
 }
