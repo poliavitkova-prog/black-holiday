@@ -9,6 +9,7 @@ export const navLinks = [
   { href: "/#questions", label: "Questions" },
   { href: "/#features", label: "What you get" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/about", label: "About" },
 ] as const;
 
 export const heroStats = [
