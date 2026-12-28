@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  return <TextPage title="Privacy" lead="The short version: your plan stays with you." sections={privacy} />;
+  return <TextPage title="Privacy" lead="The short version: your plan stays with you, and a message is only sent if you write one." sections={privacy} />;
 }

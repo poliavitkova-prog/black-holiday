@@ -10,6 +10,27 @@
   background: linear-gradient(180deg, rgba(30, 41, 59, 0.7), rgba(19, 28, 51, 0.9));
 }
 
+.fields {
+  display: grid;
+  gap: 1.5rem;
+  animation: open 300ms var(--ease);
+}
+
+.fields[hidden] {
+  display: none;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .row {
   display: grid;
   gap: 1.5rem;

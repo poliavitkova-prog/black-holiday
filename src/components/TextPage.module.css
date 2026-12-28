@@ -13,3 +13,18 @@
   margin-top: 0.6rem;
   color: var(--color-muted);
 }
+
+.links {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--color-secondary);
+}
