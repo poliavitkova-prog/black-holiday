@@ -1,0 +1,37 @@
+.wrap {
+  position: relative;
+  margin-bottom: 0.4rem;
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 0.35rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-raised);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option:hover,
+.active {
+  background: rgba(129, 140, 248, 0.22);
+}
+
+/* Colours are replaced in high-contrast mode, so mark the choice with an outline too. */
+.active {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}

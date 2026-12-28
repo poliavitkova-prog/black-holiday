@@ -166,10 +166,6 @@ export function isAnswered(question: Question, answers: Answers): boolean {
   return (answers[question.id]?.length ?? 0) > 0;
 }
 
-export function isComplete(answers: Answers): boolean {
-  return questions.every((question) => isAnswered(question, answers));
-}
-
 export function labelFor(questionId: QuestionId, value: string): string {
   const question = questions.find((q) => q.id === questionId);
   return question?.options.find((option) => option.value === value)?.label ?? value;

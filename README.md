@@ -15,7 +15,8 @@ Plan your metal festival trip in a couple of minutes. Answer 10 quick questions 
   - **Crew tips:** advice for the people you're going with.
   - **Packing checklist:** includes items for the journey.
 - **PDF download:** clickable festival links and tickable checkboxes, so you can keep your plan without an account.
-- **Remembers your last plan** in your browser (localStorage). "Start over" clears it.
+- **Nothing saved in your browser:** answers and plans are gone when you close or reload the page.
+- **Message form** at the bottom of every page, for private improvement feedback or a testimonial: messages go through [Formspree](https://formspree.io), so there is no database. Until the form ID is set, the form is a demo that sends nothing. Set the ID and add approved testimonials in `src/content/feedback.ts`.
 - **No account, no AI, no tracking:** recommendations come from simple rules in plain TypeScript.
 - **Accessible and responsive:** semantic HTML, keyboard friendly, honours reduced motion, and works on mobile.
 - **Security headers:** a Content Security Policy and related headers, set in `next.config.ts`.
@@ -51,10 +52,11 @@ npm run lint    # ESLint
 ```
 src/
   app/              pages: home, how it works, questions, guides, FAQ, about, privacy, disclaimer and quiz (/plan), plus the shared layout and global styles
-  components/       header, footer, page sections, breadcrumbs, floating buttons
+  components/       header, footer, page sections, breadcrumbs, feedback form, floating buttons
   components/quiz/  quiz flow and plan result
-  content/          menu and footer links, page copy, guides
-  lib/quiz/         questions, festival data, plan rules, PDF export, saved plan
+  content/          menu and footer links, page copy, guides, feedback
+  lib/              location suggestions for the feedback form
+  lib/quiz/         questions, festival data, plan rules, PDF export
 ```
 
 ## Colours

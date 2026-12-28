@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo_Black, DM_Sans } from "next/font/google";
+import { ClearOldPlan } from "@/components/ClearOldPlan";
+import { Feedback } from "@/components/Feedback";
 import { FloatingButtons } from "@/components/FloatingButtons";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -52,9 +54,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             the skip link needs exactly one #main to go to. */}
         <main id="main" tabIndex={-1}>
           {children}
+          <Feedback />
         </main>
         <Footer />
         <FloatingButtons />
+        <ClearOldPlan />
       </body>
     </html>
   );

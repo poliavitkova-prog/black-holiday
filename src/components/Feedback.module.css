@@ -1,0 +1,21 @@
+.message {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.author {
+  margin-top: 1.1rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  overflow-wrap: anywhere;
+}
+
+.location {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.sharedTitle {
+  margin-top: 4rem;
+  font-size: 1.6rem;
+}

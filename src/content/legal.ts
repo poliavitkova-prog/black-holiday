@@ -1,13 +1,21 @@
 // The text of the Privacy and Disclaimer pages. Keep it in step with what the site really does.
 
+import { formspreeEndpoint } from "./feedback";
+
 export const privacy = [
   {
     title: "What the site collects",
-    body: "Black Holiday has no accounts, no analytics, no ads and no cookies. Your answers are never sent to a server: your plan and its PDF are made in your own browser.",
+    body: "Black Holiday has no accounts, no analytics, no ads and no cookies. Your quiz answers are never sent to a server: your plan and its PDF are made in your own browser.",
   },
   {
     title: "What is saved in your browser",
-    body: "Your last finished plan is saved in this browser's local storage: your answers, the festival and travel option you picked, and the date. It's only there so you can open the plan again. Press Start over or clear your browser data to delete it.",
+    body: "Nothing. Your answers and your plan are only on the open page, and they are gone when you close or reload it. Download the PDF if you want to keep your plan. Earlier versions of the site saved your last plan in this browser: that copy is deleted the next time you open the site.",
+  },
+  {
+    title: "If you leave a message",
+    body: formspreeEndpoint
+      ? "The message form is optional. It sends the type of message, your first name or alias, your message, your location if you add one, and whether a testimonial may be shown on the site. The form service Formspree receives and stores the message and emails it to me. Like any web service, it may also process technical details such as your IP address. Improvement feedback is never published. I only show a testimonial on the site if you ticked the box that allows it. To have yours removed, send another message through the form."
+      : "The message form is a demo for now. What you type in it isn't sent or saved.",
   },
   {
     title: "Hosting",
