@@ -53,7 +53,7 @@ export function FeedbackForm() {
   const [kind, setKind] = useState<Kind | "">("");
   const [sending, setSending] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
-  const submitRef = useRef<HTMLButtonElement>(null);
+  const kindRef = useRef<HTMLSelectElement>(null);
 
   function show(name: keyof typeof messages) {
     setToast((current) => ({ ...messages[name], id: (current?.id ?? 0) + 1 }));
@@ -61,7 +61,7 @@ export function FeedbackForm() {
 
   const closeToast = useCallback(() => {
     // The close button disappears with the toast, so don't leave keyboard users without a place on the page.
-    if (document.activeElement?.closest("[role=status]")) submitRef.current?.focus({ preventScroll: true });
+    if (document.activeElement?.closest("[role=status]")) kindRef.current?.focus({ preventScroll: true });
     setToast(null);
   }, []);
 
@@ -95,6 +95,8 @@ export function FeedbackForm() {
       const result: { success?: boolean } = await response.json();
       if (response.ok && result.success) {
         form.reset();
+        // The form closes again, so move focus to the part that stays.
+        kindRef.current?.focus({ preventScroll: true });
         setKind("");
         show(kind === "testimonial" ? "sentTestimonial" : "sentImprovement");
       } else {
@@ -134,6 +136,7 @@ export function FeedbackForm() {
           </label>
           <div className={styles.selectWrap}>
             <select
+              ref={kindRef}
               id="feedback-kind"
               name="Type"
               required
@@ -161,73 +164,76 @@ export function FeedbackForm() {
           </p>
         </div>
 
-        <div className={styles.row}>
+        {/* Opens once a type is chosen. Hidden rather than removed, so typed text isn't lost. */}
+        <div className={styles.fields} hidden={!kind}>
+          <div className={styles.row}>
+            <div>
+              <label htmlFor="feedback-name" className={styles.label}>
+                First name or alias
+              </label>
+              <input
+                id="feedback-name"
+                name="Name or alias"
+                type="text"
+                autoComplete="off"
+                maxLength={40}
+                required
+                className={styles.input}
+              />
+            </div>
+            <div>
+              <label htmlFor="feedback-location" className={styles.label}>
+                Location <span className={styles.optional}>(optional)</span>
+              </label>
+              <LocationInput
+                id="feedback-location"
+                name="Location"
+                aria-describedby="feedback-location-hint"
+                className={styles.input}
+              />
+              <p id="feedback-location-hint" className={styles.hint}>
+                City or country only, not your address. Pick a suggestion or type your own.
+              </p>
+            </div>
+          </div>
+
           <div>
-            <label htmlFor="feedback-name" className={styles.label}>
-              First name or alias
+            <label htmlFor="feedback-message" className={styles.label}>
+              {kind ? kinds[kind].question : "Your message"}
             </label>
-            <input
-              id="feedback-name"
-              name="Name or alias"
-              type="text"
+            <textarea
+              id="feedback-message"
+              name="Message"
               autoComplete="off"
-              maxLength={40}
+              rows={6}
+              maxLength={1000}
               required
               className={styles.input}
             />
           </div>
-          <div>
-            <label htmlFor="feedback-location" className={styles.label}>
-              Location <span className={styles.optional}>(optional)</span>
+
+          {kind === "testimonial" && (
+            <label className={styles.consent}>
+              <input type="checkbox" name="May be shown" value="Yes" className={styles.checkbox} />
+              <span>You may show my name or alias, location and testimonial on this site.</span>
             </label>
-            <LocationInput
-              id="feedback-location"
-              name="Location"
-              aria-describedby="feedback-location-hint"
-              className={styles.input}
-            />
-            <p id="feedback-location-hint" className={styles.hint}>
-              City or country only, not your address. Pick a suggestion or type your own.
+          )}
+
+          {accessKey && (
+            <p className={styles.hint}>
+              Your message is sent through Web3Forms. Read more on the{" "}
+              <Link href="/privacy" className={styles.link}>
+                privacy page
+              </Link>
+              .
             </p>
-          </div>
+          )}
+
+          {/* aria-disabled rather than disabled, so the button keeps keyboard focus while sending. */}
+          <button type="submit" className={`btn btn-primary ${styles.button}`} aria-disabled={sending}>
+            {sending ? "Sending…" : accessKey ? "Send message" : "Try the demo"}
+          </button>
         </div>
-
-        <div>
-          <label htmlFor="feedback-message" className={styles.label}>
-            {kind ? kinds[kind].question : "Your message"}
-          </label>
-          <textarea
-            id="feedback-message"
-            name="Message"
-            autoComplete="off"
-            rows={6}
-            maxLength={1000}
-            required
-            className={styles.input}
-          />
-        </div>
-
-        {kind === "testimonial" && (
-          <label className={styles.consent}>
-            <input type="checkbox" name="May be shown" value="Yes" className={styles.checkbox} />
-            <span>You may show my name or alias, location and testimonial on this site.</span>
-          </label>
-        )}
-
-        {accessKey && (
-          <p className={styles.hint}>
-            Your message is sent through Web3Forms. Read more on the{" "}
-            <Link href="/privacy" className={styles.link}>
-              privacy page
-            </Link>
-            .
-          </p>
-        )}
-
-        {/* aria-disabled rather than disabled, so the button keeps keyboard focus while sending. */}
-        <button ref={submitRef} type="submit" className={`btn btn-primary ${styles.button}`} aria-disabled={sending}>
-          {sending ? "Sending…" : accessKey ? "Send message" : "Try the demo"}
-        </button>
       </form>
       <Toast message={toast} onClose={closeToast} />
     </>
