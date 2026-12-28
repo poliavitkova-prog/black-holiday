@@ -1,40 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { heroStats } from "@/content/landing";
-import { recommendFestivals } from "@/lib/quiz/match";
-import { questions, type Answers, type QuestionId } from "@/lib/quiz/questions";
-import { Eyebrow } from "./Eyebrow";
+// Photo by Diane Picchiottino on Unsplash, free to use under the Unsplash License:
+// https://unsplash.com/photos/6F5ct471oRk
+import heroPhoto from "@/images/hero.jpg";
 import { CardGlow } from "./CardGlow";
-import { LogoMark } from "./Logo";
+import { Eyebrow } from "./Eyebrow";
 import styles from "./Hero.module.css";
-
-// Example answers for the example card. The card shows three of them; the top pick is
-// worked out from all of them with the real matching rules, so it never goes out of date.
-const exampleAnswers: Answers = {
-  genres: ["black", "doom", "thrash"],
-  month: ["august"],
-  length: ["weekend"],
-  budget: ["300-700"],
-  home: ["norway"],
-  origin: ["neighbour"],
-  travel: ["drive"],
-  stay: ["tent"],
-  crew: ["small"],
-  priority: ["discover"],
-};
-
-const shown: { id: QuestionId; answer: string }[] = [
-  { id: "genres", answer: "Black, doom and thrash" },
-  { id: "budget", answer: "€300–700" },
-  { id: "stay", answer: "In a tent" },
-];
-
-const exampleLines = shown.map(({ id, answer }) => ({
-  id,
-  answer,
-  prompt: questions.find((question) => question.id === id)?.prompt,
-}));
-
-const topPick = recommendFestivals(exampleAnswers).picks[0];
 
 export function Hero() {
   return (
@@ -73,34 +45,17 @@ export function Hero() {
           </dl>
         </div>
 
-        <figure className={styles.example} aria-labelledby="example-title">
+        <div className={styles.photo}>
           <CardGlow />
-          <figcaption id="example-title" className={styles.exampleTitle}>
-            You answer, we find the festival
-          </figcaption>
-
-          <dl className={styles.answers}>
-            {exampleLines.map((line) => (
-              <div key={line.id}>
-                <dt className={styles.question}>{line.prompt}</dt>
-                <dd className={styles.answer}>{line.answer}</dd>
-              </div>
-            ))}
-          </dl>
-
-          {topPick && (
-            <div className={styles.pick}>
-              <LogoMark height={64} />
-              <div>
-                <p className={styles.pickLabel}>Your top pick</p>
-                <p className={styles.pickName}>{topPick.festival.name}</p>
-                <p className={styles.pickWhere}>
-                  {topPick.festival.city}, {topPick.countryLabel}
-                </p>
-              </div>
-            </div>
-          )}
-        </figure>
+          {/* Loads lazily, so small screens, where it is hidden, never download it. */}
+          <Image
+            src={heroPhoto}
+            alt="A guitarist in green stage light lifts a guitar above a crowd throwing the horns."
+            sizes="(min-width: 1260px) 340px, 27vw"
+            placeholder="blur"
+            className={styles.photoImage}
+          />
+        </div>
       </div>
     </section>
   );

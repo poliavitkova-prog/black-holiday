@@ -74,87 +74,40 @@
   color: var(--color-muted);
 }
 
-/* ---------- Example card ---------- */
-.example {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  padding: clamp(1.35rem, 4vw, 2rem);
-  justify-self: center;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92));
-  transition:
-    transform 400ms var(--ease),
-    border-color var(--transition);
-}
-
-.example:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-border-strong);
-}
-
-.exampleTitle {
-  font-size: 1.3rem;
-  line-height: 1.25;
-  font-family: var(--font-heading);
-  font-weight: 400;
-}
-
-.answers {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.35rem;
-}
-
-.question {
-  font-size: 0.925rem;
-  color: var(--color-muted);
-}
-
-.answer {
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.pick {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  margin-top: 1.6rem;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: linear-gradient(120deg, rgba(129, 140, 248, 0.18), rgba(244, 114, 182, 0.14));
-}
-
-.pick svg {
-  flex-shrink: 0;
-}
-
-.pickLabel {
-  font-size: 0.925rem;
-  font-weight: 600;
-  color: var(--color-secondary);
-}
-
-.pickName {
-  font-size: clamp(1.1rem, 5.4vw, 1.5rem);
-  line-height: 1.2;
-  font-family: var(--font-heading);
-  font-weight: 400;
-}
-
-.pickWhere {
-  color: var(--color-muted);
+/* ---------- Photo ---------- */
+/* Only shown next to the text. On smaller screens it would push the page down. */
+.photo {
+  display: none;
 }
 
 @media (min-width: 960px) {
   .grid {
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 27vw, 340px);
   }
 
-  .example {
-    justify-self: end;
+  .photo {
+    position: relative;
+    display: block;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Tints the photo towards the page background, so the title stays in front */
+  .photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.6));
+    pointer-events: none;
+  }
+
+  .photoImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Fits inside the 1px border */
+    border-radius: calc(var(--radius-lg) - 1px);
+    filter: saturate(0.7) brightness(0.85);
   }
 }
