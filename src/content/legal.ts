@@ -26,7 +26,7 @@ const messageSections: TextSection[] = accessKey
       },
       {
         title: "How long messages are kept",
-        body: "Web3Forms deletes its copy automatically after about three years, or sooner if I delete it. I delete the email when I no longer need it. A testimonial stays on the site until you ask me to remove it.",
+        body: "Web3Forms deletes its copy automatically after about three years, or sooner if I delete it. I delete the email when I no longer need it. A testimonial stays on the site until you ask me to remove it. The site's code is public on GitHub, so an older version that includes the testimonial can remain in its history.",
       },
       {
         title: "Your choices and rights",

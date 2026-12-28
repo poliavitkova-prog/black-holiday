@@ -1,0 +1,31 @@
+# Settings for Pages CMS (https://app.pagescms.org), where testimonials are added and edited.
+# Saving there commits to this repository, and Vercel then updates the site.
+content:
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: src/content/testimonials.json
+    list: true
+    operations:
+      # The site needs this file, even when it's empty.
+      delete: false
+    fields:
+      - name: name
+        label: First name or alias
+        type: string
+        required: true
+        description: As the visitor wrote it. No full names.
+      - name: location
+        label: Location
+        type: string
+        description: City or country. Leave it empty if the visitor did.
+      - name: message
+        label: Testimonial
+        type: text
+        required: true
+        description: Take out any personal details, such as phone numbers or addresses.
+      - name: allowed
+        label: The visitor allowed this
+        type: boolean
+        default: false
+        description: "Only turn this on if the email says **Type: Testimonial** and **May be shown: Yes**. The site shows nothing without it."

@@ -16,7 +16,8 @@ Plan your metal festival trip in a couple of minutes. Answer 10 quick questions 
   - **Packing checklist:** includes items for the journey.
 - **PDF download:** clickable festival links and tickable checkboxes, so you can keep your plan without an account.
 - **Nothing saved in your browser:** answers and plans are gone when you close or reload the page.
-- **Message form** at the bottom of every page, for private improvement feedback or a testimonial: messages go through [Web3Forms](https://web3forms.com), so there is no database. The access key and approved testimonials are in `src/content/feedback.ts`. Without a key, the form is a demo that sends nothing.
+- **Message form** at the bottom of every page, for private improvement feedback or a testimonial: messages go through [Web3Forms](https://web3forms.com), so there is no database. The access key is in `src/content/feedback.ts`. Without a key, the form is a demo that sends nothing.
+- **Testimonials** are added in [Pages CMS](https://app.pagescms.org) (settings in `.pages.yml`), which saves them in `src/content/testimonials.json`.
 - **No account, no AI, no tracking:** recommendations come from simple rules in plain TypeScript.
 - **Accessible and responsive:** semantic HTML, keyboard friendly, honours reduced motion, and works on mobile.
 - **Security headers:** a Content Security Policy and related headers, set in `next.config.ts`.

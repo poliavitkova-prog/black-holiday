@@ -1,4 +1,4 @@
-import { testimonials } from "@/content/feedback";
+import { testimonials } from "@/content/testimonials";
 import { CardGlow } from "./CardGlow";
 import { FeedbackForm } from "./FeedbackForm";
 // The same cards as on the home page, so they stay in step.
