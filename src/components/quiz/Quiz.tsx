@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { buildPlan } from "@/lib/quiz/plan";
 import { isAnswered, questions, type Answers, type Option } from "@/lib/quiz/questions";
-import { clearPlan, loadPlan, savePlan, type SavedPlan } from "@/lib/quiz/storage";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PlanResult } from "./PlanResult";
 import { CardGlow } from "@/components/CardGlow";
@@ -18,10 +17,6 @@ export function Quiz() {
   const [showError, setShowError] = useState(false);
   const [festivalId, setFestivalId] = useState<string | null>(null);
   const [travelMode, setTravelMode] = useState<string | null>(null);
-  /** Set when the plan on screen was restored from this browser, to say so. */
-  const [restoredAt, setRestoredAt] = useState<string | null>(null);
-  /** The last plan saved in this browser, offered on the first question instead of opening by itself. */
-  const [savedPlan, setSavedPlan] = useState<SavedPlan | null>(null);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const hasInteracted = useRef(false);
@@ -30,18 +25,6 @@ export function Quiz() {
   const selected = answers[question.id] ?? [];
   const isLast = step === questions.length - 1;
   const progress = ((step + (finished ? 1 : 0)) / questions.length) * 100;
-
-  // Every visit starts at question 1. If a plan is saved in this browser, offer to open it.
-  useEffect(() => {
-    // Reading localStorage can only happen after the first render in the browser.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSavedPlan(loadPlan());
-  }, []);
-
-  // Keep the saved plan up to date with the festival and travel choices.
-  useEffect(() => {
-    if (finished) savePlan({ answers, festivalId, travelMode });
-  }, [finished, answers, festivalId, travelMode]);
 
   // Move focus to the new question so keyboard and screen-reader users know where they are.
   useEffect(() => {
@@ -67,8 +50,6 @@ export function Quiz() {
       return;
     }
     if (isLast) {
-      setSavedPlan(null);
-      setRestoredAt(null);
       setFinished(true);
       window.scrollTo({ top: 0 });
     } else {
@@ -82,24 +63,8 @@ export function Quiz() {
     setStep(Math.max(0, step - 1));
   }
 
-  function openSavedPlan() {
-    if (!savedPlan) return;
-    hasInteracted.current = true;
-    setAnswers(savedPlan.answers);
-    setFestivalId(savedPlan.festivalId);
-    setTravelMode(savedPlan.travelMode);
-    setRestoredAt(savedPlan.savedAt);
-    setSavedPlan(null);
-    setShowError(false);
-    setFinished(true);
-    window.scrollTo({ top: 0 });
-  }
-
   function restart() {
     hasInteracted.current = true;
-    clearPlan();
-    setSavedPlan(null);
-    setRestoredAt(null);
     setAnswers({});
     setFestivalId(null);
     setTravelMode(null);
@@ -110,7 +75,6 @@ export function Quiz() {
 
   function editAnswers() {
     hasInteracted.current = true;
-    setRestoredAt(null);
     setFestivalId(null);
     setTravelMode(null);
     setFinished(false);
@@ -127,7 +91,6 @@ export function Quiz() {
         headingRef={headingRef}
         onRestart={restart}
         onEdit={editAnswers}
-        restoredAt={restoredAt}
       />
     );
   }
@@ -147,18 +110,6 @@ export function Quiz() {
           <div className={styles.progressBar} style={{ width: `${Math.max(progress, 4)}%` }} />
         </div>
       </div>
-
-      {savedPlan && step === 0 && (
-        <aside className={styles.savedNote} aria-label="Your last plan">
-          <p>
-            You have a plan saved in this browser from {formatDate(savedPlan.savedAt)}. Answer the questions for a new
-            one, or open the last one.
-          </p>
-          <button type="button" className="btn btn-ghost" onClick={openSavedPlan}>
-            Open my last plan
-          </button>
-        </aside>
-      )}
 
       <form className={styles.card} onSubmit={goNext} noValidate>
         <CardGlow />
@@ -257,13 +208,6 @@ export function Quiz() {
       </form>
     </div>
   );
-}
-
-/** A short, readable date like "25 December", the same as on the plan. */
-function formatDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "an earlier visit";
-  return date.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 }
 
 /** Splits options into [group, options] pairs, keeping their order. */

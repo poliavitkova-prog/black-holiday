@@ -16,8 +16,6 @@ interface PlanResultProps {
   onEdit: () => void;
   onSelectFestival: (id: string) => void;
   onSelectTravel: (mode: string) => void;
-  /** When the plan was restored from this browser (ISO date), to say so. */
-  restoredAt: string | null;
 }
 
 const STATUS_LABEL: Record<Plan["budget"]["status"], string> = {
@@ -41,7 +39,6 @@ export function PlanResult({
   onEdit,
   onSelectFestival,
   onSelectTravel,
-  restoredAt,
 }: PlanResultProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [pdfState, setPdfState] = useState<"idle" | "working" | "done" | "failed">("idle");
@@ -142,10 +139,7 @@ export function PlanResult({
             {pdfState === "failed" && "Couldn't make the PDF. Try again, or copy the plan instead."}
           </p>
           <p id="pdf-help" className={styles.saveNote}>
-            {restoredAt
-              ? `Welcome back: this is the plan you made on ${formatDate(restoredAt)}. `
-              : ""}
-            Your plan is saved in this browser only, with no account. Download the PDF to keep it anywhere.
+            Your plan isn&apos;t saved: it&apos;s gone when you close or reload this page. Download the PDF to keep it.
           </p>
         </div>
       </header>
@@ -459,10 +453,4 @@ export function PlanResult({
       </div>
     </article>
   );
-}
-
-function formatDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "an earlier visit";
-  return date.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 }

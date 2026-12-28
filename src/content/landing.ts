@@ -52,7 +52,7 @@ export const features = [
   {
     icon: "shield",
     title: "Simple and private",
-    body: "No account, no tracking, no AI. Your plan stays in your browser, and you can download it as a PDF to keep.",
+    body: "No account, no tracking, no AI. Your plan is made in your browser and never saved. Download it as a PDF to keep it.",
     link: { href: "/privacy", label: "Read about privacy" },
   },
 ] as const;
@@ -71,7 +71,7 @@ export const faqs = [
   {
     question: "How do I keep my plan without an account?",
     answer:
-      "Download it as a PDF: festival names link to their official websites, and you can tick off the packing list right in the file. Your last plan is also remembered in this browser: each visit starts a fresh plan, and you can open the last one again unless you clear your browser data or press Start over.",
+      "Download it as a PDF: festival names link to their official websites, and you can tick off the packing list right in the file. The site doesn't save your plan, so download it before you close or reload the page.",
   },
   {
     question: "Does it book tickets or travel for me?",

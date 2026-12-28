@@ -4,7 +4,7 @@ import { privacy } from "@/content/legal";
 
 export const metadata: Metadata = {
   title: "Privacy — Black Holiday",
-  description: "What Black Holiday saves in your browser, and what it doesn't collect.",
+  description: "What Black Holiday does with your answers and feedback, and what it doesn't collect or save.",
 };
 
 export default function PrivacyPage() {
