@@ -108,6 +108,10 @@ textarea.input {
   color: var(--color-muted);
 }
 
+.hintBelow {
+  margin-top: 0.4rem;
+}
+
 .link {
   color: var(--color-text);
   text-decoration: underline;

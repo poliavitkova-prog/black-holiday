@@ -9,7 +9,7 @@ const messageSections: TextSection[] = accessKey
       {
         title: "If you leave a message",
         body: [
-          "The message form is optional. It sends the type of message, your first name or alias, your message, your location if you add one, and whether a testimonial may be shown on the site. Please don't include sensitive details, such as health information or your home address.",
+          "The message form is optional. It sends the type of message, your first name or alias, your message, your location if you add one, and whether a testimonial may be shown on the site. Please keep other personal details out of your message, such as full names, addresses, phone numbers or health information, whether they're yours or someone else's.",
           "I'm Polya, I run Black Holiday, and I'm responsible for what happens to your message. I use improvement feedback only to make the site better, which is my legitimate interest, and I never publish it. I show a testimonial only if you ticked the box that allows it, so that is based on your consent. Everyone who visits the site can then see it.",
         ],
       },
