@@ -1,10 +1,18 @@
 import { Breadcrumbs } from "./Breadcrumbs";
 import styles from "./TextPage.module.css";
 
+export interface TextSection {
+  title: string;
+  /** One paragraph, or a list of them. */
+  body: string | string[];
+  /** Other websites to read more on. */
+  links?: { label: string; href: string }[];
+}
+
 interface TextPageProps {
   title: string;
   lead: string;
-  sections: { title: string; body: string }[];
+  sections: TextSection[];
 }
 
 /** A plain page of headings and text, for the legal pages. */
@@ -22,7 +30,23 @@ export function TextPage({ title, lead, sections }: TextPageProps) {
           {sections.map((section) => (
             <div key={section.title}>
               <h2 className={styles.title}>{section.title}</h2>
-              <p className={styles.body}>{section.body}</p>
+              {[section.body].flat().map((paragraph) => (
+                <p key={paragraph} className={styles.body}>
+                  {paragraph}
+                </p>
+              ))}
+              {section.links && (
+                <ul className={styles.links}>
+                  {section.links.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                        {link.label}
+                        <span className="visually-hidden"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>
