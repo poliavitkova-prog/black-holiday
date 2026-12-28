@@ -9,7 +9,7 @@ export function Features() {
   return (
     <section id="features" className="section" aria-labelledby="features-title">
       <div className="container">
-        <Eyebrow>What you get</Eyebrow>
+        <Eyebrow pointing>What you get</Eyebrow>
         <h2 id="features-title" className="section-title">
           Everything you need. <span className="gradient-text">Nothing you don&apos;t.</span>
         </h2>
