@@ -5,7 +5,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 export const metadata: Metadata = {
   title: "How it works — Black Holiday",
   description:
-    "Three steps to your metal festival holiday: answer a few questions, get your festival and plan, go to the show.",
+    "Five stops on the way to your metal festival holiday: questions, festivals, budget, travel and packing.",
 };
 
 export default function HowItWorksPage() {

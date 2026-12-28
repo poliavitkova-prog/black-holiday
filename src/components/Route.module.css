@@ -1,0 +1,238 @@
+.route {
+  --map-height: 124px;
+  --marker: 42px;
+  margin-top: 2.5rem;
+}
+
+/* Stays in view under the header, so you always see which stop is highlighted. */
+.map {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 5;
+  height: var(--map-height);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-raised);
+  box-shadow: 0 16px 30px -14px var(--color-bg);
+}
+
+/* The line runs through the middle of the markers; labels hang below them. */
+.line {
+  position: absolute;
+  inset: 8px 0 auto;
+  width: 100%;
+  height: calc(var(--map-height) - 32px);
+}
+
+.line path {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.stops {
+  position: absolute;
+  inset: 8px 0 auto;
+  height: calc(var(--map-height) - 32px);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.stop {
+  position: relative;
+}
+
+.stopLink {
+  position: absolute;
+  top: 75%;
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  margin-top: calc(var(--marker) / -2);
+  color: var(--color-muted);
+}
+
+.stop:nth-child(even) .stopLink {
+  top: 25%;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  border-radius: 50%;
+  color: var(--color-secondary);
+  background: var(--color-bg);
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.label {
+  font-size: clamp(0.625rem, 2.9vw, 0.75rem);
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color var(--transition);
+}
+
+.stopLink:hover {
+  color: var(--color-text);
+}
+
+.stopLink:hover .marker {
+  border-color: var(--color-secondary);
+}
+
+.stopLink[aria-current] {
+  color: var(--color-text);
+}
+
+.stopLink[aria-current] .marker {
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px rgba(244, 114, 182, 0.22);
+  transform: scale(1.08);
+}
+
+/* The logo keeps its own colours, so it stays on the dark background when highlighted. */
+.stopLink[aria-current] .finish {
+  border-width: 3px;
+  background: var(--color-bg);
+}
+
+.explanations {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.card {
+  position: relative;
+  padding: 1.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  cursor: pointer;
+  /* Clears the map as well as the header, which the page's scroll padding covers. */
+  scroll-margin-top: var(--map-height);
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.card:hover {
+  background: var(--color-bg-raised);
+}
+
+.active {
+  border-color: var(--color-accent);
+}
+
+.number {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.active .number {
+  color: var(--color-accent);
+}
+
+.title {
+  margin-top: 0.35rem;
+  font-size: 1.35rem;
+}
+
+.titleButton {
+  border: 0;
+  background: none;
+  text-align: left;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.body {
+  max-width: 65ch;
+  margin-top: 0.6rem;
+  color: var(--color-muted);
+}
+
+.points {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 65ch;
+  margin-top: 0.9rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+  color: var(--color-muted);
+}
+
+.points li::marker {
+  color: var(--color-secondary);
+}
+
+.link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .route {
+    --map-height: 164px;
+    --marker: 52px;
+  }
+
+  .label {
+    font-size: 0.95rem;
+  }
+}
+
+/* Short screens, like a phone on its side: a slim, straight map without labels. */
+@media (max-height: 520px) {
+  .route {
+    --map-height: 64px;
+    --marker: 40px;
+  }
+
+  .line,
+  .stops {
+    inset: 0;
+    height: 100%;
+  }
+
+  .line {
+    display: none;
+  }
+
+  .stopLink,
+  .stop:nth-child(even) .stopLink {
+    top: 50%;
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

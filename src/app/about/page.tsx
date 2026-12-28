@@ -6,7 +6,7 @@ import { LogoMark } from "@/components/Logo";
 // The same styles as the sections on the other pages, so they all stay in step.
 import cards from "@/components/Features.module.css";
 import hero from "@/components/Hero.module.css";
-import timeline from "@/components/HowItWorks.module.css";
+import timeline from "@/components/Timeline.module.css";
 import { background, bio, name, projects } from "@/content/about";
 import styles from "./page.module.css";
 
