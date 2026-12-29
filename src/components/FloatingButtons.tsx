@@ -1,23 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { goToTop, HomeLink, smoothUnlessReduced, useStartHomeAtTop } from "./HomeLink";
 import { LogoMark } from "./Logo";
 import styles from "./FloatingButtons.module.css";
 
 /** How far down (in pixels) the page has to be scrolled before "back to top" shows. */
 const SHOW_AFTER = 600;
-
-/** Moves keyboard focus to the top too, so the next Tab lands on the skip link and header. */
-function goToTop(behavior: ScrollBehavior) {
-  window.scrollTo({ top: 0, behavior });
-  document.getElementById("top")?.focus({ preventScroll: true });
-}
-
-function smoothUnlessReduced(): ScrollBehavior {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-}
 
 /**
  * The round buttons in the bottom corner: "back to top", which appears once you've scrolled
@@ -28,7 +18,7 @@ export function FloatingButtons() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
-  const goingHome = useRef(false);
+  useStartHomeAtTop();
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > SHOW_AFTER);
@@ -36,24 +26,6 @@ export function FloatingButtons() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
-
-  // Next.js can keep the old scroll position on a new page; "home" should start at the top.
-  useEffect(() => {
-    if (!goingHome.current || pathname !== "/") return;
-    goingHome.current = false;
-    goToTop("instant");
-  }, [pathname]);
-
-  function goHome(event: { preventDefault: () => void }) {
-    if (!onHome) {
-      goingHome.current = true;
-      return;
-    }
-    // Already home: scroll up and drop any #section from the address.
-    event.preventDefault();
-    window.history.replaceState(null, "", "/");
-    goToTop(smoothUnlessReduced());
-  }
 
   const showHome = !onHome || scrolled;
 
@@ -83,10 +55,8 @@ export function FloatingButtons() {
         </span>
       </button>
 
-      <Link
-        href="/"
+      <HomeLink
         className={`${styles.fab} ${styles.home} ${showHome ? styles.visible : ""}`}
-        onNavigate={goHome}
         aria-label="Back to home"
         aria-hidden={!showHome}
         tabIndex={showHome ? 0 : -1}
@@ -95,7 +65,7 @@ export function FloatingButtons() {
         <span className={styles.tooltip} aria-hidden="true">
           Back to home
         </span>
-      </Link>
+      </HomeLink>
     </div>
   );
 }

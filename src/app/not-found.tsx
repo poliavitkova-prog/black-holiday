@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { HomeLink } from "@/components/HomeLink";
 import { LogoMark } from "@/components/Logo";
 // The same styles as the top of the home page, so they stay in step.
 import hero from "@/components/Hero.module.css";
@@ -28,9 +29,9 @@ export default function NotFound() {
               Let&apos;s get you back to the festival.
             </p>
             <div className={hero.actions}>
-              <Link href="/" className="btn btn-primary">
+              <HomeLink className="btn btn-primary">
                 Back to home <span className="btn-arrow" aria-hidden="true">→</span>
-              </Link>
+              </HomeLink>
               <Link href="/plan" className="btn btn-ghost">
                 Start planning
               </Link>

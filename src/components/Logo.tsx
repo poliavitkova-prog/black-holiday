@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { useId } from "react";
+import { HomeLink } from "./HomeLink";
 import styles from "./Logo.module.css";
 
 const HAND = "#E2E8F0";
@@ -58,9 +58,9 @@ export function LogoMark({ height = 45, className }: { height?: number; classNam
 
 export function Logo() {
   return (
-    <Link href="/" className={styles.logo} aria-label="Black Holiday home">
+    <HomeLink className={styles.logo} aria-label="Black Holiday home">
       <LogoMark className={styles.mark} />
       <span className={styles.text}>Black Holiday</span>
-    </Link>
+    </HomeLink>
   );
 }
