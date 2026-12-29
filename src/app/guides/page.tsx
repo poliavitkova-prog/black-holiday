@@ -29,7 +29,7 @@ export default function GuidesPage() {
 
           <ul className={cards.grid}>
             {guides.map((guide) => (
-              <li key={guide.href} className={`${cards.card} ${cards.clickable}`}>
+              <li key={guide.href} className={`${cards.card} ${cards.clickable} card-clickable reveal`}>
                 <CardGlow />
                 <span className={cards.icon} aria-hidden="true">
                   <Icon name={guide.icon} />

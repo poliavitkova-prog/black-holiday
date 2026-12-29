@@ -23,7 +23,7 @@ export function Feedback() {
             <h3 className={styles.sharedTitle}>What visitors say</h3>
             <ul className={cards.grid}>
               {testimonials.map((entry) => (
-                <li key={`${entry.name}-${entry.message}`} className={cards.card}>
+                <li key={`${entry.name}-${entry.message}`} className={`${cards.card} reveal`}>
                   <CardGlow />
                   <blockquote className={styles.message}>{entry.message}</blockquote>
                   <p className={styles.author}>

@@ -10,16 +10,6 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
-  transition:
-    border-color var(--transition),
-    transform var(--transition),
-    background-color var(--transition);
-}
-
-.step:hover {
-  border-color: var(--color-border-strong);
-  background: rgba(30, 41, 59, 0.85);
-  transform: translateY(-3px);
 }
 
 .number {

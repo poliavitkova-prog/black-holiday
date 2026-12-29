@@ -19,7 +19,7 @@ export function Features() {
 
         <ul className={styles.grid}>
           {features.map((feature) => (
-            <li key={feature.title} className={`${styles.card} ${styles.clickable}`}>
+            <li key={feature.title} className={`${styles.card} ${styles.clickable} card-clickable reveal`}>
               <CardGlow />
               <span className={styles.icon} aria-hidden="true">
                 <Icon name={feature.icon} />

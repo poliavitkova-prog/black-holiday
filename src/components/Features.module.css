@@ -10,11 +10,6 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg);
-  transition: background-color var(--transition);
-}
-
-.card:hover {
-  background: var(--color-bg-raised);
 }
 
 .icon {
@@ -33,7 +28,7 @@
     transform var(--transition);
 }
 
-.card:hover .icon {
+.clickable:hover .icon {
   color: var(--color-primary);
   border-color: rgba(129, 140, 248, 0.45);
   background: rgba(129, 140, 248, 0.1);
@@ -55,6 +50,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+
+.cardLink {
+  transition: color var(--transition);
+}
+
+.clickable:hover .cardLink {
+  color: var(--color-primary);
 }
 
 .cardLink::after {

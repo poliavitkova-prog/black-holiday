@@ -20,10 +20,6 @@
     background-color var(--transition);
 }
 
-.item:hover {
-  border-color: rgba(129, 140, 248, 0.35);
-}
-
 .item[open] {
   border-color: var(--color-border-strong);
   background: rgba(30, 41, 59, 0.85);
@@ -46,7 +42,7 @@
   display: none;
 }
 
-.summary:hover {
+.card:hover .summary {
   color: var(--color-primary);
 }
 

@@ -129,14 +129,11 @@
   scroll-margin-top: var(--map-height);
   transition:
     border-color var(--transition),
-    background-color var(--transition);
-}
-
-.card:hover {
-  background: var(--color-bg-raised);
+    transform var(--transition);
 }
 
 .active {
+  --card-ring: var(--color-accent);
   border-color: var(--color-accent);
 }
 
@@ -161,6 +158,12 @@
   text-align: left;
   letter-spacing: inherit;
   cursor: pointer;
+  transition: color var(--transition);
+}
+
+/* The whole card works as the button. */
+.card:hover .titleButton {
+  color: var(--color-primary);
 }
 
 .body {

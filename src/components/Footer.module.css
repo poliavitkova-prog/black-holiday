@@ -36,12 +36,18 @@
   border-radius: var(--radius-sm);
   transition:
     border-color var(--transition),
-    background-color var(--transition);
+    background-color var(--transition),
+    transform var(--transition);
 }
 
 .social:hover {
+  transform: var(--lift);
   border-color: var(--color-primary);
   background: rgba(129, 140, 248, 0.12);
+}
+
+.social:active {
+  transform: translateY(1px);
 }
 
 .columns {

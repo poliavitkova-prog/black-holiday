@@ -9,7 +9,7 @@ export function CallToAction({ cta }: { cta: Cta }) {
   return (
     <section className={styles.section} aria-labelledby="cta-title">
       <div className="container">
-        <div className={styles.panel}>
+        <div className={`${styles.panel} reveal`}>
           <CardGlow />
           <Eyebrow>Ready?</Eyebrow>
           <h2 id="cta-title" className={styles.title}>

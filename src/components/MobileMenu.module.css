@@ -12,7 +12,16 @@
   cursor: pointer;
   transition:
     border-color var(--transition),
-    background-color var(--transition);
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.toggle:hover {
+  transform: var(--lift);
+}
+
+.toggle:active {
+  transform: translateY(1px);
 }
 
 .toggle:hover,

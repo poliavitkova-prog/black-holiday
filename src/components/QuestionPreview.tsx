@@ -23,7 +23,7 @@ export function QuestionPreview() {
 
         <ul className={styles.grid}>
           {questions.map((question, index) => (
-            <li key={question.id} className={styles.card}>
+            <li key={question.id} className={`${styles.card} reveal`}>
               <CardGlow />
               <p className={styles.step}>Question {index + 1}</p>
               <h2 className={styles.prompt}>{question.prompt}</h2>

@@ -26,6 +26,9 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --transition: 220ms var(--ease);
 
+  /* How far buttons rise on hover */
+  --lift: translateY(-2px);
+
   --header-height: 68px;
 }
 
@@ -187,8 +190,8 @@ p {
     transform var(--transition);
 }
 
-.btn:active {
-  transform: translateY(1px);
+.btn:hover {
+  transform: var(--lift);
 }
 
 .btn-primary {
@@ -200,7 +203,6 @@ p {
 .btn-primary:hover {
   background: #a5b4fc;
   box-shadow: 0 8px 30px -6px rgba(129, 140, 248, 0.65);
-  transform: translateY(-2px);
 }
 
 .btn-ghost {
@@ -213,6 +215,17 @@ p {
   border-color: var(--color-secondary);
   color: var(--color-secondary);
   background: rgba(52, 211, 153, 0.06);
+}
+
+/* After the hover rules, so a press still shows while the mouse is on the button. */
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  box-shadow: none;
+  transform: none;
 }
 
 .btn-arrow {
@@ -252,6 +265,45 @@ p {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ---------- Card hover ---------- */
+/* Every card glows softly on hover (CardGlow). Cards you can click also get this class: they
+   rise like the buttons and glow brighter. Their titles turn purple in their own styles. */
+.card-clickable {
+  --card-ring: var(--color-primary);
+  --card-glow: rgba(129, 140, 248, 0.85);
+  transition: transform var(--transition);
+}
+
+.card-clickable:hover {
+  transform: var(--lift);
+}
+
+/* ---------- Scroll animation ---------- */
+/* Fades a card in and moves it up as it enters the screen. Browsers without scroll-driven
+   animations, and people who prefer less motion, simply get the card in place. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      /* A fixed distance, so cards taller than a phone screen don't stay faded. */
+      animation-range: entry 0px entry 200px;
+    }
+  }
+}
+
+/* Uses translate, not transform, so the cards' own hover movement keeps working. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 /* ---------- Motion preferences ---------- */
