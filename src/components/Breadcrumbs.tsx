@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeLink } from "./HomeLink";
 import styles from "./Breadcrumbs.module.css";
 
 interface Crumb {
@@ -14,7 +15,9 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
       <ol className={styles.list}>
         {items.map((item) => (
           <li key={item.label} className={styles.item}>
-            {item.href ? (
+            {item.href === "/" ? (
+              <HomeLink className={styles.link}>{item.label}</HomeLink>
+            ) : item.href ? (
               <Link href={item.href} className={styles.link}>
                 {item.label}
               </Link>
