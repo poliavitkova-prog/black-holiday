@@ -50,7 +50,7 @@ export default function AboutPage() {
           </h2>
           <ol className={timeline.steps}>
             {background.map((item, index) => (
-              <li key={item.title} className={timeline.step}>
+              <li key={item.title} className={`${timeline.step} reveal`}>
                 <CardGlow />
                 <span className={timeline.number} aria-hidden="true">
                   {index + 1}
@@ -70,7 +70,7 @@ export default function AboutPage() {
           </h2>
           <ul className={`${cards.grid} ${styles.projects}`}>
             {projects.map((project) => (
-              <li key={project.title} className={cards.card}>
+              <li key={project.title} className={`${cards.card} reveal`}>
                 <CardGlow />
                 <h3 className={styles.cardTitle}>{project.title}</h3>
                 <p className={cards.body}>{project.body}</p>

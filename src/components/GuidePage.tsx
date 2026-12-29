@@ -25,7 +25,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
 
           <div className={styles.grid}>
             {guide.sections.map((section) => (
-              <article key={section.title} className={styles.card}>
+              <article key={section.title} className={`${styles.card} reveal`}>
                 <CardGlow />
                 <h2 className={styles.title}>{section.title}</h2>
                 <p className={styles.body}>{section.body}</p>

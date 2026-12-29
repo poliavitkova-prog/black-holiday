@@ -15,7 +15,7 @@ export function Faq() {
 
         <div className={styles.list}>
           {faqs.map((faq) => (
-            <div key={faq.question} className={styles.card}>
+            <div key={faq.question} className={`${styles.card} card-clickable reveal`}>
               <CardGlow />
               <details className={styles.item}>
                 <summary className={styles.summary}>

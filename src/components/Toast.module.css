@@ -62,11 +62,14 @@
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
-  transition: color var(--transition);
+  transition:
+    color var(--transition),
+    background-color var(--transition);
 }
 
 .close:hover {
   color: var(--color-text);
+  background: rgba(129, 140, 248, 0.1);
 }
 
 @keyframes slideIn {

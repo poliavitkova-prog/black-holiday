@@ -101,7 +101,7 @@ export function Route() {
           <li
             key={stop.id}
             id={stop.id}
-            className={`${styles.card} ${stop.id === activeId ? styles.active : ""}`}
+            className={`${styles.card} card-clickable ${stop.id === activeId ? styles.active : ""}`}
             onClick={() => setActiveId(stop.id)}
           >
             <CardGlow />
