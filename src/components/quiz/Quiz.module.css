@@ -181,6 +181,17 @@
   transform: rotate(45deg);
 }
 
+/* High-contrast mode replaces the colours above, so mark the picked answer with system colours. */
+@media (forced-colors: active) {
+  .optionChecked {
+    border-color: Highlight;
+  }
+
+  .optionChecked .markerRound::after {
+    background: CanvasText;
+  }
+}
+
 /* Dropdown for long lists */
 .selectWrap {
   position: relative;
