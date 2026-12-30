@@ -52,31 +52,33 @@
   --header-height: 68px;
 }
 
-/* The light theme: brushed steel, lighter than the dark theme but never a white page.
+/* The light theme: a festival field, so the map behind the page lies on grass.
    lib/theme.ts sets data-theme on <html> before the page is first drawn. */
 :root[data-theme="light"] {
-  /* Deeper than the text colours below, so glows and tints don't wash out the text on them */
-  --rgb-primary: 99, 102, 241;
-  --rgb-secondary: 16, 185, 129;
+  /* Glows and tints. Grass instead of purple, which turns muddy on green. */
+  --rgb-primary: 90, 160, 110;
+  --rgb-secondary: 132, 204, 22;
   --rgb-accent: 219, 39, 119;
-  --rgb-bg: 59, 67, 79;
-  --rgb-raised: 44, 50, 60;
-  --rgb-surface: 44, 50, 60;
-  --rgb-muted: 160, 172, 190;
+  --rgb-bg: 31, 58, 42;
+  --rgb-raised: 19, 37, 27;
+  --rgb-surface: 19, 37, 27;
+  --rgb-muted: 170, 200, 178;
 
-  --color-primary: #b3bcff;
-  --color-primary-hover: #b3bcff;
-  --color-secondary: #5cf0b4;
-  --color-accent: #ffa3d3;
-  --color-bg: #3b434f;
+  --color-primary: #c3caff;
+  --color-primary-hover: #c3caff;
+  --color-secondary: #c9f26b;
+  --color-accent: #ffb0d9;
+  --color-bg: #1f3a2a;
   --color-text: #ffffff;
   /* Vivid, unlike the small text above: big titles and filled shapes stay readable with it */
-  --fill-primary: #8e99ff;
-  --fill-secondary: #34d399;
-  --fill-accent: #f472b6;
-  --color-on-fill: #0b0e14;
-  --color-bg-raised: #2c323c;
-  --color-muted: #e6ebf2;
+  --fill-primary: #9ba5ff;
+  --fill-secondary: #a3e635;
+  --fill-accent: #ff85c2;
+  --color-on-fill: #0a140e;
+  --color-bg-raised: #13251b;
+  --color-muted: #e2eee5;
+
+  --map-opacity: 0.28;
 }
 
 /* ---------- Reset ---------- */

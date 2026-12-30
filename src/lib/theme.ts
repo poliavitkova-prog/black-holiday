@@ -6,7 +6,7 @@ export type Theme = "light" | "dark";
 const STORAGE_KEY = "black-holiday:theme";
 
 /** Colours the browser's own bar on phones. Same as --color-bg in globals.css. */
-const BAR_COLORS: Record<Theme, string> = { light: "#3b434f", dark: "#0f172a" };
+const BAR_COLORS: Record<Theme, string> = { light: "#1f3a2a", dark: "#0f172a" };
 
 /**
  * Runs in the <head>, before the page is first drawn: dark, unless the visitor chose light
