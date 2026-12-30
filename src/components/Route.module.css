@@ -79,7 +79,7 @@
 }
 
 .label {
-  font-size: clamp(0.625rem, 2.9vw, 0.75rem);
+  font-size: 0.75rem;
   white-space: nowrap;
   font-weight: 600;
   line-height: 1.2;
@@ -130,6 +130,11 @@
   transition:
     border-color var(--transition),
     transform var(--transition);
+}
+
+/* Keeps what you tab to clear of the map too, also when tabbing backwards. */
+.card :is(a, button) {
+  scroll-margin-top: var(--map-height);
 }
 
 .active {
@@ -206,6 +211,29 @@
 
   .label {
     font-size: 0.95rem;
+  }
+}
+
+/* Narrow phones: the labels are wider than their columns. Smaller markers and a taller map part the
+   two rows, and the outer labels line up with the edges so they stay inside the map. */
+@media (max-width: 400px) {
+  .route {
+    --map-height: 136px;
+    --marker: 38px;
+  }
+
+  .stopLink {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stop:first-child .label {
+    justify-self: start;
+    padding-left: 0.25rem;
+  }
+
+  .stop:last-child .label {
+    justify-self: end;
+    padding-right: 0.25rem;
   }
 }
 

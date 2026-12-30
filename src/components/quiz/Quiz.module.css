@@ -181,6 +181,17 @@
   transform: rotate(45deg);
 }
 
+/* High-contrast mode replaces the colours above, so mark the picked answer with system colours. */
+@media (forced-colors: active) {
+  .optionChecked {
+    border-color: Highlight;
+  }
+
+  .optionChecked .markerRound::after {
+    background: CanvasText;
+  }
+}
+
 /* Dropdown for long lists */
 .selectWrap {
   position: relative;
@@ -193,7 +204,7 @@
   width: 100%;
   min-height: 56px;
   padding: 0.85rem 3rem 0.85rem 1.1rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-muted);
   border-radius: var(--radius-md);
   background: rgba(15, 23, 42, 0.55);
   color: var(--color-text);
@@ -208,7 +219,7 @@
 }
 
 .select:hover {
-  border-color: rgba(129, 140, 248, 0.5);
+  border-color: var(--color-primary);
   background-color: rgba(129, 140, 248, 0.08);
 }
 
