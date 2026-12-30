@@ -27,14 +27,14 @@
   height: 6px;
   margin-top: 0.6rem;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.14);
+  background: rgba(var(--rgb-muted), 0.14);
   overflow: hidden;
 }
 
 .progressBar {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(90deg, var(--fill-primary), var(--fill-accent));
   transition: width 400ms var(--ease);
 }
 
@@ -44,7 +44,7 @@
   padding: clamp(1.5rem, 5vw, 2.5rem);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.7), rgba(19, 28, 51, 0.9));
+  background: linear-gradient(180deg, rgba(var(--rgb-surface), 0.7), rgba(var(--rgb-raised), 0.9));
 }
 
 .fieldset {
@@ -101,7 +101,7 @@
   padding: 0.85rem 1.1rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(var(--rgb-bg), 0.55);
   cursor: pointer;
   transition:
     border-color var(--transition),
@@ -110,8 +110,8 @@
 }
 
 .option:hover {
-  border-color: rgba(129, 140, 248, 0.5);
-  background: rgba(129, 140, 248, 0.08);
+  border-color: rgba(var(--rgb-primary), 0.5);
+  background: rgba(var(--rgb-primary), 0.08);
 }
 
 .option:active {
@@ -125,7 +125,7 @@
 
 .optionChecked {
   border-color: var(--color-primary);
-  background: rgba(129, 140, 248, 0.14);
+  background: rgba(var(--rgb-primary), 0.14);
 }
 
 .optionChecked:hover {
@@ -158,7 +158,7 @@
 
 .optionChecked .marker {
   border-color: var(--color-primary);
-  background: var(--color-primary);
+  background: var(--fill-primary);
 }
 
 .optionChecked .markerRound::after {
@@ -176,7 +176,7 @@
   top: 1px;
   width: 6px;
   height: 11px;
-  border: solid var(--color-bg);
+  border: solid var(--color-on-fill);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -206,7 +206,7 @@
   padding: 0.85rem 3rem 0.85rem 1.1rem;
   border: 1px solid var(--color-muted);
   border-radius: var(--radius-md);
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(var(--rgb-bg), 0.55);
   color: var(--color-text);
   font: inherit;
   font-weight: 400;
@@ -220,7 +220,7 @@
 
 .select:hover {
   border-color: var(--color-primary);
-  background-color: rgba(129, 140, 248, 0.08);
+  background-color: rgba(var(--rgb-primary), 0.08);
 }
 
 .select:focus-visible {

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Earlier versions saved the last plan in the visitor's browser. The site no longer saves anything,
+ * Earlier versions saved the last plan in the visitor's browser. The site no longer saves plans,
  * so this deletes what they left behind. It can go once returning visitors have been back.
  */
 export function ClearOldPlan() {

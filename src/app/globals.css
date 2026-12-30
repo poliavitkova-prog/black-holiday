@@ -1,16 +1,36 @@
 /* ---------- Design tokens ---------- */
+/* These are the dark colours. The light ones are in the block below. */
 :root {
+  /* The same colours as plain numbers, for see-through versions: rgba(var(--rgb-primary), 0.1) */
+  --rgb-primary: 129, 140, 248;
+  --rgb-secondary: 52, 211, 153;
+  --rgb-accent: 244, 114, 182;
+  --rgb-bg: 15, 23, 42;
+  --rgb-raised: 19, 28, 51;
+  --rgb-surface: 30, 41, 59;
+  --rgb-muted: 148, 163, 184;
+  --rgb-shadow: 0, 0, 0;
+
   --color-primary: #818cf8;
+  --color-primary-hover: #a5b4fc;
   --color-secondary: #34d399;
   --color-accent: #f472b6;
   --color-bg: #0f172a;
   --color-text: #e2e8f0;
+  /* Filled buttons and badges, the text on them, and the gradient in big titles */
+  --fill-primary: #818cf8;
+  --fill-secondary: #34d399;
+  --fill-accent: #f472b6;
+  --color-on-fill: #0f172a;
 
   --color-bg-raised: #131c33;
-  --color-surface: rgba(30, 41, 59, 0.6);
-  --color-border: rgba(148, 163, 184, 0.16);
-  --color-border-strong: rgba(129, 140, 248, 0.45);
+  --color-surface: rgba(var(--rgb-surface), 0.6);
+  --color-border: rgba(var(--rgb-muted), 0.16);
+  --color-border-strong: rgba(var(--rgb-primary), 0.45);
   --color-muted: #94a3b8;
+
+  /* How strongly the festival map shows behind the page */
+  --map-opacity: 0.16;
 
   --font-heading: var(--font-archivo-black), "Arial Black", system-ui, sans-serif;
   --font-body: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -30,6 +50,33 @@
   --lift: translateY(-2px);
 
   --header-height: 68px;
+}
+
+/* The light theme: brushed steel, lighter than the dark theme but never a white page.
+   lib/theme.ts sets data-theme on <html> before the page is first drawn. */
+:root[data-theme="light"] {
+  /* Deeper than the text colours below, so glows and tints don't wash out the text on them */
+  --rgb-primary: 99, 102, 241;
+  --rgb-secondary: 16, 185, 129;
+  --rgb-accent: 219, 39, 119;
+  --rgb-bg: 59, 67, 79;
+  --rgb-raised: 44, 50, 60;
+  --rgb-surface: 44, 50, 60;
+  --rgb-muted: 160, 172, 190;
+
+  --color-primary: #b3bcff;
+  --color-primary-hover: #b3bcff;
+  --color-secondary: #5cf0b4;
+  --color-accent: #ffa3d3;
+  --color-bg: #3b434f;
+  --color-text: #ffffff;
+  /* Vivid, unlike the small text above: big titles and filled shapes stay readable with it */
+  --fill-primary: #8e99ff;
+  --fill-secondary: #34d399;
+  --fill-accent: #f472b6;
+  --color-on-fill: #0b0e14;
+  --color-bg-raised: #2c323c;
+  --color-muted: #e6ebf2;
 }
 
 /* ---------- Reset ---------- */
@@ -71,7 +118,7 @@ body::before {
   inset: 0;
   z-index: -1;
   background: url("/festival-map.svg") center / cover no-repeat;
-  opacity: 0.16;
+  opacity: var(--map-opacity);
   pointer-events: none;
 }
 
@@ -113,8 +160,8 @@ p {
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-bg);
+  background: var(--fill-accent);
+  color: var(--color-on-fill);
 }
 
 :focus-visible {
@@ -162,7 +209,7 @@ p {
 }
 
 .gradient-text {
-  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(90deg, var(--fill-primary), var(--fill-accent));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -195,14 +242,14 @@ p {
 }
 
 .btn-primary {
-  background: var(--color-primary);
-  color: var(--color-bg);
-  box-shadow: 0 0 0 0 rgba(129, 140, 248, 0);
+  background: var(--fill-primary);
+  color: var(--color-on-fill);
+  box-shadow: 0 0 0 0 rgba(var(--rgb-primary), 0);
 }
 
 .btn-primary:hover {
-  background: #a5b4fc;
-  box-shadow: 0 8px 30px -6px rgba(129, 140, 248, 0.65);
+  background: var(--color-primary-hover);
+  box-shadow: 0 8px 30px -6px rgba(var(--rgb-primary), 0.65);
 }
 
 .btn-ghost {
@@ -214,7 +261,7 @@ p {
 .btn-ghost:hover {
   border-color: var(--color-secondary);
   color: var(--color-secondary);
-  background: rgba(52, 211, 153, 0.06);
+  background: rgba(var(--rgb-secondary), 0.06);
 }
 
 /* After the hover rules, so a press still shows while the mouse is on the button. */
@@ -244,8 +291,8 @@ p {
   z-index: 100;
   padding: 0.6rem 1rem;
   border-radius: var(--radius-sm);
-  background: var(--color-secondary);
-  color: var(--color-bg);
+  background: var(--fill-secondary);
+  color: var(--color-on-fill);
   font-weight: 600;
   transform: translateY(-200%);
   transition: transform var(--transition);
@@ -272,7 +319,7 @@ p {
    rise like the buttons and glow brighter. Their titles turn purple in their own styles. */
 .card-clickable {
   --card-ring: var(--color-primary);
-  --card-glow: rgba(129, 140, 248, 0.85);
+  --card-glow: rgba(var(--rgb-primary), 0.85);
   transition: transform var(--transition);
 }
 

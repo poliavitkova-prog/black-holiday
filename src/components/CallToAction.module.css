@@ -9,8 +9,8 @@
   border-radius: var(--radius-lg);
   text-align: center;
   background:
-    radial-gradient(500px circle at 0% 0%, rgba(129, 140, 248, 0.25), transparent 60%),
-    radial-gradient(500px circle at 100% 100%, rgba(244, 114, 182, 0.2), transparent 60%),
+    radial-gradient(500px circle at 0% 0%, rgba(var(--rgb-primary), 0.25), transparent 60%),
+    radial-gradient(500px circle at 100% 100%, rgba(var(--rgb-accent), 0.2), transparent 60%),
     var(--color-bg-raised);
 }
 

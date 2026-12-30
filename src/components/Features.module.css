@@ -17,10 +17,10 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border: 1px solid rgba(52, 211, 153, 0.3);
+  border: 1px solid rgba(var(--rgb-secondary), 0.3);
   border-radius: 12px;
   color: var(--color-secondary);
-  background: rgba(52, 211, 153, 0.08);
+  background: rgba(var(--rgb-secondary), 0.08);
   transition:
     color var(--transition),
     border-color var(--transition),
@@ -30,8 +30,8 @@
 
 .clickable:hover .icon {
   color: var(--color-primary);
-  border-color: rgba(129, 140, 248, 0.45);
-  background: rgba(129, 140, 248, 0.1);
+  border-color: rgba(var(--rgb-primary), 0.45);
+  background: rgba(var(--rgb-primary), 0.1);
   transform: scale(1.06);
 }
 

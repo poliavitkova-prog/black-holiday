@@ -41,7 +41,7 @@
   border: 1px solid var(--color-border);
   border-radius: 999px;
   font-size: 0.875rem;
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(var(--rgb-muted), 0.06);
 }
 
 .fact dt {
@@ -152,18 +152,18 @@
 
 .comfortable,
 .open {
-  color: var(--color-bg);
-  background: var(--color-secondary);
+  color: var(--color-on-fill);
+  background: var(--fill-secondary);
 }
 
 .tight {
-  color: var(--color-bg);
-  background: var(--color-primary);
+  color: var(--color-on-fill);
+  background: var(--fill-primary);
 }
 
 .over {
-  color: var(--color-bg);
-  background: var(--color-accent);
+  color: var(--color-on-fill);
+  background: var(--fill-accent);
 }
 
 .table {
@@ -214,7 +214,7 @@
   height: 8px;
   margin-top: 0.5rem;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.14);
+  background: rgba(var(--rgb-muted), 0.14);
   overflow: hidden;
 }
 
@@ -225,15 +225,15 @@
 }
 
 .comfortableFill {
-  background: var(--color-secondary);
+  background: var(--fill-secondary);
 }
 
 .tightFill {
-  background: var(--color-primary);
+  background: var(--fill-primary);
 }
 
 .overFill {
-  background: var(--color-accent);
+  background: var(--fill-accent);
 }
 
 .message {
@@ -253,7 +253,7 @@
   gap: 1rem;
   margin-top: 1.25rem;
   padding-left: 1.1rem;
-  border-left: 2px solid rgba(129, 140, 248, 0.3);
+  border-left: 2px solid rgba(var(--rgb-primary), 0.3);
 }
 
 .timelineItem {
@@ -270,7 +270,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--color-primary);
+  background: var(--fill-primary);
   box-shadow: 0 0 0 3px var(--color-bg-raised);
 }
 
@@ -351,9 +351,9 @@
 .warnings {
   margin-top: 1.5rem;
   padding: 1rem 1.25rem;
-  border: 1px solid rgba(244, 114, 182, 0.45);
+  border: 1px solid rgba(var(--rgb-accent), 0.45);
   border-radius: var(--radius-md);
-  background: rgba(244, 114, 182, 0.08);
+  background: rgba(var(--rgb-accent), 0.08);
 }
 
 .warningsTitle {
@@ -377,13 +377,13 @@
   padding: 1.25rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(var(--rgb-bg), 0.55);
 }
 
 .travelPick {
   --card-ring: var(--color-secondary);
-  border-color: rgba(52, 211, 153, 0.55);
-  background: rgba(52, 211, 153, 0.06);
+  border-color: rgba(var(--rgb-secondary), 0.55);
+  background: rgba(var(--rgb-secondary), 0.06);
 }
 
 .travelOff {
@@ -440,14 +440,14 @@
   padding: 1.35rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(var(--rgb-bg), 0.55);
 }
 
 .festivalSelected {
-  border-color: rgba(129, 140, 248, 0.6);
+  border-color: rgba(var(--rgb-primary), 0.6);
   background:
-    radial-gradient(320px circle at 0% 0%, rgba(129, 140, 248, 0.18), transparent 70%),
-    rgba(15, 23, 42, 0.55);
+    radial-gradient(320px circle at 0% 0%, rgba(var(--rgb-primary), 0.18), transparent 70%),
+    rgba(var(--rgb-bg), 0.55);
 }
 
 .festivalRank {
@@ -482,7 +482,7 @@
   border: 1px solid var(--color-border);
   border-radius: 999px;
   font-size: 0.78rem;
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(var(--rgb-muted), 0.06);
 }
 
 .festivalLink {

@@ -4,7 +4,7 @@
   z-index: 50;
   height: var(--header-height);
   border-bottom: 1px solid var(--color-border);
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(var(--rgb-bg), 0.78);
   backdrop-filter: blur(14px);
 }
 
@@ -40,13 +40,13 @@
 
 .link:hover {
   color: var(--color-text);
-  background: rgba(129, 140, 248, 0.1);
+  background: rgba(var(--rgb-primary), 0.1);
 }
 
 /* Also set on the pages below it, so Guides stays marked on each guide */
 .link[aria-current] {
   color: var(--color-text);
-  background: rgba(129, 140, 248, 0.16);
+  background: rgba(var(--rgb-primary), 0.16);
 }
 
 .actions {
@@ -63,13 +63,14 @@
 }
 
 /* On phones this button lives inside the menu instead. */
-@media (max-width: 519px) {
+@media (max-width: 559px) {
   .actions .cta {
     display: none;
   }
 }
 
-@media (min-width: 960px) {
+/* Same width as in MobileMenu.module.css, which hides the menu button from here on */
+@media (min-width: 1040px) {
   .nav {
     display: block;
   }

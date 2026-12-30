@@ -5,6 +5,7 @@ import { Feedback } from "@/components/Feedback";
 import { FloatingButtons } from "@/components/FloatingButtons";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 // Google Fonts, downloaded when the site is built and served from the site itself.
@@ -32,7 +33,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F172A",
+  // The browser bar colour (theme-color) is set by lib/theme.ts, as it depends on the theme.
+  // Both themes have pale text on a dark page, so scrollbars and form controls stay dark.
   colorScheme: "dark",
 };
 
@@ -40,7 +42,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The data attribute makes Next.js jump straight to the top on a new page. Without it, the
     // smooth scrolling set in globals.css can stop halfway down.
-    <html lang="en" data-scroll-behavior="smooth" className={`${heading.variable} ${body.variable}`}>
+    // suppressHydrationWarning: the theme script changes <html> before React starts.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${heading.variable} ${body.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Runs before anything is drawn, so the page never shows the wrong colours first. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         {/* Focus target for the back-to-top button. */}
         <div id="top" tabIndex={-1} className="visually-hidden">

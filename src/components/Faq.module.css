@@ -22,7 +22,7 @@
 
 .item[open] {
   border-color: var(--color-border-strong);
-  background: rgba(30, 41, 59, 0.85);
+  background: rgba(var(--rgb-surface), 0.85);
 }
 
 .summary {

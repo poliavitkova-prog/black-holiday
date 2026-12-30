@@ -2,7 +2,8 @@ import { useId } from "react";
 import { HomeLink } from "./HomeLink";
 import styles from "./Logo.module.css";
 
-const HAND = "#E2E8F0";
+// Theme colours go in style, because var() isn't reliable in plain SVG attributes.
+const HAND = "var(--color-text)";
 const COMPASS = { cx: 60, cy: 111 };
 
 /**
@@ -26,8 +27,8 @@ export function LogoMark({ height = 45, className }: { height?: number; classNam
     >
       <defs>
         <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#818CF8" />
-          <stop offset="100%" stopColor="#F472B6" />
+          <stop offset="0%" style={{ stopColor: "var(--fill-primary)" }} />
+          <stop offset="100%" style={{ stopColor: "var(--fill-accent)" }} />
         </linearGradient>
         <mask id={handMask} maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="160">
           <rect width="120" height="160" fill="#fff" />
@@ -39,18 +40,18 @@ export function LogoMark({ height = 45, className }: { height?: number; classNam
         {/* Palm with the two raised fingers */}
         <path
           d="M14 13a9.5 9.5 0 0 1 19 0V76H87V13a9.5 9.5 0 0 1 19 0V98C106 118 96 134 82 146H38C24 134 14 118 14 98Z"
-          fill={HAND}
+          style={{ fill: HAND }}
         />
         {/* Two folded fingers */}
-        <path d="M47.5 53V84M72.5 53V84" stroke={HAND} strokeWidth="21" strokeLinecap="round" />
+        <path d="M47.5 53V84M72.5 53V84" style={{ stroke: HAND }} strokeWidth="21" strokeLinecap="round" />
       </g>
 
       {/* Compass */}
-      <circle {...COMPASS} r="22" fill="#0F172A" stroke={`url(#${gradient})`} strokeWidth="5" />
-      <path d="M60 92v4M60 126v4M41 111h4M75 111h4" stroke="#94A3B8" strokeWidth="2.5" />
+      <circle {...COMPASS} r="22" style={{ fill: "var(--color-bg)" }} stroke={`url(#${gradient})`} strokeWidth="5" />
+      <path d="M60 92v4M60 126v4M41 111h4M75 111h4" style={{ stroke: "var(--color-muted)" }} strokeWidth="2.5" />
       <g transform="rotate(35 60 111)">
-        <path d="M60 94L66.5 111H53.5Z" fill="#F472B6" />
-        <path d="M60 128L53.5 111H66.5Z" fill="#34D399" />
+        <path d="M60 94L66.5 111H53.5Z" style={{ fill: "var(--fill-accent)" }} />
+        <path d="M60 128L53.5 111H66.5Z" style={{ fill: "var(--fill-secondary)" }} />
       </g>
     </svg>
   );
