@@ -20,7 +20,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 Decisions the owner has made. Ask before going against one.
 
-- **Save nothing in the visitor's browser.** No cookies, localStorage or sessionStorage. Quiz answers and plans disappear when the page closes. `ClearOldPlan` only deletes what an older version saved. If this ever changes, the privacy page (`src/content/legal.ts`) must change with it.
+- **Save only the light or dark choice in the visitor's browser.** Never save answers, plans or personal data there, in cookies, localStorage or sessionStorage. The choice is saved by `src/lib/theme.ts`, and `ClearOldPlan` only deletes what an older version saved. If this ever changes, the privacy page (`src/content/legal.ts`) must change with it.
 - **Stay within Vercel's free Hobby plan.** Its limits are shared with another project. Before adding server functions, storage or many optimised images, say how they affect the limits.
 - **Keep the Next.js server.** Don't switch to a static export (`output: "export"`): the security headers in `next.config.ts` need the server.
 - **Keep the site accessible.** Go through the checklist in `.github/pull_request_template.md` when you change how something looks or works.
