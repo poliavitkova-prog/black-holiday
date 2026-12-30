@@ -1,7 +1,7 @@
 .section {
   position: relative;
   background:
-    linear-gradient(180deg, transparent, rgba(129, 140, 248, 0.05) 30%, rgba(129, 140, 248, 0.05) 70%, transparent);
+    linear-gradient(180deg, transparent, rgba(var(--rgb-primary), 0.05) 30%, rgba(var(--rgb-primary), 0.05) 70%, transparent);
 }
 
 .grid {
@@ -44,7 +44,7 @@
   border-radius: 999px;
   font-size: 0.85rem;
   color: var(--color-text);
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(var(--rgb-muted), 0.06);
 }
 
 .note {

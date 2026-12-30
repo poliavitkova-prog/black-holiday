@@ -66,7 +66,7 @@
   place-items: center;
   width: var(--marker);
   height: var(--marker);
-  border: 1px solid rgba(52, 211, 153, 0.4);
+  border: 1px solid rgba(var(--rgb-secondary), 0.4);
   border-radius: 50%;
   color: var(--color-secondary);
   background: var(--color-bg);
@@ -99,10 +99,10 @@
 }
 
 .stopLink[aria-current] .marker {
-  color: var(--color-bg);
+  color: var(--color-on-fill);
   border-color: var(--color-accent);
-  background: var(--color-accent);
-  box-shadow: 0 0 0 5px rgba(244, 114, 182, 0.22);
+  background: var(--fill-accent);
+  box-shadow: 0 0 0 5px rgba(var(--rgb-accent), 0.22);
   transform: scale(1.08);
 }
 

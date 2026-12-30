@@ -11,9 +11,9 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(600px circle at 15% 10%, rgba(129, 140, 248, 0.22), transparent 60%),
-    radial-gradient(520px circle at 90% 30%, rgba(244, 114, 182, 0.16), transparent 60%),
-    radial-gradient(500px circle at 60% 100%, rgba(52, 211, 153, 0.1), transparent 60%);
+    radial-gradient(600px circle at 15% 10%, rgba(var(--rgb-primary), 0.22), transparent 60%),
+    radial-gradient(520px circle at 90% 30%, rgba(var(--rgb-accent), 0.16), transparent 60%),
+    radial-gradient(500px circle at 60% 100%, rgba(var(--rgb-secondary), 0.1), transparent 60%);
 }
 
 .grid {
@@ -92,7 +92,7 @@
     border-radius: var(--radius-lg);
   }
 
-  /* Tints the photo towards the page background, so the title stays in front */
+  /* Darkens the photo, in both themes, so the title stays in front */
   .photo::after {
     content: "";
     position: absolute;

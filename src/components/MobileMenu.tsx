@@ -54,7 +54,7 @@ export function MobileMenu() {
             strokeLinecap="round"
           />
         </svg>
-        Menu
+        <span className={styles.toggleLabel}>Menu</span>
       </button>
 
       <nav id="mobile-menu" aria-label="Main" className={styles.panel} hidden={!open}>

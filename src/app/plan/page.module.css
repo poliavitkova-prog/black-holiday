@@ -10,7 +10,7 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(600px circle at 10% 0%, rgba(129, 140, 248, 0.18), transparent 60%),
-    radial-gradient(500px circle at 95% 20%, rgba(244, 114, 182, 0.12), transparent 60%);
+    radial-gradient(600px circle at 10% 0%, rgba(var(--rgb-primary), 0.18), transparent 60%),
+    radial-gradient(500px circle at 95% 20%, rgba(var(--rgb-accent), 0.12), transparent 60%);
   pointer-events: none;
 }

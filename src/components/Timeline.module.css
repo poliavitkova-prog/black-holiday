@@ -19,9 +19,9 @@
   height: 2.25rem;
   font-size: 1.05rem;
   color: var(--color-primary);
-  border: 1px solid rgba(129, 140, 248, 0.35);
+  border: 1px solid rgba(var(--rgb-primary), 0.35);
   border-radius: 50%;
-  background: rgba(129, 140, 248, 0.08);
+  background: rgba(var(--rgb-primary), 0.08);
   font-family: var(--font-heading);
   font-weight: 400;
 }
