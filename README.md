@@ -47,7 +47,7 @@ Other scripts:
 npm run build        # production build
 npm run start        # serve the production build
 npm run lint         # ESLint
-npm run check:a11y   # accessibility scan of every page and the quiz (build first; needs Google Chrome)
+npm run check:a11y   # accessibility scan of every page and the quiz, in light and dark mode (build first; needs Google Chrome)
 ```
 
 ## Making changes

@@ -1,4 +1,5 @@
-// Scans every page the site links to, and the whole quiz, for accessibility problems with axe.
+// Scans every page the site links to, and the whole quiz, for accessibility problems with axe,
+// in dark and light mode.
 // Run it after `npm run build`. It needs Google Chrome, and starts and stops the site itself.
 // It only finds what a computer can see: the checklist in .github/pull_request_template.md covers the rest.
 
@@ -13,6 +14,12 @@ const screens = {
   desktop: { width: 1280, height: 900 },
 };
 const wcagRules = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const themes = ["dark", "light"];
+/**
+ * The soft glows behind cards and titles. Axe can't measure the contrast of text they overlap, so
+ * they're hidden during the scan. It still skips text on a gradient: check that by eye.
+ */
+const glows = '[class*="_glow"], [class*="_backdrop"] { display: none !important; }';
 /** How many pages to scan at the same time. */
 const workers = 4;
 
@@ -43,6 +50,26 @@ async function startSite() {
 
 async function scan(page, name) {
   await page.evaluate(axe.source);
+  await page.addStyleTag({ content: glows });
+  const backgrounds = new Set();
+  for (const theme of themes) {
+    // The same switch as the button in the header (src/lib/theme.ts).
+    backgrounds.add(
+      await page.evaluate(async (value) => {
+        document.documentElement.dataset.theme = value;
+        // Colours change through very short transitions, even with reduced motion. Let them finish.
+        do await new Promise(requestAnimationFrame);
+        while (document.getAnimations().some((item) => item instanceof CSSTransition));
+        return getComputedStyle(document.body).backgroundColor;
+      }, theme),
+    );
+    await runAxe(page, `${name}, ${theme}`);
+  }
+  // Otherwise a change to how the modes work could leave one of them unscanned.
+  if (backgrounds.size < themes.length) throw new Error("Light and dark mode look the same. Did data-theme change?");
+}
+
+async function runAxe(page, name) {
   const { violations } = await page.evaluate(
     (rules) => window.axe.run(document, { runOnly: rules, resultTypes: ["violations"] }),
     wcagRules,
