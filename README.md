@@ -43,10 +43,15 @@ Then open http://localhost:3000.
 Other scripts:
 
 ```bash
-npm run build   # production build
-npm run start   # serve the production build
-npm run lint    # ESLint
+npm run build        # production build
+npm run start        # serve the production build
+npm run lint         # ESLint
+npm run check:a11y   # accessibility scan of every page and the quiz (build first; needs Google Chrome)
 ```
+
+## Making changes
+
+The project's rules and the steps for a change are in [AGENTS.md](AGENTS.md). Each pull request starts with an accessibility checklist, and GitHub runs the code check and the accessibility scan on it (`.github/workflows/checks.yml`).
 
 ## Project structure
 
