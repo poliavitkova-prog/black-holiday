@@ -27,7 +27,7 @@
 .toggle:hover,
 .toggle[aria-expanded="true"] {
   border-color: var(--color-primary);
-  background: rgba(129, 140, 248, 0.12);
+  background: rgba(var(--rgb-primary), 0.12);
 }
 
 .toggle svg {
@@ -43,7 +43,7 @@
   padding: 0.75rem var(--gutter) 1.5rem;
   border-block: 1px solid var(--color-border);
   background: var(--color-bg-raised);
-  box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 30px 50px -20px rgba(var(--rgb-shadow), 0.7);
 }
 
 .link {
@@ -65,7 +65,25 @@
   margin-top: 1.25rem;
 }
 
-@media (min-width: 960px) {
+/* On the smallest phones only the icon fits. Screen readers still hear "Menu". */
+@media (max-width: 399px) {
+  .toggle {
+    position: relative;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .toggleLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (min-width: 1040px) {
   .menu {
     display: none;
   }

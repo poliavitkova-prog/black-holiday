@@ -2,7 +2,7 @@
 .footer {
   border-top: 1px solid var(--color-border);
   padding-block: 3rem 2rem;
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(var(--rgb-bg), 0.78);
   backdrop-filter: blur(14px);
 }
 
@@ -43,7 +43,7 @@
 .social:hover {
   transform: var(--lift);
   border-color: var(--color-primary);
-  background: rgba(129, 140, 248, 0.12);
+  background: rgba(var(--rgb-primary), 0.12);
 }
 
 .social:active {
@@ -76,12 +76,12 @@
 
 .link:hover {
   color: var(--color-text);
-  background: rgba(129, 140, 248, 0.1);
+  background: rgba(var(--rgb-primary), 0.1);
 }
 
 .link[aria-current="page"] {
   color: var(--color-text);
-  background: rgba(129, 140, 248, 0.16);
+  background: rgba(var(--rgb-primary), 0.16);
 }
 
 .bottom {

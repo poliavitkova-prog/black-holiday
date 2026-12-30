@@ -50,7 +50,7 @@ export const privacy: TextSection[] = [
   },
   {
     title: "What is saved in your browser",
-    body: "Nothing. Your answers and your plan are only on the open page, and they are gone when you close or reload it. Download the PDF if you want to keep your plan. Earlier versions of the site saved your last plan in this browser: that copy is deleted the next time you open the site.",
+    body: "Only your choice of light or dark mode, and only if you use the sun and moon button. It is the single word \"light\" or \"dark\", it stays in your browser, and clearing this site's data in your browser removes it. Your answers and your plan are only on the open page, and they are gone when you close or reload it. Download the PDF if you want to keep your plan. Earlier versions of the site saved your last plan in this browser: that copy is deleted the next time you open the site.",
   },
   ...messageSections,
   {
