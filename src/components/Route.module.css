@@ -132,6 +132,11 @@
     transform var(--transition);
 }
 
+/* Keeps what you tab to clear of the map too, also when tabbing backwards. */
+.card :is(a, button) {
+  scroll-margin-top: var(--map-height);
+}
+
 .active {
   --card-ring: var(--color-accent);
   border-color: var(--color-accent);
