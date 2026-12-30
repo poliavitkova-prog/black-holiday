@@ -8,7 +8,7 @@ import styles from "./ThemeToggle.module.css";
 const lightJoke = {
   kind: "info",
   title: "Metal doesn't like the light.",
-  body: "Fine, have some steel. The moon button takes you back to the dark side.",
+  body: "But we know festivals start early. The moon button brings back the night.",
   autoClose: true,
 } satisfies Omit<ToastMessage, "id">;
 

@@ -15,7 +15,7 @@ Plan your metal festival trip in a couple of minutes. Answer 10 quick questions 
   - **Crew tips:** advice for the people you're going with.
   - **Packing checklist:** includes items for the journey.
 - **PDF download:** clickable festival links and tickable checkboxes, so you can keep your plan without an account.
-- **Light and dark mode:** dark by default. The sun and moon button in the header switches to a lighter steel look, with a joke.
+- **Light and dark mode:** dark by default. The sun and moon button in the header switches to a green festival field, with a joke.
 - **No answers or plans saved in your browser:** they are gone when you close or reload the page. Only the light or dark choice is remembered.
 - **Message form** at the bottom of every page, for private improvement feedback or a testimonial: messages go through [Web3Forms](https://web3forms.com), so there is no database. The access key is in `src/content/feedback.ts`. Without a key, the form is a demo that sends nothing.
 - **Testimonials** are added in [Pages CMS](https://app.pagescms.org) (settings in `.pages.yml`), which saves them in `src/content/testimonials.json`.
