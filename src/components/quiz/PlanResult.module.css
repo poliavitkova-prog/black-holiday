@@ -557,3 +557,20 @@
     white-space: normal;
   }
 }
+
+/* High contrast mode removes the colours of the chosen cards and the budget bar. */
+@media (forced-colors: active) {
+  .festivalSelected,
+  .travelPick {
+    outline: 3px solid Highlight;
+  }
+
+  .meter {
+    height: 12px;
+    border: 1px solid CanvasText;
+  }
+
+  .meterFill {
+    background: Highlight;
+  }
+}

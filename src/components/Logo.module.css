@@ -32,3 +32,12 @@
     display: none;
   }
 }
+
+/* High contrast mode leaves drawings alone, so give the logo the theme's own text and page colour. */
+@media (forced-colors: active) {
+  .drawing {
+    --color-text: CanvasText;
+    --color-muted: CanvasText;
+    --color-bg: Canvas;
+  }
+}

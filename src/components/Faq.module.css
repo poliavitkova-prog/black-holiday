@@ -87,3 +87,11 @@
     gap: 1.25rem;
   }
 }
+
+/* High contrast mode removes backgrounds, which the plus and minus are drawn with. */
+@media (forced-colors: active) {
+  .icon::before,
+  .icon::after {
+    background: CanvasText;
+  }
+}

@@ -279,3 +279,19 @@
     clip-path: inset(50%);
   }
 }
+
+/* High contrast mode replaces the colours that mark the active stop, so use system colours. */
+@media (forced-colors: active) {
+  .stopLink[aria-current] .marker {
+    border: 4px solid Highlight;
+  }
+
+  .stopLink[aria-current] .label {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .active {
+    outline: 3px solid Highlight;
+  }
+}
