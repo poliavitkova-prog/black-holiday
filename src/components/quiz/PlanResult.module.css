@@ -9,7 +9,7 @@
 
 .title {
   margin-top: 0.75rem;
-  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-size: clamp(min(1.9rem, 9.5vw), 5vw, 3rem);
 }
 
 .title:focus {
@@ -80,7 +80,7 @@
 
 .panel {
   position: relative;
-  padding: clamp(1.35rem, 4vw, 2rem);
+  padding: min(clamp(1.35rem, 4vw, 2rem), var(--padding-max));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-bg-raised);
@@ -365,7 +365,7 @@
 /* ---------- Travel comparison ---------- */
 .travelGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 1rem;
   margin-top: 1.25rem;
 }
@@ -374,7 +374,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem;
+  padding: min(1.25rem, var(--padding-max));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: rgba(var(--rgb-bg), 0.55);
@@ -428,7 +428,7 @@
 /* ---------- Festival picks ---------- */
 .festivalGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 1rem;
   margin-top: 1.25rem;
 }
@@ -437,7 +437,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.35rem;
+  padding: min(1.35rem, var(--padding-max));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: rgba(var(--rgb-bg), 0.55);
@@ -531,4 +531,29 @@
 
 .toolbar :global(.btn) svg {
   flex-shrink: 0;
+}
+
+/* Phones with very large text (see globals.css) */
+@media (max-width: 17.99em) {
+  .fact {
+    flex-wrap: wrap;
+    border-radius: var(--radius-lg);
+  }
+
+  .fact dt {
+    flex-shrink: 0;
+  }
+
+  /* Leaves room for the arrow next to long festival names */
+  .festivalName {
+    font-size: 1.1rem;
+  }
+
+  /* Wraps between words, but never inside a price. The names get the rest of the width. */
+  .table td {
+    width: 1%;
+    padding-left: 0.25rem;
+    overflow-wrap: normal;
+    white-space: normal;
+  }
 }

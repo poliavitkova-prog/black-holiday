@@ -4,7 +4,7 @@
 
 .panel {
   position: relative;
-  padding: clamp(2.25rem, 6vw, 4rem);
+  padding: clamp(2.25rem, 6vw, 4rem) min(clamp(2.25rem, 6vw, 4rem), var(--padding-max));
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-lg);
   text-align: center;
@@ -17,7 +17,7 @@
 .title {
   max-width: 22ch;
   margin: 0.85rem auto 0;
-  font-size: clamp(1.85rem, 4.5vw, 2.85rem);
+  font-size: clamp(min(1.85rem, 9.25vw), 4.5vw, 2.85rem);
 }
 
 .lead {
