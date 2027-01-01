@@ -10,6 +10,13 @@ import styles from "./Header.module.css";
 export function Header() {
   return (
     <header className={styles.header}>
+      {/* Focus target for the back-to-top button and the home links. */}
+      <div id="top" tabIndex={-1} className="visually-hidden">
+        Top of page
+      </div>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <div className={`container ${styles.inner}`}>
         <Logo />
 

@@ -29,9 +29,10 @@ export function FloatingButtons() {
 
   const showHome = !onHome || scrolled;
 
-  // Hidden buttons stay out of the tab order and away from screen readers.
+  // Hidden buttons stay out of the tab order and away from screen readers, and so does the whole
+  // group while it's empty.
   return (
-    <div className={styles.group}>
+    <nav className={styles.group} aria-label="Shortcuts" aria-hidden={!showHome}>
       <button
         type="button"
         className={`${styles.fab} ${styles.top} ${scrolled ? styles.visible : ""}`}
@@ -66,6 +67,6 @@ export function FloatingButtons() {
           Back to home
         </span>
       </HomeLink>
-    </div>
+    </nav>
   );
 }

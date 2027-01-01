@@ -297,12 +297,13 @@ p {
   background: var(--fill-secondary);
   color: var(--color-on-fill);
   font-weight: 600;
-  transform: translateY(-200%);
+  /* Waits off the left edge: above the screen it would overlap links that have scrolled away. */
+  transform: translateX(-120%);
   transition: transform var(--transition);
 }
 
 .skip-link:focus {
-  transform: translateY(0);
+  transform: none;
 }
 
 .visually-hidden {
