@@ -18,7 +18,7 @@ export function LogoMark({ height = 45, className }: { height?: number; classNam
 
   return (
     <svg
-      className={className}
+      className={`${styles.drawing} ${className ?? ""}`}
       viewBox="12 2 96 154"
       width={Math.round((height * 96) / 154)}
       height={height}
