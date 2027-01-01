@@ -30,7 +30,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.15rem 1.35rem;
+  padding: 1.15rem min(1.35rem, var(--padding-max));
   font-weight: 600;
   cursor: pointer;
   list-style: none;
@@ -77,7 +77,7 @@
 }
 
 .answer {
-  padding: 0 1.35rem 1.25rem;
+  padding: 0 min(1.35rem, var(--padding-max)) 1.25rem;
   color: var(--color-muted);
 }
 

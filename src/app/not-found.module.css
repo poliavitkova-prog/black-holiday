@@ -10,7 +10,7 @@
   justify-content: center;
   gap: 0.08em;
   font-family: var(--font-heading);
-  font-size: clamp(6rem, 30vw, 11rem);
+  font-size: clamp(min(6rem, 30vw), 30vw, 11rem);
   line-height: 1;
 }
 

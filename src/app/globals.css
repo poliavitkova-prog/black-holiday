@@ -41,6 +41,8 @@
 
   --container: 1160px;
   --gutter: clamp(1.25rem, 4vw, 2rem);
+  /* No limit, except on phones with very large text (below) */
+  --padding-max: 100vw;
   --section-space: clamp(3.5rem, 7vw, 5.25rem);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -80,6 +82,22 @@
   --color-muted: #e2eee5;
 
   --map-opacity: 0.28;
+}
+
+/* ---------- Very large text on a phone ---------- */
+/* Less empty space, so the words get the room. And where a word still doesn't fit, it breaks
+   instead of pushing the page wider. In em, so it follows the browser's text size: with normal
+   text it only applies below 288px. Some components have their own rules for this width too. */
+@media (max-width: 17.99em) {
+  :root {
+    --gutter: 16px;
+    --padding-max: 18px;
+  }
+
+  body {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
 }
 
 /* ---------- Reset ---------- */
@@ -196,7 +214,7 @@ p {
 
 .section-title {
   margin-top: 0.75rem;
-  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  font-size: clamp(min(1.875rem, 9.5vw), 4vw, 2.75rem);
 }
 
 /* The main title of an underpage, as big as the one on the home page */

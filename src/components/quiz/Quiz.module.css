@@ -41,7 +41,7 @@
 /* ---------- Question card ---------- */
 .card {
   position: relative;
-  padding: clamp(1.5rem, 5vw, 2.5rem);
+  padding: min(clamp(1.5rem, 5vw, 2.5rem), var(--padding-max));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: linear-gradient(180deg, rgba(var(--rgb-surface), 0.7), rgba(var(--rgb-raised), 0.9));
@@ -57,7 +57,7 @@
 }
 
 .prompt {
-  font-size: clamp(1.6rem, 4.5vw, 2.25rem);
+  font-size: clamp(min(1.6rem, 8vw), 4.5vw, 2.25rem);
 }
 
 .prompt:focus {
@@ -98,7 +98,7 @@
   align-items: center;
   gap: 0.9rem;
   min-height: 56px;
-  padding: 0.85rem 1.1rem;
+  padding: 0.85rem min(1.1rem, var(--padding-max));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: rgba(var(--rgb-bg), 0.55);
