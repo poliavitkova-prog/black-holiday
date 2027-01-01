@@ -190,6 +190,15 @@
   .optionChecked .markerRound::after {
     background: CanvasText;
   }
+
+  .progressTrack {
+    height: 10px;
+    border: 1px solid CanvasText;
+  }
+
+  .progressBar {
+    background: Highlight;
+  }
 }
 
 /* Dropdown for long lists */
