@@ -62,15 +62,18 @@
   font-size: 0.875rem;
 }
 
+/* These widths are in em, so they follow the browser's text size: with larger text the links move
+   into the menu sooner. 1em is normally 16px. */
+
 /* On phones this button lives inside the menu instead. */
-@media (max-width: 559px) {
+@media (max-width: 34.99em) {
   .actions .cta {
     display: none;
   }
 }
 
 /* Same width as in MobileMenu.module.css, which hides the menu button from here on */
-@media (min-width: 1040px) {
+@media (min-width: 65em) {
   .nav {
     display: block;
   }

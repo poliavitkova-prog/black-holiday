@@ -49,7 +49,8 @@
   /* How far buttons rise on hover */
   --lift: translateY(-2px);
 
-  --header-height: 68px;
+  /* 68px at normal text size. It grows with larger browser text, so the buttons still fit. */
+  --header-height: calc(36px + 2rem);
 }
 
 /* The light theme: a festival field, so the map behind the page lies on grass.
