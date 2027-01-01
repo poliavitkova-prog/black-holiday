@@ -89,3 +89,11 @@
     display: none;
   }
 }
+
+/* High contrast mode removes the background, so underline the current page. */
+@media (forced-colors: active) {
+  .link[aria-current] {
+    text-decoration: underline 3px;
+    text-underline-offset: 0.35em;
+  }
+}
