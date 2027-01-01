@@ -338,8 +338,9 @@ p {
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      /* A fixed distance, so cards taller than a phone screen don't stay faded. */
-      animation-range: entry 0px entry 200px;
+      /* Short, so text is easy to read wherever you stop scrolling. A fixed distance, so cards
+         taller than a phone screen don't stay faded. */
+      animation-range: entry 0px entry 80px;
     }
   }
 }
@@ -347,7 +348,7 @@ p {
 /* Uses translate, not transform, so the cards' own hover movement keeps working. */
 @keyframes reveal {
   from {
-    opacity: 0;
+    opacity: 0.5;
     translate: 0 28px;
   }
   to {
