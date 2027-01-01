@@ -54,13 +54,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        {/* Focus target for the back-to-top button. */}
-        <div id="top" tabIndex={-1} className="visually-hidden">
-          Top of page
-        </div>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
         <Header />
         {/* Here rather than in each page: Next.js keeps recent pages in the document, hidden, and
             the skip link needs exactly one #main to go to. */}

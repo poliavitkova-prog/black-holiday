@@ -66,7 +66,7 @@
 }
 
 /* On the smallest phones only the icon fits. Screen readers still hear "Menu". */
-@media (max-width: 399px) {
+@media (max-width: 24.99em) {
   .toggle {
     position: relative;
     justify-content: center;
@@ -83,7 +83,8 @@
   }
 }
 
-@media (min-width: 1040px) {
+/* In em for the same reason as in Header.module.css */
+@media (min-width: 65em) {
   .menu {
     display: none;
   }

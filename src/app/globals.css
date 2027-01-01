@@ -49,7 +49,8 @@
   /* How far buttons rise on hover */
   --lift: translateY(-2px);
 
-  --header-height: 68px;
+  /* 68px at normal text size. It grows with larger browser text, so the buttons still fit. */
+  --header-height: calc(36px + 2rem);
 }
 
 /* The light theme: a festival field, so the map behind the page lies on grass.
@@ -296,12 +297,13 @@ p {
   background: var(--fill-secondary);
   color: var(--color-on-fill);
   font-weight: 600;
-  transform: translateY(-200%);
+  /* Waits off the left edge: above the screen it would overlap links that have scrolled away. */
+  transform: translateX(-120%);
   transition: transform var(--transition);
 }
 
 .skip-link:focus {
-  transform: translateY(0);
+  transform: none;
 }
 
 .visually-hidden {
@@ -337,8 +339,9 @@ p {
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      /* A fixed distance, so cards taller than a phone screen don't stay faded. */
-      animation-range: entry 0px entry 200px;
+      /* Short, so text is easy to read wherever you stop scrolling. A fixed distance, so cards
+         taller than a phone screen don't stay faded. */
+      animation-range: entry 0px entry 80px;
     }
   }
 }
@@ -346,7 +349,7 @@ p {
 /* Uses translate, not transform, so the cards' own hover movement keeps working. */
 @keyframes reveal {
   from {
-    opacity: 0;
+    opacity: 0.5;
     translate: 0 28px;
   }
   to {

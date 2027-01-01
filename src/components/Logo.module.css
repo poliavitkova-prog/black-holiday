@@ -24,3 +24,11 @@
 .text {
   white-space: nowrap;
 }
+
+/* On a phone with very large text only the logo mark fits in the header. Screen readers still hear
+   the full name. In em, so it follows the browser's text size. */
+@media (max-width: 17.99em) {
+  header .text {
+    display: none;
+  }
+}
